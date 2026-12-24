@@ -1,0 +1,880 @@
+{
+  "lectures": [
+    {
+      "id": 1,
+      "title": "程序设计概述与开发环境",
+      "questions": [
+        {
+          "type": "single",
+          "stem": "程序设计中 IPO 模型三个环节的正确顺序是",
+          "options": ["输入 → 处理 → 输出", "输入 → 输出 → 处理", "处理 → 输入 → 输出", "输出 → 处理 → 输入"],
+          "answer": 0,
+          "explain": "IPO 即 Input（输入）、Processing（处理）、Output（输出）：程序先接收数据，再对数据进行操作和计算，最后产生结果。",
+          "difficulty": 1,
+          "tags": ["IPO模型"]
+        },
+        {
+          "type": "single",
+          "stem": "在「计算圆的面积」程序中，语句 area = 3.14159 * radius ** 2 属于 IPO 模型的哪个环节",
+          "options": ["输入", "处理", "输出", "调试"],
+          "answer": 1,
+          "explain": "该语句对输入的半径进行计算，属于处理（Processing）；读取半径是输入，print 显示面积是输出。",
+          "difficulty": 2,
+          "tags": ["IPO模型"]
+        },
+        {
+          "type": "single",
+          "stem": "有如下程序：\n    radius = float(input('请输入圆的半径: '))\n    area = 3.14159 * radius ** 2\n    print(f'圆的面积是: {area:.2f}')\n运行时用户输入 2，则输出为",
+          "options": ["圆的面积是: 12.56", "圆的面积是: 12.57", "圆的面积是: 12.56636", "圆的面积是: 2.00"],
+          "answer": 1,
+          "explain": "area = 3.14159 * 2**2 = 12.56636；格式说明符 .2f 保留两位小数四舍五入，第三位小数是 6 需进位，输出 12.57。",
+          "difficulty": 3,
+          "tags": ["IPO模型", "f-string"]
+        },
+        {
+          "type": "single",
+          "stem": "进入 Python 交互模式后，看到的命令提示符是",
+          "options": [">>>", "...", "#", "$"],
+          "answer": 0,
+          "explain": "交互模式下 >>> 为命令提示符，用户在其后逐条键入程序语句执行。",
+          "difficulty": 1,
+          "tags": ["交互模式"]
+        },
+        {
+          "type": "single",
+          "stem": "交互模式下，在 >>> 后键入 2 + 3 并按回车，屏幕上会显示",
+          "options": ["5", "2 + 3", "没有任何显示", "报错"],
+          "answer": 0,
+          "explain": "交互模式中表达式的结果会自动回显，直接显示 5，不需要写 print。",
+          "difficulty": 1,
+          "tags": ["交互模式"]
+        },
+        {
+          "type": "single",
+          "stem": "一个 .py 文件中只有一行代码 2 + 3（没有 print 语句），以脚本模式运行后终端显示",
+          "options": ["5", "2 + 3", "没有任何输出", "语法错误"],
+          "answer": 2,
+          "explain": "脚本模式下表达式结果不会自动回显，只有 print() 输出的内容才会出现在屏幕上，因此运行后无任何输出。",
+          "difficulty": 2,
+          "tags": ["脚本模式"]
+        },
+        {
+          "type": "single",
+          "stem": "下列属于交互模式适用场景的是",
+          "options": ["编写大型程序", "快速测试简单的代码片段", "长期保存维护代码", "批量处理文件"],
+          "answer": 1,
+          "explain": "交互模式逐条执行、即输即得，适合临时执行简单语句、快速测试代码、简单算术运算和获取帮助信息；保存维护代码要用脚本模式。",
+          "difficulty": 1,
+          "tags": ["交互模式"]
+        },
+        {
+          "type": "single",
+          "stem": "安装 Python 时，为了能在命令行中直接使用 python 命令，应该",
+          "options": ["勾选 “Add Python to PATH” 选项", "把 Python 安装到 C 盘根目录", "先安装 VS Code", "关闭杀毒软件"],
+          "answer": 0,
+          "explain": "勾选 Add Python to PATH 会把 Python 安装目录加入系统命令搜索路径，命令提示符/终端才能直接找到 python 命令。",
+          "difficulty": 1,
+          "tags": ["开发环境"]
+        },
+        {
+          "type": "single",
+          "stem": "验证 Python 是否安装成功，可在命令提示符/终端中输入的命令是",
+          "options": ["python --version", "python --install", "python --check", "python --run"],
+          "answer": 0,
+          "explain": "输入 python --version 或 py --version，能显示出版本号即说明安装成功。",
+          "difficulty": 1,
+          "tags": ["开发环境"]
+        },
+        {
+          "type": "single",
+          "stem": "在 VS Code 中打开扩展面板、搜索安装插件的快捷键是",
+          "options": ["Ctrl+Shift+X", "Ctrl+Alt+X", "Ctrl+X", "Ctrl+Shift+P"],
+          "answer": 0,
+          "explain": "点击左侧边栏扩展图标或按 Ctrl+Shift+X（Mac 下 Cmd+Shift+X）打开扩展面板，再搜索安装 Python 扩展、CodeGeex 等插件。",
+          "difficulty": 1,
+          "tags": ["开发环境"]
+        },
+        {
+          "type": "single",
+          "stem": "本课程使用的 AI 编程助手插件 CodeGeex 的出品方是",
+          "options": ["Microsoft", "Zhipu AI（智谱）", "Google", "OpenAI"],
+          "answer": 1,
+          "explain": "CodeGeex 是智谱（Zhipu AI）出品的 AI 编程助手扩展；Microsoft 提供的是 VS Code 的 Python 扩展，两者不要混淆。",
+          "difficulty": 1,
+          "tags": ["AI工具"]
+        },
+        {
+          "type": "single",
+          "stem": "Python 语言的创始人是",
+          "options": ["吉多·范罗苏姆（Guido van Rossum）", "丹尼斯·里奇（Dennis Ritchie）", "詹姆斯·高斯林（James Gosling）", "本贾尼·斯特劳斯特卢普（Bjarne Stroustrup）"],
+          "answer": 0,
+          "explain": "Guido van Rossum 于 1989 年圣诞节期间在阿姆斯特丹决心开发一个新的脚本解释程序，1991 年发布 Python 第一个版本。",
+          "difficulty": 1,
+          "tags": ["Python简介"]
+        },
+        {
+          "type": "single",
+          "stem": "下列不属于 Python 语言特点的是",
+          "options": ["简洁易读的语法", "丰富的标准库和第三方库", "只能运行在 Windows 平台", "广泛应用于数据科学、人工智能等领域"],
+          "answer": 2,
+          "explain": "Python 具有跨平台兼容性，可在 Windows、macOS、Linux 等多种操作系统上运行，「只能运行在 Windows」说法错误。",
+          "difficulty": 1,
+          "tags": ["Python简介"]
+        },
+        {
+          "type": "single",
+          "stem": "下列不属于 AI 编程助手四大核心应用场景的是",
+          "options": ["代码生成与补全", "错误排查与调试", "代替程序员思考业务逻辑", "编写测试与注释"],
+          "answer": 2,
+          "explain": "AI 的四大核心场景是：代码生成与补全、错误排查与调试、代码解释与翻译、编写测试与注释；AI 无法替你思考业务逻辑，你才是项目的最终主驾驶。",
+          "difficulty": 2,
+          "tags": ["AI编程助手"]
+        },
+        {
+          "type": "single",
+          "stem": "程序运行出错时，想让 AI 帮助快速定位问题，最合适的做法是把什么粘贴给 AI",
+          "options": ["程序运行时的报错信息（Traceback）", "Python 的安装截图", "VS Code 的快捷键列表", "课程表"],
+          "answer": 0,
+          "explain": "错误排查与调试场景：将运行时的报错信息（Traceback）或异常代码直接粘贴给 AI，可快速定位问题并获取修改建议。",
+          "difficulty": 2,
+          "tags": ["AI编程助手"]
+        },
+        {
+          "type": "single",
+          "stem": "「AI 幻觉」指的是",
+          "options": ["AI 生成表面看起来完美、实际存在逻辑漏洞或虚假 API 的代码", "AI 生成代码时屏幕出现闪烁", "AI 拒绝回答所有问题", "AI 生成的代码运行速度太慢"],
+          "answer": 0,
+          "explain": "AI 有时会一本正经地胡说八道，生成看似完美实则有逻辑漏洞或编造不存在 API 的代码，必须通过实践和调试来校验。",
+          "difficulty": 2,
+          "tags": ["AI编程助手"]
+        },
+        {
+          "type": "single",
+          "stem": "AI 辅助编程操作流程的第一步是",
+          "options": ["明确需求与编写提示词（Prompt）", "复制粘贴与代码运行", "调试与迭代优化", "审查与理解代码"],
+          "answer": 0,
+          "explain": "完整流程为：明确需求与编写提示词 → 审查与理解代码 → 复制粘贴与代码运行 → 调试与迭代优化；第一步要向 AI 清晰描述功能、输入条件和输出格式。",
+          "difficulty": 1,
+          "tags": ["AI辅助编程流程"]
+        },
+        {
+          "type": "single",
+          "stem": "AI 按需求生成了「根据输入年份打印 Happy New Year 20xx」的程序，测试发现输入 1998 时输出了 “Happy New Year 2098!”。正确的做法是",
+          "options": ["把这个错误反馈给 AI 助手，继续调试与迭代优化", "认为代码看起来没问题，直接提交", "从此不再使用 AI 工具", "更换一组输入数据碰运气"],
+          "answer": 0,
+          "explain": "运行结果不符合预期时，应将错误现象反馈给 AI 并继续优化，这是 AI 辅助编程流程的最后一步「调试与迭代优化」。",
+          "difficulty": 2,
+          "tags": ["AI辅助编程流程"]
+        },
+        {
+          "type": "single",
+          "stem": "AI 编程助手在编程中的角色定位是",
+          "options": ["完全代替程序员的主驾驶", "副驾驶或全天候助教", "只能用于排版代码", "只能用于翻译英文文档"],
+          "answer": 1,
+          "explain": "AI 能辅助思考、提供代码灵感、快速查找并修复 Bug，但不能替你思考业务逻辑——你才是项目的最终主驾驶。",
+          "difficulty": 2,
+          "tags": ["AI编程助手"]
+        },
+        {
+          "type": "single",
+          "stem": "通义灵码给出灰色的代码补全建议时，采纳该建议应进行的操作是",
+          "options": ["按 Tab 键", "按 Esc 键", "按回车键", "按 Ctrl 键"],
+          "answer": 0,
+          "explain": "按 Tab 键采纳补全建议，按 Esc 键废弃；小技巧是先写注释描述功能再触发补全，结果更精准。",
+          "difficulty": 1,
+          "tags": ["AI工具"]
+        },
+        {
+          "type": "single",
+          "stem": "下列内容中，绝不应该出现在给 AI 的提示词或提问中的是",
+          "options": ["自己编写的相关代码", "数据库密码、API 密钥等敏感信息", "程序运行时的报错信息", "对功能和输出格式的需求描述"],
+          "answer": 1,
+          "explain": "AI 工具的功能依赖云端大模型，提示词或提问中包含数据库密码、API 密钥等敏感信息可能导致泄露，必须避免。",
+          "difficulty": 2,
+          "tags": ["AI工具"]
+        },
+        {
+          "type": "single",
+          "stem": "在 VS Code 中打开集成终端的快捷键是",
+          "options": ["Ctrl+`（反引号）", "Ctrl+T", "Alt+F4", "Ctrl+N"],
+          "answer": 0,
+          "explain": "使用快捷键 Ctrl+`（反引号）或通过 View -> Terminal 打开集成终端，可在其中输入 python 进入交互模式或观察脚本运行输出。",
+          "difficulty": 1,
+          "tags": ["开发环境"]
+        },
+        {
+          "type": "judge",
+          "stem": "交互模式适合临时执行简单的语句、快速测试简单代码。",
+          "answer": true,
+          "explain": "交互模式逐条执行、表达式结果自动回显，正适合快速测试简单代码、简单算术运算和获取帮助信息。",
+          "difficulty": 1,
+          "tags": ["交互模式"]
+        },
+        {
+          "type": "judge",
+          "stem": "交互模式下，在 >>> 提示符后可以一次键入多条程序语句。",
+          "answer": false,
+          "explain": ">>> 后一次只能键入一条程序语句，这是交互模式的明确要求。",
+          "difficulty": 2,
+          "tags": ["交互模式"]
+        },
+        {
+          "type": "judge",
+          "stem": "脚本模式下，若不写 print，一行表达式的值也会自动显示在屏幕上。",
+          "answer": false,
+          "explain": "脚本模式下只有 print() 才显示结果；表达式自动回显只发生在交互模式中。",
+          "difficulty": 2,
+          "tags": ["脚本模式"]
+        },
+        {
+          "type": "judge",
+          "stem": "安装 Python 时若未勾选 “Add Python to PATH”，在命令提示符中可能无法直接使用 python 命令。",
+          "answer": true,
+          "explain": "PATH 是系统查找命令的路径；未加入时命令提示符找不到 python 可执行程序，需重新配置或使用完整路径。",
+          "difficulty": 2,
+          "tags": ["开发环境"]
+        },
+        {
+          "type": "judge",
+          "stem": "在 VS Code 中安装 AI 编程助手插件之后需要重新启动。",
+          "answer": true,
+          "explain": "课件特别注明：安装插件之后需要重新启动，否则插件可能不生效。",
+          "difficulty": 1,
+          "tags": ["开发环境"]
+        },
+        {
+          "type": "judge",
+          "stem": "AI 生成的代码只要看起来语法正确，就可以不运行、不阅读直接提交。",
+          "answer": false,
+          "explain": "AI 给的是草稿不是结论：生成的代码必须逐行看懂，并放入 VS Code 运行验证后才能采用。",
+          "difficulty": 1,
+          "tags": ["AI辅助编程流程"]
+        },
+        {
+          "type": "judge",
+          "stem": "AI 编程助手可以代替程序员思考业务逻辑。",
+          "answer": false,
+          "explain": "AI 只能辅助思考、提供代码灵感、快速查找并修复 Bug；业务逻辑必须由人决定，你是项目的最终主驾驶。",
+          "difficulty": 2,
+          "tags": ["AI编程助手"]
+        },
+        {
+          "type": "judge",
+          "stem": "CodeGeex 是由 Microsoft 提供的 AI 编程助手扩展。",
+          "answer": false,
+          "explain": "CodeGeex 由 Zhipu AI（智谱）出品；Microsoft 提供的是 VS Code 的 Python 扩展。",
+          "difficulty": 1,
+          "tags": ["AI工具"]
+        },
+        {
+          "type": "judge",
+          "stem": "AI 辅助编程中，提示词越具体（清晰描述功能、输入条件、输出格式），AI 生成的代码越精准。",
+          "answer": true,
+          "explain": "向 AI 清晰描述想实现的功能、输入条件和输出格式，提示词越具体，生成的代码越精准。",
+          "difficulty": 2,
+          "tags": ["AI辅助编程流程"]
+        },
+        {
+          "type": "judge",
+          "stem": "Python 的第一个版本发布于 1991 年，目前主要使用 Python 3.x 版本。",
+          "answer": true,
+          "explain": "Guido 于 1989 年圣诞节期间开始开发，1991 年发布第一个版本；目前主要使用 Python 3.x。",
+          "difficulty": 1,
+          "tags": ["Python简介"]
+        },
+        {
+          "type": "judge",
+          "stem": "在交互模式下可以使用 help(print) 查看 print 函数的帮助信息。",
+          "answer": true,
+          "explain": "获取帮助信息是交互模式的典型用途之一，help(print) 会显示 print 函数的使用说明。",
+          "difficulty": 1,
+          "tags": ["交互模式"]
+        },
+        {
+          "type": "judge",
+          "stem": "AI 生成的代码运行出错时，应将错误信息反馈给 AI 助手，继续调试与迭代优化。",
+          "answer": true,
+          "explain": "调试与迭代优化是 AI 辅助编程流程的最后一步：运行报错或结果不符预期时，把错误反馈给 AI 并继续优化。",
+          "difficulty": 1,
+          "tags": ["AI辅助编程流程"]
+        },
+        {
+          "type": "fill",
+          "stem": "IPO 模型的三个环节分别是：输入（Input）、___ 和输出（Output）。",
+          "answer": "Processing",
+          "alts": ["处理", "处理（Processing）"],
+          "explain": "IPO 中的 P 指 Processing（处理），即对输入数据进行的操作和计算。",
+          "difficulty": 1,
+          "tags": ["IPO模型"]
+        },
+        {
+          "type": "fill",
+          "stem": "进入 Python 交互模式后，显示的命令提示符是 ___。",
+          "answer": ">>>",
+          "alts": [],
+          "explain": ">>> 是交互模式的命令提示符，用户在其后逐条键入语句执行。",
+          "difficulty": 1,
+          "tags": ["交互模式"]
+        },
+        {
+          "type": "fill",
+          "stem": "验证 Python 是否安装成功，可在命令提示符中输入 python ___ 查看版本号。",
+          "answer": "--version",
+          "alts": ["-V"],
+          "explain": "python --version 或 py --version 都能显示已安装的 Python 版本号，用于验证安装是否成功。",
+          "difficulty": 1,
+          "tags": ["开发环境"]
+        },
+        {
+          "type": "fill",
+          "stem": "Python 源代码文件（脚本文件）的扩展名是 ___。",
+          "answer": ".py",
+          "alts": ["py"],
+          "explain": "脚本模式把代码保存为 .py 文件（如 hello.py），再通过 Run Python File 整体运行。",
+          "difficulty": 1,
+          "tags": ["脚本模式"]
+        },
+        {
+          "type": "fill",
+          "stem": "AI 生成表面看起来完美、实际存在逻辑漏洞或虚假 API 的代码的现象，称为 AI ___。",
+          "answer": "幻觉",
+          "alts": ["幻觉现象"],
+          "explain": "要警惕「AI 幻觉」：AI 有时会一本正经地胡说八道，必须通过实践和调试来校验生成的代码。",
+          "difficulty": 2,
+          "tags": ["AI编程助手"]
+        },
+        {
+          "type": "fill",
+          "stem": "AI 辅助编程中，向 AI 清晰描述想实现的功能、输入条件与输出格式的自然语言描述称为 ___。",
+          "answer": "提示词",
+          "alts": ["Prompt", "prompt"],
+          "explain": "提示词（Prompt）越具体，AI 生成的代码越精准，这是 AI 辅助编程流程的第一步。",
+          "difficulty": 2,
+          "tags": ["AI辅助编程流程"]
+        }
+      ],
+      "flashcards": [
+        {"term": "程序设计", "def": "使用编程语言创建指令集合的过程，这些指令告诉计算机如何执行特定任务，是解决问题的系统方法。"},
+        {"term": "IPO 模型", "def": "把程序拆解为输入（Input，接收的数据）、处理（Processing，操作与计算）、输出（Output，产生的结果）三环节的编程思维框架。"},
+        {"term": "交互模式", "def": "在终端输入 python 后在 >>> 提示符下逐条执行语句的模式，表达式结果自动回显，一次只能键入一条语句。"},
+        {"term": "脚本模式", "def": "把代码保存为 .py 文件后整体运行的模式，只有 print() 输出的内容才会显示在屏幕上。"},
+        {"term": "PATH", "def": "系统的命令搜索路径；安装 Python 时勾选 “Add Python to PATH”，命令行才能直接使用 python 命令。"},
+        {"term": "AI 编程助手", "def": "基于大语言模型的智能编程工具（如 CodeGeex、Copilot），充当副驾驶/全天候助教，提供代码建议、调试与解释。"},
+        {"term": "AI 幻觉", "def": "AI 一本正经地生成表面完美、实际存在逻辑漏洞或虚假 API 的代码的现象，必须通过运行调试来校验。"},
+        {"term": "提示词（Prompt）", "def": "向 AI 描述想实现的功能、输入条件与输出格式的自然语言指令，越具体生成的代码越精准。"},
+        {"term": "代码生成与补全", "def": "AI 四大核心场景之一：根据自然语言描述自动编写代码片段或基础函数，快速搭建项目原型。"},
+        {"term": "Traceback", "def": "程序运行时输出的报错回溯信息；把它直接粘贴给 AI 属于「错误排查与调试」场景，可快速定位问题。"}
+      ],
+      "pitfalls": [
+        "交互模式下表达式结果自动回显，脚本模式下只有 print 才输出到屏幕——两种模式输出对不上时先想到这一点。",
+        "交互模式 >>> 后一次只能键入一条程序语句，不能一次输入多条。",
+        "不要把 AI 生成的代码不运行、不阅读就提交：AI 给的是草稿不是结论，必须逐行看懂并运行验证。",
+        "安装 Python 记得勾选 “Add Python to PATH”；VS Code 安装 AI 插件之后需要重新启动。",
+        "切勿在给 AI 的提示词或提问中包含数据库密码、API 密钥等敏感信息，防止泄露。"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Python 快速入门",
+      "questions": [
+        {
+          "type": "single",
+          "stem": "下列可以作为 Python 变量名的是",
+          "options": ["2var", "my-name", "_count", "class"],
+          "answer": 2,
+          "explain": "变量名不能以数字开头（2var 非法）、不能含减号（my-name 非法）、不能是关键字（class 非法）；_count 以下划线开头且只含合法字符，合法。",
+          "difficulty": 1,
+          "tags": ["变量与命名"]
+        },
+        {
+          "type": "single",
+          "stem": "给出下列名字：(1) var  (2) 4var  (3) None  (4) student-no，其中可以作为 Python 变量名的有几个",
+          "options": ["1 个", "2 个", "3 个", "4 个"],
+          "answer": 0,
+          "explain": "只有 var 合法：4var 以数字开头，None 是关键字，student-no 含有减号，均不能作为变量名。",
+          "difficulty": 2,
+          "tags": ["变量与命名"]
+        },
+        {
+          "type": "single",
+          "stem": "下列关于 Python 变量命名的说法，错误的是",
+          "options": ["变量名区分大小写", "变量名可以以下划线开头", "内置函数名 list、str 等可以放心用作变量名", "变量名不能是 Python 关键字"],
+          "answer": 2,
+          "explain": "内置函数名、模块名不应用作变量名，否则会被覆盖：如执行 list = [1, 2] 之后再调用 list('abc') 就会出错。",
+          "difficulty": 2,
+          "tags": ["变量与命名"]
+        },
+        {
+          "type": "single",
+          "stem": "先执行 x = 1，再执行 x = 1.5，此时 type(x) 的结果是",
+          "options": ["<class 'int'>", "<class 'float'>", "<class 'bool'>", "<class 'str'>"],
+          "answer": 1,
+          "explain": "Python 中同一变量可先后被赋予不同类型的值；x = 1.5 把 x 重新绑定到浮点对象，type(x) 为 float。",
+          "difficulty": 2,
+          "tags": ["变量与命名"]
+        },
+        {
+          "type": "single",
+          "stem": "执行 x = 10 后，再执行 del x，然后执行 print(x)，会发生",
+          "options": ["输出 10", "输出 None", "抛出 NameError", "抛出 TypeError"],
+          "answer": 2,
+          "explain": "del 删除变量并释放其占用的内存，之后变量不存在，再访问抛出 NameError: name 'x' is not defined。",
+          "difficulty": 2,
+          "tags": ["变量与命名"]
+        },
+        {
+          "type": "single",
+          "stem": "Python 中表达式 a is b 用于判断",
+          "options": ["a 和 b 的值是否相等", "a 和 b 的类型是否相同", "a 和 b 是否为同一个对象", "a 和 b 是否都为 True"],
+          "answer": 2,
+          "explain": "is 比较对象的标识 id（可看作内存地址），是同一个对象才为 True；判断值是否相等应该用 ==。",
+          "difficulty": 2,
+          "tags": ["对象与引用"]
+        },
+        {
+          "type": "single",
+          "stem": "print(0b1010, 0o15, 0x2f) 的输出是",
+          "options": ["1010 15 2f", "10 13 47", "2 13 47", "10 15 47"],
+          "answer": 1,
+          "explain": "二进制 0b1010 = 10，八进制 0o15 = 1*8+5 = 13，十六进制 0x2f = 2*16+15 = 47；print 输出多个值默认用空格分隔。",
+          "difficulty": 2,
+          "tags": ["数值类型"]
+        },
+        {
+          "type": "single",
+          "stem": "表达式 0.1 + 0.1 + 0.1 == 0.3 的结果是",
+          "options": ["True", "False", "抛出 TypeError", "None"],
+          "answer": 1,
+          "explain": "十进制小数转成二进制表示会有精度误差，0.1+0.1+0.1 的实际值是 0.30000000000000004，用 == 与 0.3 比较结果为 False。",
+          "difficulty": 2,
+          "tags": ["浮点误差"]
+        },
+        {
+          "type": "single",
+          "stem": "要判断两个浮点数 a、b 之和是否等于 0.3，下列写法正确的是",
+          "options": ["if a + b == 0.3:", "if a + b = 0.3:", "if abs(a + b - 0.3) < 1e-6:", "if int(a + b) == 0:"],
+          "answer": 2,
+          "explain": "浮点数存在精度误差，不应用 == 直接判等，应判断差值的绝对值是否小于容差（如 1e-6）；选项 B 的 = 是赋值不是比较，直接语法错误。",
+          "difficulty": 2,
+          "tags": ["浮点误差"]
+        },
+        {
+          "type": "single",
+          "stem": "下列字符串定义中，语法合法的是",
+          "options": ["'What's your name?'", "\"What's your name?\"", "'It's ok'", "\"He said, \"hi\"\""],
+          "answer": 1,
+          "explain": "字符串内容含单引号时应改用双引号定界（或用 \\' 转义）；A、C、D 都在同种定界符中间又出现未转义的同种引号，会提前结束字符串造成语法错误。",
+          "difficulty": 2,
+          "tags": ["字符串"]
+        },
+        {
+          "type": "single",
+          "stem": "执行 a = r'C:\\new\\test' 后，a 的内容是",
+          "options": ["C: 换行后再跟 est 等被转义处理的结果", "C:\\new\\test，反斜杠均保持原样不转义", "抛出语法错误", "C:/new/test"],
+          "answer": 1,
+          "explain": "定界符前加 r 表示原始字符串，其中的 \\n、\\t 等特殊字符不再转义，反斜杠按原样保留。",
+          "difficulty": 2,
+          "tags": ["字符串"]
+        },
+        {
+          "type": "single",
+          "stem": "int(3.99) 的结果是",
+          "options": ["4", "3", "3.99", "抛出 ValueError"],
+          "answer": 1,
+          "explain": "浮点数转 int 采取截断方式直接丢弃小数部分，而不是四舍五入，所以 int(3.99) = 3。",
+          "difficulty": 1,
+          "tags": ["类型转换"]
+        },
+        {
+          "type": "single",
+          "stem": "bool('0') 的结果是",
+          "options": ["True", "False", "0", "抛出 ValueError"],
+          "answer": 0,
+          "explain": "'0' 是非空字符串，非空字符串经 bool() 转换都为 True；只有空串 '' 转换为 False。",
+          "difficulty": 2,
+          "tags": ["类型转换"]
+        },
+        {
+          "type": "single",
+          "stem": "表达式 True + False + 10 的结果是",
+          "options": ["11", "10", "True", "抛出 TypeError"],
+          "answer": 0,
+          "explain": "布尔值参与算术运算时按整数处理：True 为 1、False 为 0，故 1 + 0 + 10 = 11，结果类型是 int。",
+          "difficulty": 2,
+          "tags": ["类型转换"]
+        },
+        {
+          "type": "single",
+          "stem": "表达式 -8 ** 2 的结果是",
+          "options": ["64", "-64", "16", "-16"],
+          "answer": 1,
+          "explain": "** 的优先级高于一元负号，先算 8**2 = 64 再取负得 -64；若要得到 64 必须写 (-8)**2。",
+          "difficulty": 2,
+          "tags": ["运算符与优先级"]
+        },
+        {
+          "type": "single",
+          "stem": "表达式 2 ** 3 ** 2 的结果是",
+          "options": ["64", "512", "36", "81"],
+          "answer": 1,
+          "explain": "** 是右结合运算符，先算 3**2 = 9，再算 2**9 = 512；若按左结合计算则得 64，这正是结合性的差别。",
+          "difficulty": 2,
+          "tags": ["运算符与优先级"]
+        },
+        {
+          "type": "single",
+          "stem": "10 / 4 和 10 // 4 的结果分别是",
+          "options": ["2.5 和 2", "2 和 2.5", "2.5 和 2.5", "2 和 2"],
+          "answer": 0,
+          "explain": "/ 是真除法，结果总是 float（2.5）；// 是向下取整除法，结果为 2。",
+          "difficulty": 2,
+          "tags": ["运算符与优先级"]
+        },
+        {
+          "type": "single",
+          "stem": "表达式 -7 // 2 的结果是",
+          "options": ["-3", "-4", "3", "-3.5"],
+          "answer": 1,
+          "explain": "// 是向下取整（向负无穷方向）：-7/2 = -3.5，向下取整得 -4，而不是截断小数得 -3。",
+          "difficulty": 3,
+          "tags": ["运算符与优先级"]
+        },
+        {
+          "type": "single",
+          "stem": "表达式 -7 % 2 的结果是",
+          "options": ["-1", "1", "-3", "3"],
+          "answer": 1,
+          "explain": "取余结果的符号与除数一致：-7 = (-4) * 2 + 1，所以 -7 % 2 = 1。",
+          "difficulty": 3,
+          "tags": ["运算符与优先级"]
+        },
+        {
+          "type": "single",
+          "stem": "表达式 '123' < '99' 的结果是",
+          "options": ["True", "False", "抛出 TypeError", "None"],
+          "answer": 0,
+          "explain": "字符串按字典顺序（左对齐逐字符）比较，首字符 '1' < '9' 即得 True，与数值大小无关；数值比较时 123 > 99。",
+          "difficulty": 2,
+          "tags": ["运算符与优先级"]
+        },
+        {
+          "type": "single",
+          "stem": "print(3 > 2 > 1) 的输出是",
+          "options": ["True", "False", "SyntaxError", "None"],
+          "answer": 0,
+          "explain": "链式比较 3>2>1 等价于 3>2 and 2>1，两个条件都成立，输出 True；若误解为 (3>2)>1 即 True>1，则会得出 False。",
+          "difficulty": 3,
+          "tags": ["运算符与优先级"]
+        },
+        {
+          "type": "single",
+          "stem": "已知 x = 0，表达式 x != 0 and 10 / x > 2 的结果是",
+          "options": ["True", "False，且不会发生除零错误", "抛出 ZeroDivisionError", "None"],
+          "answer": 1,
+          "explain": "and 的左操作数 x != 0 为 False 触发短路，右侧 10/x 根本不会被求值，因此不会除零出错，表达式结果为 False。",
+          "difficulty": 3,
+          "tags": ["短路求值"]
+        },
+        {
+          "type": "single",
+          "stem": "表达式 2 and 3 的值是",
+          "options": ["True", "False", "2", "3"],
+          "answer": 3,
+          "explain": "and 返回「决定结果的那个操作数」而不是 bool：2 为真值，需要继续看右边，故返回最后一个值 3。",
+          "difficulty": 2,
+          "tags": ["短路求值"]
+        },
+        {
+          "type": "single",
+          "stem": "执行 a, b, c = 1, 2, 3 后，表达式 a == 1 or b == 2 and c == 3 的值及求值情况是",
+          "options": ["True，且 b == 2 and c == 3 未被求值", "True，且三个比较全部被求值", "False", "抛出错误"],
+          "answer": 0,
+          "explain": "优先级先决定语法结构 (a==1) or ((b==2) and (c==3))；运行时 a==1 为 True，or 立即短路，右侧整个不再执行，结果为 True。",
+          "difficulty": 3,
+          "tags": ["短路求值"]
+        },
+        {
+          "type": "single",
+          "stem": "执行 age = input('请输入年龄：') 后用户键入 18，再执行 age + 1，会发生",
+          "options": ["得到 19", "得到 '181'", "抛出 TypeError", "抛出 ValueError"],
+          "answer": 2,
+          "explain": "input() 永远返回字符串，age 是 '18'；str 与 int 相加类型不匹配抛出 TypeError，应写 int(input('请输入年龄：')) + 1。",
+          "difficulty": 2,
+          "tags": ["输入输出"]
+        },
+        {
+          "type": "single",
+          "stem": "下列代码的输出是\n    print('a', 'b', sep='', end='')\n    print('c')",
+          "options": ["a b c", "ab c", "abc", "a bc"],
+          "answer": 2,
+          "explain": "第一个 print 用 sep='' 使 a、b 间无分隔符输出 ab，end='' 使其后不换行；第二个 print 的 c 紧接在后面，最终输出 abc。",
+          "difficulty": 2,
+          "tags": ["输入输出"]
+        },
+        {
+          "type": "single",
+          "stem": "已知 number = 123，print(f'{number:0>10}') 的输出是",
+          "options": ["1230000000", "0000000123", "000000123", "123"],
+          "answer": 1,
+          "explain": "格式说明符 0>10 表示右对齐（>）、总宽度 10、用字符 0 填充，123 前补 7 个 0，输出 0000000123。",
+          "difficulty": 2,
+          "tags": ["f-string"]
+        },
+        {
+          "type": "single",
+          "stem": "已知 pi = 3.1415926，print(f'{pi:.4f}') 的输出是",
+          "options": ["3.1415", "3.1416", "3.142", "3.14159"],
+          "answer": 1,
+          "explain": ".4f 表示保留 4 位小数，第 5 位小数是 9，四舍五入进位后得 3.1416。",
+          "difficulty": 2,
+          "tags": ["f-string"]
+        },
+        {
+          "type": "single",
+          "stem": "已知 name = 'Alice'，print(f'{name:*^10}') 的输出是",
+          "options": ["*Alice*", "**Alice***", "***Alice***", "Alice*****"],
+          "answer": 1,
+          "explain": "^ 表示居中、宽度 10，Alice 占 5 个字符需补 5 个 *，居中对齐时左 2 右 3，输出 **Alice***。",
+          "difficulty": 2,
+          "tags": ["f-string"]
+        },
+        {
+          "type": "single",
+          "stem": "执行 a, b = eval(input())，用户键入 1,23 后，a、b 的值分别是",
+          "options": ["'1' 和 '23'", "1 和 23", "'1,23' 和 None", "抛出 ValueError"],
+          "answer": 1,
+          "explain": "eval 把输入串 '1,23' 当作表达式求值得到元组 (1, 23)，再解包赋值，a=1、b=23 均为 int；若用 split 拆分得到的则是字符串。",
+          "difficulty": 2,
+          "tags": ["eval"]
+        },
+        {
+          "type": "judge",
+          "stem": "Python 没有明显的变量定义语句，对变量的第一次赋值即完成变量的创建（定义）。",
+          "answer": true,
+          "explain": "变量定义通过第一次赋值实现；在此之前访问该名字会抛出 NameError: name is not defined。",
+          "difficulty": 1,
+          "tags": ["变量与命名"]
+        },
+        {
+          "type": "judge",
+          "stem": "Python 变量名不区分大小写，Age 和 age 是同一个变量。",
+          "answer": false,
+          "explain": "变量名区分大小写，Age 和 age 是两个不同的变量。",
+          "difficulty": 1,
+          "tags": ["变量与命名"]
+        },
+        {
+          "type": "judge",
+          "stem": "执行 list = [1, 2] 之后，仍可以正常调用内置函数 list() 把其他对象转成列表。",
+          "answer": false,
+          "explain": "用内置函数名作变量名会覆盖内置函数，此后 list 指向列表对象，再调用 list('abc') 会抛出 TypeError。",
+          "difficulty": 2,
+          "tags": ["变量与命名"]
+        },
+        {
+          "type": "judge",
+          "stem": "1 和 1.0 数值相等，在 Python 中也是相同的数据类型。",
+          "answer": false,
+          "explain": "1 == 1.0 为 True，但 1 是 int、1.0 是 float，是两种不同的数据类型，这体现了数学抽象与计算机实现的区别。",
+          "difficulty": 2,
+          "tags": ["数值类型"]
+        },
+        {
+          "type": "judge",
+          "stem": "0.5、0.25、0.125 这类小数转换为二进制浮点数时不产生误差。",
+          "answer": true,
+          "explain": "这些数都能写成 2 的负整数次幂之和，二进制可以精确表示；而像 0.1 这样的大多数十进制小数转换时会有误差。",
+          "difficulty": 2,
+          "tags": ["浮点误差"]
+        },
+        {
+          "type": "judge",
+          "stem": "int('3.5') 的结果是 3。",
+          "answer": false,
+          "explain": "int() 不接受含小数点的字符串，int('3.5') 抛出 ValueError；int(3.5) 才等于 3，字符串应先 float('3.5') 再 int()。",
+          "difficulty": 2,
+          "tags": ["类型转换"]
+        },
+        {
+          "type": "judge",
+          "stem": "把字符串 '123abc' 转换为整数会抛出 ValueError。",
+          "answer": true,
+          "explain": "字符串中含有非数字字符时无法转换为数值类型，抛出 ValueError，可用 try 捕获处理。",
+          "difficulty": 1,
+          "tags": ["类型转换"]
+        },
+        {
+          "type": "judge",
+          "stem": "int('1e2') 和 float('1e2') 都能正常执行并返回数值。",
+          "answer": false,
+          "explain": "float('1e2') 返回 100.0；但 int() 不接受科学计数法形式的字符串，int('1e2') 抛出 ValueError。",
+          "difficulty": 3,
+          "tags": ["类型转换"]
+        },
+        {
+          "type": "judge",
+          "stem": "表达式 -7 // 2 的结果是 -3。",
+          "answer": false,
+          "explain": "// 是向下取整（向负无穷方向），-7/2 = -3.5，向下取整得 -4 而不是截断成 -3。",
+          "difficulty": 3,
+          "tags": ["运算符与优先级"]
+        },
+        {
+          "type": "judge",
+          "stem": "and 和 or 的返回值是决定结果的那个操作数本身，不一定是 True 或 False。",
+          "answer": true,
+          "explain": "如 2 and 3 返回 3、0 or 5 返回 5、'' and 'a' 返回 ''；只有操作数本身是布尔值时结果才是 True/False。",
+          "difficulty": 2,
+          "tags": ["短路求值"]
+        },
+        {
+          "type": "judge",
+          "stem": "表达式 True or False and False 求值时会先计算 False and False 部分。",
+          "answer": false,
+          "explain": "and 优先级高于 or 只决定语法结构 (True) or (False and False)；运行时 or 左侧为 True 立即短路，右侧根本不被求值，结果为 True。",
+          "difficulty": 3,
+          "tags": ["短路求值"]
+        },
+        {
+          "type": "judge",
+          "stem": "input() 的返回值总是字符串类型，参与数值运算前必须显式转换。",
+          "answer": true,
+          "explain": "无论用户输入什么，input() 都返回 str；要参与算术运算需先用 int() 或 float() 转换，否则抛 TypeError。",
+          "difficulty": 1,
+          "tags": ["输入输出"]
+        },
+        {
+          "type": "judge",
+          "stem": "print 函数一次只能输出一个值。",
+          "answer": false,
+          "explain": "print 可以输出多个值，默认用空格（sep=' '）分隔，行尾默认换行（end='\\n'），sep 和 end 均可自定义。",
+          "difficulty": 1,
+          "tags": ["输入输出"]
+        },
+        {
+          "type": "judge",
+          "stem": "f-string 格式说明符 {x:>7.1f} 中的 > 表示左对齐。",
+          "answer": false,
+          "explain": "> 表示右对齐，< 表示左对齐，^ 表示居中；7 是总宽度，.1f 表示保留 1 位小数。",
+          "difficulty": 2,
+          "tags": ["f-string"]
+        },
+        {
+          "type": "judge",
+          "stem": "链式比较 a == b == c 等价于 (a == b) == c。",
+          "answer": false,
+          "explain": "链式比较等价于 a==b and b==c；而 (a==b)==c 是先把 a==b 的布尔结果再与 c 比较，含义完全不同。",
+          "difficulty": 3,
+          "tags": ["运算符与优先级"]
+        },
+        {
+          "type": "judge",
+          "stem": "关系运算（如 3 > 2）的结果类型总是 bool。",
+          "answer": true,
+          "explain": "关系运算总是得到布尔结果 True 或 False，注意与 and/or 不同——后者返回的是操作数本身。",
+          "difficulty": 2,
+          "tags": ["运算符与优先级"]
+        },
+        {
+          "type": "judge",
+          "stem": "直接使用 eval(input()) 处理用户的任意输入是完全安全、没有风险的。",
+          "answer": false,
+          "explain": "eval 会把输入字符串当作 Python 表达式执行，恶意输入可造成危险操作，存在安全风险；更稳妥的做法是 split() 拆分后逐个 int()/float() 转换。",
+          "difficulty": 2,
+          "tags": ["eval"]
+        },
+        {
+          "type": "fill",
+          "stem": "Python 中用于获取对象类型的内置函数是 ___。",
+          "answer": "type()",
+          "alts": ["type"],
+          "explain": "type(x) 返回对象 x 的类型；与之配套，id(x) 返回对象的标识（内存地址），对象是类型的一个实例。",
+          "difficulty": 1,
+          "tags": ["对象与引用"]
+        },
+        {
+          "type": "fill",
+          "stem": "十六进制数 0x1A 转换为十进制是 ___。",
+          "answer": "26",
+          "alts": [],
+          "explain": "0x1A = 1*16 + 10 = 26；十六进制中 A 代表 10。",
+          "difficulty": 2,
+          "tags": ["数值类型"]
+        },
+        {
+          "type": "fill",
+          "stem": "表达式 1 + 2 * 3 ** 2 的结果是 ___。",
+          "answer": "19",
+          "alts": [],
+          "explain": "按优先级先算乘方 3**2 = 9，再算乘法 2*9 = 18，最后加法 1+18 = 19。",
+          "difficulty": 2,
+          "tags": ["运算符与优先级"]
+        },
+        {
+          "type": "fill",
+          "stem": "表达式 'ab' * 2 + 'c' 的结果是 ___。",
+          "answer": "ababc",
+          "alts": ["'ababc'", "\"ababc\""],
+          "explain": "字符串的 * 重复优先级高于 + 连接：'ab'*2 得 'abab'，再与 'c' 连接得 'ababc'，结果仍是字符串。",
+          "difficulty": 2,
+          "tags": ["字符串"]
+        },
+        {
+          "type": "fill",
+          "stem": "表达式 int('45') + float('3.14') 的结果是 ___。",
+          "answer": "48.14",
+          "alts": [],
+          "explain": "int('45') = 45，float('3.14') = 3.14；int 与 float 混合运算时整数被隐式转换为浮点数，结果为 48.14。",
+          "difficulty": 2,
+          "tags": ["类型转换"]
+        },
+        {
+          "type": "fill",
+          "stem": "表达式 0 or 5 的结果是 ___。",
+          "answer": "5",
+          "alts": [],
+          "explain": "or 返回第一个真值：0 为假值，继续求值并返回右边的 5；若没有真值则返回最后一个值。",
+          "difficulty": 2,
+          "tags": ["短路求值"]
+        },
+        {
+          "type": "fill",
+          "stem": "要使浮点数 x 保留两位小数输出，可写 print(f'{x:___}')，空位应填的格式说明符是 ___。",
+          "answer": ".2f",
+          "alts": [":.2f"],
+          "explain": ".nf 表示保留 n 位小数，f 表示浮点数类型，故填 .2f（连同冒号写作 :.2f）。",
+          "difficulty": 1,
+          "tags": ["f-string"]
+        },
+        {
+          "type": "fill",
+          "stem": "print 函数 end 参数的默认值是 ___（用转义字符表示）。",
+          "answer": "\\n",
+          "alts": ["换行符"],
+          "explain": "print 默认 sep=' '、end='\\n'：多个输出值之间用空格分隔，最后输出一个换行符。",
+          "difficulty": 1,
+          "tags": ["输入输出"]
+        }
+      ],
+      "flashcards": [
+        {"term": "变量", "def": "运行过程中值可以修改的量；Python 通过第一次赋值创建变量，变量存放的是值对象的内存地址（引用）。"},
+        {"term": "对象三要素", "def": "标识 id（内存地址，创建后不变，用 is 比较）、类型 type（决定取值范围与支持的操作）、值 value（分可变与不可变）。"},
+        {"term": "不可变对象", "def": "一旦创建值不可变的对象，如数字、字符串、元组；列表、字典是可变对象，赋值只是重新绑定名字而非原地修改。"},
+        {"term": "浮点误差", "def": "十进制小数转二进制表示不精确导致 0.1+0.2 != 0.3；浮点数判等应比较差的绝对值是否小于容差，如 abs(a-b) < 1e-6。"},
+        {"term": "转义字符与原始字符串", "def": "\\n 换行、\\t 制表、\\\\ 反斜杠、\\' 单引号；前缀 r 的原始字符串中反斜杠不转义，且最后一个字符不能是反斜杠。"},
+        {"term": "类型转换", "def": "int()/float()/str()/bool() 显式转换；int(3.99) 截断为 3，int('3.5') 抛 ValueError；隐式转换按 bool < int < float 从低向高。"},
+        {"term": "运算符优先级", "def": "括号 > ** > 一元正负 > * / // % > + - > 关系运算 > not > and > or > 赋值；** 与赋值右结合，其余左结合，不确定就加括号。"},
+        {"term": "短路求值", "def": "and 左侧为假、or 左侧为真时右侧不再求值；and/or 返回决定结果的操作数本身（如 2 and 3 得 3），可用来先判安全条件再访问。"},
+        {"term": "input() 与 print()", "def": "input() 永远返回字符串需转换后再运算；print 可输出多个值，sep 定分隔符（默认空格）、end 定行尾（默认换行），返回值是 None。"},
+        {"term": "f-string", "def": "f'{表达式:格式说明符}'；说明符顺序为填充字符→对齐符(< 左 ^ 中 > 右)→宽度→精度(.nf 保留小数、.n 截断字符串)→类型。"}
+      ],
+      "pitfalls": [
+        "/ 的结果总是 float，// 是向下取整（-7 // 2 得 -4 不是 -3），% 是取余（符号跟除数），** 是乘方——别把 // 和 % 用反。",
+        "f-string 格式说明符顺序是：填充字符 → 对齐 → 宽度 → 精度 → 类型；写 {x:>7.1f} 比手写空格拼接可靠得多。",
+        "input() 拿到的是 str，直接和数字运算或比较会报 TypeError，必须先 int()/float() 转换再运算。",
+        "a == b == c 是链式比较，等价于 a==b and b==c，不要当成 (a==b)==c。",
+        "int('3.5') 和 int('1e2') 都会抛 ValueError：int() 不接受小数点和科学计数法形式的字符串，应先 float() 再 int()。"
+      ]
+    }
+  ]
+}

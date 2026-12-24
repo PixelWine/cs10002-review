@@ -1,0 +1,1010 @@
+{
+  "lectures": [
+    {
+      "id": 7,
+      "title": "字典与集合",
+      "questions": [
+        {
+          "type": "single",
+          "stem": "d = {'name': 'Wang', 'age': 37}\nprint(d['address'])\n执行上述代码的结果是",
+          "options": ["输出 None", "抛出 KeyError", "输出 0", "抛出 ValueError"],
+          "answer": 1,
+          "explain": "以键作下标直接读取字典元素时，键不存在会抛出 KeyError；'address' 不在 d 的键中。",
+          "difficulty": 1,
+          "tags": ["字典读取", "KeyError"]
+        },
+        {
+          "type": "single",
+          "stem": "关于字典的 get() 方法与直接用 d[key] 取值的区别，下列说法正确的是",
+          "options": ["d.get(key) 在键不存在时抛出 KeyError", "d.get(key) 在键不存在时返回 None，还可指定默认值返回", "d.get(key) 与 d[key] 的行为完全相同", "d.get(key) 会在键不存在时自动把该键添加进字典"],
+          "answer": 1,
+          "explain": "get(key, default=None)：键存在返回对应值；不存在返回 default（缺省 None），不报错，也不会修改字典。d[key] 在键不存在时抛 KeyError。",
+          "difficulty": 2,
+          "tags": ["字典读取", "get"]
+        },
+        {
+          "type": "single",
+          "stem": "dict1 = {'name': 'Wang', 'age': 37}\nprint(dict1.get('address', 'Shanghai'))\n输出结果是",
+          "options": ["None", "Shanghai", "抛出 KeyError", "address"],
+          "answer": 1,
+          "explain": "'address' 不是字典的键，get 返回第二个参数指定的默认值 'Shanghai'，不报错。",
+          "difficulty": 1,
+          "tags": ["字典读取", "get"]
+        },
+        {
+          "type": "single",
+          "stem": "下列数据类型中，不能作为字典键的是",
+          "options": ["字符串", "元组", "整数", "列表"],
+          "answer": 3,
+          "explain": "字典的键必须是不可变（可哈希）对象：整数、实数、字符串、元组都可以；列表是可变对象，作键会报 TypeError: unhashable type: 'list'。",
+          "difficulty": 1,
+          "tags": ["字典创建", "键可哈希"]
+        },
+        {
+          "type": "single",
+          "stem": "在 Python 中执行 a = {} 后，a 的类型是",
+          "options": ["空集合", "空字典", "空列表", "语法错误"],
+          "answer": 1,
+          "explain": "{} 默认创建空字典（dict）；要创建空集合必须用 set()，因为 {} 已被字典字面量语法占用。",
+          "difficulty": 1,
+          "tags": ["字典创建", "集合创建"]
+        },
+        {
+          "type": "single",
+          "stem": "d = dict(one=1, two=2)\nprint(d['one'])\n输出结果是",
+          "options": ["1", "one", "抛出 KeyError", "None"],
+          "answer": 0,
+          "explain": "dict(one=1, two=2) 用关键字参数创建字典，键是字符串 'one'、'two'，得到 {'one': 1, 'two': 2}，所以 d['one'] 输出 1。",
+          "difficulty": 1,
+          "tags": ["字典创建", "dict()"]
+        },
+        {
+          "type": "single",
+          "stem": "dict1 = dict.fromkeys(['name', 'age', 'sex'])\ndict1 中三个键值对的值分别是",
+          "options": ["'name'、'age'、'sex'", "都是 None", "都是 0", "随机值"],
+          "answer": 1,
+          "explain": "dict.fromkeys(iterable, value=None)：键来自可迭代对象，值统一取 value，缺省为 None，结果是 {'name': None, 'age': None, 'sex': None}。",
+          "difficulty": 1,
+          "tags": ["字典创建", "fromkeys"]
+        },
+        {
+          "type": "single",
+          "stem": "dict2 = dict.fromkeys(range(3), 1)\nprint(dict2)\n输出结果是",
+          "options": ["{0: 1, 1: 1, 2: 1}", "{1: 1, 2: 1, 3: 1}", "{0: None, 1: None, 2: None}", "{3: 1}"],
+          "answer": 0,
+          "explain": "range(3) 产生键 0、1、2，第二个参数 1 作为每个键统一的值，输出 {0: 1, 1: 1, 2: 1}。",
+          "difficulty": 2,
+          "tags": ["字典创建", "fromkeys"]
+        },
+        {
+          "type": "single",
+          "stem": "d = {'a': 1}\nd['b'] = 2\nd['a'] = 3\nprint(d)\n输出结果是",
+          "options": ["{'a': 3, 'b': 2}", "{'a': 1, 'b': 2}", "{'b': 2, 'a': 3}", "{'a': 3}"],
+          "answer": 0,
+          "explain": "d['b']=2 键不存在则新增；d['a']=3 键已存在则把值改为 3。Python 3.7 起字典保持插入顺序，'a' 先插入排在前面，输出 {'a': 3, 'b': 2}。",
+          "difficulty": 2,
+          "tags": ["字典增改"]
+        },
+        {
+          "type": "single",
+          "stem": "d = {'age': 37, 'name': 'Wang'}\nx = d.update({'age': 38, 'city': 'Shanghai'})\nx 与 d['age'] 的值分别是",
+          "options": ["x 为 None，d['age'] 为 38", "x 为更新后的新字典，d['age'] 为 38", "x 为 None，d['age'] 为 37", "x 为 2（更新的键值对数），d['age'] 为 38"],
+          "answer": 0,
+          "explain": "update() 原地合并：已有键 age 的值被更新为 38，新键 city 被添加；方法本身返回 None，而不是新字典。",
+          "difficulty": 2,
+          "tags": ["字典增改", "update"]
+        },
+        {
+          "type": "single",
+          "stem": "d = {'age': 37}\nprint(d.setdefault('age', 38))\n输出结果是",
+          "options": ["38", "37", "None", "抛出 KeyError"],
+          "answer": 1,
+          "explain": "setdefault 在键已存在时不做任何更新，直接返回字典中原来的值 37；只有键不存在时才插入 key:default 并返回 default。",
+          "difficulty": 2,
+          "tags": ["字典增改", "setdefault"]
+        },
+        {
+          "type": "single",
+          "stem": "d = {'a': 1}\nprint(d.setdefault('b'))\nprint(d)\n两行输出分别是",
+          "options": ["None 和 {'a': 1, 'b': None}", "KeyError 和 {'a': 1}", "None 和 {'a': 1}", "'b' 和 {'a': 1, 'b': None}"],
+          "answer": 0,
+          "explain": "'b' 不存在，setdefault 插入 'b': None（default 缺省为 None）并返回 None，所以先输出 None，再输出 {'a': 1, 'b': None}。",
+          "difficulty": 2,
+          "tags": ["字典增改", "setdefault"]
+        },
+        {
+          "type": "single",
+          "stem": "d = {'a': 1, 'b': 2}\nprint(d.pop('a'))\n输出结果是",
+          "options": ["'a'", "1", "('a', 1)", "None"],
+          "answer": 1,
+          "explain": "pop(key) 删除键对应的元素并返回其值，输出 1，d 变为 {'b': 2}。",
+          "difficulty": 1,
+          "tags": ["字典删除", "pop"]
+        },
+        {
+          "type": "single",
+          "stem": "d = {'a': 1}\nprint(d.pop('b', 0))\n输出结果是",
+          "options": ["0", "None", "抛出 KeyError", "1"],
+          "answer": 0,
+          "explain": "pop 带默认值参数时，键不存在返回默认值 0 而不抛异常；若写 d.pop('b') 不带默认值，键不存在则抛 KeyError。",
+          "difficulty": 2,
+          "tags": ["字典删除", "pop"]
+        },
+        {
+          "type": "single",
+          "stem": "d = {'a': 1, 'b': 2}\nprint(d.popitem())\n输出结果是（Python 3.7 及以上版本）",
+          "options": ["('a', 1)", "('b', 2)", "'b'", "抛出 KeyError"],
+          "answer": 1,
+          "explain": "popitem() 移走并返回一个 (键, 值) 元组；Python 3.7 起按后进先出顺序移除最后插入的键值对，即 ('b', 2)。",
+          "difficulty": 2,
+          "tags": ["字典删除", "popitem"]
+        },
+        {
+          "type": "single",
+          "stem": "d = {'name': 'Wang', 'age': 37}\nprint('Wang' in d)\n输出结果是",
+          "options": ["True", "False", "'Wang'", "抛出 KeyError"],
+          "answer": 1,
+          "explain": "in 对字典判断的是键而不是值；'Wang' 是值不是键，返回 False。若写 'name' in d 则为 True。",
+          "difficulty": 2,
+          "tags": ["字典成员判断", "in"]
+        },
+        {
+          "type": "single",
+          "stem": "dict1 = {'name': 'Wang', 'age': 37, 'address': 'Shanghai'}\nprint(sorted(dict1))\n输出结果是",
+          "options": ["['address', 'age', 'name']", "['Shanghai', 37, 'Wang']", "['name', 'age', 'address']", "[37, 'Shanghai', 'Wang']"],
+          "answer": 0,
+          "explain": "对字典直接用 sorted() 操作的对象是键，返回按字典序排好的键列表：['address', 'age', 'name']。",
+          "difficulty": 2,
+          "tags": ["字典遍历排序", "sorted"]
+        },
+        {
+          "type": "single",
+          "stem": "dict1 = {'name': 'Wang', 'age': 37, 'address': 'Shanghai'}\nprint(max(dict1))\n输出结果是",
+          "options": ["37", "'Wang'", "'name'", "'address'"],
+          "answer": 2,
+          "explain": "max(dict1) 作用于键，在 'name'、'age'、'address' 三个字符串中按字典序取最大，结果是 'name'。",
+          "difficulty": 2,
+          "tags": ["字典遍历排序", "max"]
+        },
+        {
+          "type": "single",
+          "stem": "对字典 d 调用 d.items()，得到的可迭代对象中每个元素是",
+          "options": ["只含键的列表", "(键, 值) 元组", "只含值的字典", "键与值拼接成的字符串"],
+          "answer": 1,
+          "explain": "items() 返回可迭代视图，每个元素是 (key, value) 元组，可用 for k, v in d.items(): 直接解包遍历。",
+          "difficulty": 1,
+          "tags": ["字典读取", "items"]
+        },
+        {
+          "type": "single",
+          "stem": "d = {'name': 'Wang', 'sex': 'male', 'age': 37}\nprint(list(d))\n输出结果是",
+          "options": ["['Wang', 'male', 37]", "[('name', 'Wang'), ('sex', 'male'), ('age', 37)]", "['name', 'sex', 'age']", "['age', 'name', 'sex']"],
+          "answer": 2,
+          "explain": "对字典直接 list() 得到的是所有键组成的列表，等价于 list(d.keys())；字典保持插入顺序，所以是 ['name', 'sex', 'age'] 而非排序结果。",
+          "difficulty": 2,
+          "tags": ["字典读取", "keys"]
+        },
+        {
+          "type": "single",
+          "stem": "list1 = [2, 2, 3, 2, 1]\nd1 = dict.fromkeys(list1)\nlist2 = list(d1.keys())\nprint(list2)\n输出结果是",
+          "options": ["[1, 2, 3]", "[2, 3, 1]", "[2, 2, 3, 2, 1]", "[3, 2, 1]"],
+          "answer": 1,
+          "explain": "利用字典键不可重复的特性去重：fromkeys 以列表元素为键，重复的 2 只保留一个；键保持首次出现的顺序（2、3、1），输出 [2, 3, 1]，不是排好序的 [1, 2, 3]。",
+          "difficulty": 3,
+          "tags": ["字典去重", "综合应用"]
+        },
+        {
+          "type": "single",
+          "stem": "b = set([0, 1, 2, 3, 0, 1, 2, 3, 7, 8])\nprint(len(b))\n输出结果是",
+          "options": ["10", "6", "8", "5"],
+          "answer": 1,
+          "explain": "集合元素不重复，重复的 0、1、2、3 各只保留一个，b = {0, 1, 2, 3, 7, 8}，共 6 个元素。",
+          "difficulty": 1,
+          "tags": ["集合创建", "去重"]
+        },
+        {
+          "type": "single",
+          "stem": "表达式 {1, 2, 3} | {2, 4} 的结果是",
+          "options": ["{2}", "{1, 2, 3, 4}", "{1, 3}", "{1, 3, 4}"],
+          "answer": 1,
+          "explain": "| 求并集：包含在任意一个集合中出现的元素，重复元素只保留一个，结果 {1, 2, 3, 4}。",
+          "difficulty": 1,
+          "tags": ["集合运算", "并集"]
+        },
+        {
+          "type": "single",
+          "stem": "表达式 {1, 2, 3} & {2, 4} 的结果是",
+          "options": ["{1, 2, 3, 4}", "{1, 3}", "{2}", "{2, 4}"],
+          "answer": 2,
+          "explain": "& 求交集：只包含在两个集合中都出现的元素，只有 2 满足，结果 {2}。",
+          "difficulty": 1,
+          "tags": ["集合运算", "交集"]
+        },
+        {
+          "type": "single",
+          "stem": "表达式 {1, 2, 3} - {2, 4} 的结果是",
+          "options": ["{1, 3}", "{2}", "{4}", "{1, 3, 4}"],
+          "answer": 0,
+          "explain": "- 求差集：在第一个集合中但不在第二个集合中的元素，{1,2,3} 去掉 2 后剩 {1, 3}。",
+          "difficulty": 1,
+          "tags": ["集合运算", "差集"]
+        },
+        {
+          "type": "single",
+          "stem": "表达式 {1, 2, 3} ^ {2, 4} 的结果是",
+          "options": ["{2}", "{1, 3}", "{1, 3, 4}", "{1, 2, 3, 4}"],
+          "answer": 2,
+          "explain": "^ 求对称差集：只属于其中一个集合而不属于另一个集合的元素，等于 (s1|s2)-(s1&s2) = {1,2,3,4}-{2} = {1, 3, 4}。",
+          "difficulty": 2,
+          "tags": ["集合运算", "对称差"]
+        },
+        {
+          "type": "single",
+          "stem": "print({1, 2, 3}.isdisjoint({2, 4}))\n输出结果是",
+          "options": ["True", "False", "{2}", "抛出错误"],
+          "answer": 1,
+          "explain": "isdisjoint(s2) 在两集合没有共同元素时才返回 True；这里两集合有共同元素 2，返回 False。",
+          "difficulty": 2,
+          "tags": ["集合运算", "isdisjoint"]
+        },
+        {
+          "type": "single",
+          "stem": "关于集合的 remove(x) 和 discard(x) 两个方法，下列说法正确的是",
+          "options": ["两者在元素不存在时都抛出 KeyError", "两者在元素不存在时都不报错", "remove 在元素不存在时抛出 KeyError，discard 不报错", "discard 在元素不存在时抛出 KeyError，remove 不报错"],
+          "answer": 2,
+          "explain": "remove 与 discard 都从集合中移除元素 x；区别是 x 不存在时 remove 抛 KeyError，discard 静默忽略、不报错。",
+          "difficulty": 2,
+          "tags": ["集合删除"]
+        },
+        {
+          "type": "single",
+          "stem": "d = {x: x ** 2 for x in range(3)}\nprint(d[2])\n输出结果是",
+          "options": ["2", "4", "8", "抛出 KeyError"],
+          "answer": 1,
+          "explain": "字典推导式生成 {0: 0, 1: 1, 2: 4}，键为 0~2、值为键的平方，d[2] = 2**2 = 4。",
+          "difficulty": 2,
+          "tags": ["字典推导式"]
+        },
+        {
+          "type": "single",
+          "stem": "要在 10 万个元素中频繁执行“判断某个元素是否存在”的操作，选用下列哪种容器平均速度最快",
+          "options": ["列表", "元组", "字典", "三者一样快"],
+          "answer": 2,
+          "explain": "字典（以及集合）基于哈希实现，按内容查找平均 O(1)；列表、元组按内容查找需逐个比较，是 O(n)，数据量大时差距显著。",
+          "difficulty": 2,
+          "tags": ["性能对比"]
+        },
+        {
+          "type": "judge",
+          "stem": "同一个字典中，同一个键可以出现多次，分别对应不同的值",
+          "answer": false,
+          "explain": "字典的键不允许重复。字面量中若写了重复的键，后面的赋值会覆盖前面的，一个键始终只对应一个值。",
+          "difficulty": 1,
+          "tags": ["字典特性"]
+        },
+        {
+          "type": "judge",
+          "stem": "字典的值可以是任何数据对象，包括列表这样的可变对象",
+          "answer": true,
+          "explain": "只有键要求是不可变（可哈希）对象；值没有限制，列表、字典等可变对象都可以作值。",
+          "difficulty": 1,
+          "tags": ["字典特性"]
+        },
+        {
+          "type": "judge",
+          "stem": "元组可以作为字典的键",
+          "answer": true,
+          "explain": "元组是不可变对象、可哈希，可以作字典的键；列表、字典、集合等可变对象不能作键。",
+          "difficulty": 1,
+          "tags": ["键可哈希"]
+        },
+        {
+          "type": "judge",
+          "stem": "执行 a = {} 创建的是一个空集合",
+          "answer": false,
+          "explain": "{} 创建的是空字典；空集合只能用 set() 创建。",
+          "difficulty": 1,
+          "tags": ["集合创建"]
+        },
+        {
+          "type": "judge",
+          "stem": "集合可以像列表一样用下标访问其中的元素",
+          "answer": false,
+          "explain": "集合是无序的，元素没有下标，不支持下标访问和切片；对集合常用 in 做成员判断、用 for 遍历。",
+          "difficulty": 1,
+          "tags": ["集合特性"]
+        },
+        {
+          "type": "judge",
+          "stem": "d.get(key) 在键不存在时会抛出 KeyError",
+          "answer": false,
+          "explain": "get 在键不存在时返回 None（或第二个参数指定的默认值），不抛异常；直接下标 d[key] 才会抛 KeyError。",
+          "difficulty": 2,
+          "tags": ["get"]
+        },
+        {
+          "type": "judge",
+          "stem": "对字典使用 in 判断时，判断的对象是字典的键而不是值",
+          "answer": true,
+          "explain": "key in d 相当于 key in d.keys()；要判断某个值是否存在应写 x in d.values()。",
+          "difficulty": 1,
+          "tags": ["成员判断", "in"]
+        },
+        {
+          "type": "judge",
+          "stem": "对字符串作键的字典，'Name' 和 'name' 是两个不同的键",
+          "answer": true,
+          "explain": "字符串形式的字典键区分大小写，'Name' in {'name': 'Wang'} 的结果是 False。",
+          "difficulty": 2,
+          "tags": ["成员判断", "大小写"]
+        },
+        {
+          "type": "judge",
+          "stem": "sorted(d) 会按字典的值排序并返回键值对列表",
+          "answer": false,
+          "explain": "sorted(d) 只对键排序，返回排好序的键列表；按值排序要写 sorted(d.items(), key=lambda kv: kv[1])。",
+          "difficulty": 2,
+          "tags": ["sorted"]
+        },
+        {
+          "type": "judge",
+          "stem": "在用 for 循环遍历字典的过程中向字典添加或删除键，会引发 RuntimeError",
+          "answer": true,
+          "explain": "迭代中改变字典大小会报 dictionary changed size during iteration 的 RuntimeError；正确做法是先收集要删除的键，遍历结束后再统一删除。",
+          "difficulty": 3,
+          "tags": ["遍历", "易错"]
+        },
+        {
+          "type": "judge",
+          "stem": "set([1, 2, 2, 3]) 的结果是 {1, 2, 3}",
+          "answer": true,
+          "explain": "用 set() 转换可迭代对象时重复元素只保留一个，这是集合去重的常用方法。",
+          "difficulty": 1,
+          "tags": ["集合去重"]
+        },
+        {
+          "type": "judge",
+          "stem": "表达式 {1, 2} <= {1, 2, 3} 的值为 True",
+          "answer": true,
+          "explain": "<= 判断左边集合是否为右边集合的子集，等价于 {1,2}.issubset({1,2,3})；< 则表示真子集。",
+          "difficulty": 2,
+          "tags": ["集合比较", "子集"]
+        },
+        {
+          "type": "judge",
+          "stem": "对任意两个集合 s1 和 s2，s1 - s2 与 s2 - s1 的结果总是相同",
+          "answer": false,
+          "explain": "差集运算不满足交换律：{1,2,3}-{2,4} = {1,3}，而 {2,4}-{1,2,3} = {4}，两者不同。",
+          "difficulty": 2,
+          "tags": ["集合运算", "差集"]
+        },
+        {
+          "type": "judge",
+          "stem": "d2 = d1.copy() 后，d2 与 d1 是同一个字典对象的两个引用，修改 d2 会同时改变 d1",
+          "answer": false,
+          "explain": "copy() 返回浅拷贝生成的新字典对象，对 d2 顶层的增删改不影响 d1；只有字典内嵌套的可变对象仍与原字典共享引用。",
+          "difficulty": 2,
+          "tags": ["copy", "浅拷贝"]
+        },
+        {
+          "type": "judge",
+          "stem": "Python 3.7 起字典会保持键值对的插入顺序，但这并不意味着元素按键的大小排序",
+          "answer": true,
+          "explain": "插入顺序不等于排序顺序；需要有序输出时仍要用 sorted(d) 或 sorted(d.items())。",
+          "difficulty": 2,
+          "tags": ["字典特性", "顺序"]
+        },
+        {
+          "type": "judge",
+          "stem": "海象运算符 := 又称赋值表达式，可以在表达式内部同时完成变量赋值和值的使用",
+          "answer": true,
+          "explain": "Python 3.8 引入，如 if (n := len(s)) > 5: 先把 len(s) 的结果赋给 n，再用 n 参与比较。",
+          "difficulty": 1,
+          "tags": ["海象运算符"]
+        },
+        {
+          "type": "judge",
+          "stem": "对空集合调用 pop() 方法会抛出 KeyError",
+          "answer": true,
+          "explain": "s.pop() 从集合中移除并返回一个元素；集合为空时无元素可移除，抛出 KeyError。",
+          "difficulty": 2,
+          "tags": ["集合删除", "pop"]
+        },
+        {
+          "type": "fill",
+          "stem": "d = {'a': 1, 'b': 2}\nprint(len(d))\n输出结果是 ___",
+          "answer": "2",
+          "alts": [],
+          "explain": "len(d) 返回字典中键值对的个数，这里共有 2 对。",
+          "difficulty": 1,
+          "tags": ["len"]
+        },
+        {
+          "type": "fill",
+          "stem": "由于 a = {} 创建的是空字典，要创建一个空集合必须使用内置函数 ___",
+          "answer": "set",
+          "alts": ["set()"],
+          "explain": "空集合只能用 set() 创建；{} 被保留给空字典。",
+          "difficulty": 1,
+          "tags": ["集合创建"]
+        },
+        {
+          "type": "fill",
+          "stem": "d = {'x': 1}\nprint(d.get('y'))\n输出结果是 ___",
+          "answer": "None",
+          "alts": [],
+          "explain": "键 'y' 不存在且未指定默认值，get 返回缺省值 None，不报错。",
+          "difficulty": 1,
+          "tags": ["get"]
+        },
+        {
+          "type": "fill",
+          "stem": "求集合 s1 与 s2 的交集，可以写 s1 & s2，也可以写 s1.___(s2)",
+          "answer": "intersection",
+          "alts": [],
+          "explain": "& 运算符对应方法 intersection()；并集是 | / union()，差集是 - / difference()，对称差是 ^ / symmetric_difference()。",
+          "difficulty": 1,
+          "tags": ["集合运算", "交集"]
+        },
+        {
+          "type": "fill",
+          "stem": "补全统计字符出现次数的代码：\nfor ch in s:\n    d[ch] = d.___(ch, 0) + 1\n应填入的方法是 ___",
+          "answer": "get",
+          "alts": [],
+          "explain": "get(ch, 0) 在键不存在时返回 0 作为计数基础，避免直接 d[ch] 抛 KeyError，是字典计数的标准写法。",
+          "difficulty": 2,
+          "tags": ["计数", "get"]
+        },
+        {
+          "type": "fill",
+          "stem": "s1 = {1, 2, 3}\ns2 = {2, 3, 4}\nprint(s1 ^ s2)\n输出结果是 ___（元素按从小到大书写）",
+          "answer": "{1, 4}",
+          "alts": ["{4, 1}", "{1,4}", "{4,1}"],
+          "explain": "^ 为对称差集，只保留仅属于其中一个集合的元素：1 只在 s1，4 只在 s2，2 和 3 两边都有被去掉，结果 {1, 4}。",
+          "difficulty": 2,
+          "tags": ["集合运算", "对称差"]
+        },
+        {
+          "type": "fill",
+          "stem": "要得到字典 d 中所有键组成的列表，可以写 list(d.___())",
+          "answer": "keys",
+          "alts": [],
+          "explain": "keys() 返回包含所有键的可迭代视图，用 list() 转成列表；直接 list(d) 效果相同。",
+          "difficulty": 1,
+          "tags": ["keys"]
+        },
+        {
+          "type": "fill",
+          "stem": "d = {'a': 1, 'b': 2}\ndel d['a']\nprint(d)\n输出结果是 ___",
+          "answer": "{'b': 2}",
+          "alts": ["{\"b\": 2}"],
+          "explain": "del d[key] 删除指定键值对，删除 'a' 后剩 {'b': 2}；若 del 一个不存在的键会抛 KeyError。",
+          "difficulty": 2,
+          "tags": ["字典删除", "del"]
+        }
+      ],
+      "flashcards": [
+        {"term": "字典（dict）", "def": "存储键-值对的映射类型，键唯一且必须可哈希（不可变），按键查找平均 O(1)。"},
+        {"term": "d.get(key, default)", "def": "键存在返回对应值，不存在返回 default（缺省 None），不抛异常。"},
+        {"term": "d.items()", "def": "返回可迭代视图，每个元素是 (键, 值) 元组，常用于 for k, v in d.items() 遍历。"},
+        {"term": "d.setdefault(key, default)", "def": "键不存在时插入 key:default 并返回 default；键存在时不修改并返回原值。"},
+        {"term": "d.update(other)", "def": "把另一个字典或键值对可迭代对象批量合并进当前字典，原地修改并返回 None。"},
+        {"term": "集合（set）", "def": "无序、元素不重复且必须可哈希的容器，常用于去重与成员判断，空集合只能用 set() 创建。"},
+        {"term": "集合四则运算", "def": "并集 |、交集 &、差集 -（在前不在后）、对称差 ^（只属于其中一个集合）。"},
+        {"term": "remove 与 discard", "def": "都从集合移除指定元素；元素不存在时 remove 抛 KeyError，discard 不报错。"},
+        {"term": "字典推导式", "def": "{键表达式: 值表达式 for 变量 in 可迭代对象 if 条件}，快速生成字典的语法。"},
+        {"term": "字典/集合与列表的性能对比", "def": "字典、集合按内容查找平均 O(1) 但空间占用大；列表按位置访问 O(1)、按内容查找 O(n)、中间插删慢。"}
+      ],
+      "pitfalls": [
+        "d.get(k) 找不到键返回 None 而不是报错；若结果直接参与运算会出 TypeError，计数场景应给默认值 0 或先判空。",
+        "遍历字典的过程中不能增删键，否则抛 RuntimeError；应先收集要删除的键，遍历结束后再统一删除。",
+        "a = {} 创建的是空字典不是空集合；空集合必须写 a = set()。",
+        "sorted(d) 排的是键不是值；按值排序要写 sorted(d.items(), key=lambda kv: kv[1])。",
+        "字典的键与集合的元素都必须是不可变（可哈希）对象，用列表、字典、集合作键或元素会报 TypeError: unhashable type。"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "标准模块与正则表达式",
+      "questions": [
+        {
+          "type": "single",
+          "stem": "想只导入 math 模块中的 sqrt 函数，之后直接以函数名调用，下列写法正确的是",
+          "options": ["import sqrt from math", "from math import sqrt", "import math.sqrt", "from sqrt import math"],
+          "answer": 1,
+          "explain": "from 模块名 import 对象名 可只导入指定对象，之后直接写 sqrt(4)；若写 import math，则必须用 math.sqrt(4)。",
+          "difficulty": 1,
+          "tags": ["模块导入"]
+        },
+        {
+          "type": "single",
+          "stem": "执行 import math as m 后，计算 4 的平方根的正确写法是",
+          "options": ["sqrt(4)", "math.sqrt(4)", "m.sqrt(4)", "math->sqrt(4)"],
+          "answer": 2,
+          "explain": "import ... as ... 为模块起别名，之后统一用别名.属性访问；原名 math 并未被引入当前命名空间。",
+          "difficulty": 1,
+          "tags": ["模块导入", "别名"]
+        },
+        {
+          "type": "single",
+          "stem": "random.random() 的返回值是",
+          "options": ["[0, 1] 闭区间内的随机实数", "[0, 1) 左闭右开区间内的随机实数", "0 或 1 的随机整数", "(0, 1) 开区间内的随机实数"],
+          "answer": 1,
+          "explain": "random() 返回 [0, 1) 区间的随机浮点数：可以取到 0，但取不到 1。",
+          "difficulty": 1,
+          "tags": ["random"]
+        },
+        {
+          "type": "single",
+          "stem": "关于 random.randint(1, 10)，下列说法正确的是",
+          "options": ["返回 1 到 10 之间的随机整数，两端都可能取到", "返回 1 到 10 之间的随机整数，取不到 10", "返回 1 到 10 之间的随机整数，取不到 1", "返回 1 到 10 之间的随机实数"],
+          "answer": 0,
+          "explain": "randint(a, b) 返回闭区间 [a, b] 内的随机整数，两端都能取到；要随机实数应用 uniform(a, b)。",
+          "difficulty": 1,
+          "tags": ["random", "randint"]
+        },
+        {
+          "type": "single",
+          "stem": "执行 random.sample([1, 2, 3, 4, 5], 2)，关于返回值的说法正确的是",
+          "options": ["可能包含重复元素", "是包含 2 个互不相同元素的列表", "是包含 2 个互不相同元素的元组", "会原地打乱原来的列表"],
+          "answer": 1,
+          "explain": "sample(seq, n) 从序列中随机选取 n 个互不相同的元素，返回新列表且不修改原序列；允许重复抽取的是 choices()，原地打乱的是 shuffle()。",
+          "difficulty": 2,
+          "tags": ["random", "sample"]
+        },
+        {
+          "type": "single",
+          "stem": "import math\nprint(math.ceil(-5.5), math.floor(-5.5))\n输出结果是",
+          "options": ["-5 -6", "-6 -5", "-5 -5", "-6 -6"],
+          "answer": 0,
+          "explain": "ceil 取大于等于 x 的最小整数：ceil(-5.5) = -5；floor 取小于等于 x 的最大整数：floor(-5.5) = -6。负数上取整向 0 方向、下取整远离 0 方向，易混。",
+          "difficulty": 2,
+          "tags": ["math", "取整"]
+        },
+        {
+          "type": "single",
+          "stem": "import re\nm = re.search(r'(\\d+)-(\\d+)', 'tel 010-1234')\nprint(m.groups())\n输出结果是",
+          "options": ["('010', '1234')", "'010-1234'", "['010', '1234']", "('010-1234',)"],
+          "answer": 0,
+          "explain": "search 在整串中匹配到 '010-1234'；模式含两个分组，groups() 返回所有分组内容组成的元组 ('010', '1234')，而 m.group() 才是整体匹配 '010-1234'。",
+          "difficulty": 3,
+          "tags": ["Match对象", "分组"]
+        },
+        {
+          "type": "single",
+          "stem": "math.fabs(-5) 的返回值是",
+          "options": ["5", "5.0", "-5", "-5.0"],
+          "answer": 1,
+          "explain": "fabs(x) 求绝对值并返回 float 类型，所以结果是 5.0 而不是整数 5。",
+          "difficulty": 1,
+          "tags": ["math", "fabs"]
+        },
+        {
+          "type": "single",
+          "stem": "math.factorial(5) 的返回值是",
+          "options": ["24", "60", "120", "720"],
+          "answer": 2,
+          "explain": "factorial(5) = 5×4×3×2×1 = 120。",
+          "difficulty": 1,
+          "tags": ["math", "factorial"]
+        },
+        {
+          "type": "single",
+          "stem": "import math\nprint(math.log(8, 2))\n输出结果是",
+          "options": ["2.0", "3.0", "8.0", "抛出异常"],
+          "answer": 1,
+          "explain": "log(x, base) 计算以 base 为底 x 的对数，2 的 3 次方等于 8，结果 3.0；log(x) 只传一个参数时以 e 为底。",
+          "difficulty": 2,
+          "tags": ["math", "log"]
+        },
+        {
+          "type": "single",
+          "stem": "math.comb(5, 2) 与 math.perm(5, 2) 的值分别是",
+          "options": ["10 和 20", "20 和 10", "10 和 10", "25 和 20"],
+          "answer": 0,
+          "explain": "comb 是组合数 C(5,2) = 10（不计顺序）；perm 是排列数 P(5,2) = 5×4 = 20（计顺序）。",
+          "difficulty": 2,
+          "tags": ["math", "组合排列"]
+        },
+        {
+          "type": "single",
+          "stem": "Python 标准库中，提供日期和时间处理功能的模块是",
+          "options": ["os", "json", "datetime", "random"],
+          "answer": 2,
+          "explain": "datetime 处理日期和时间；os 与操作系统交互，json 处理 JSON 数据，random 生成伪随机数，sys 操作 Python 运行时环境。",
+          "difficulty": 1,
+          "tags": ["标准模块"]
+        },
+        {
+          "type": "single",
+          "stem": "string.digits 的值是",
+          "options": ["'0123456789'", "'abcdefghijklmnopqrstuvwxyz'", "全部大小写英文字母", "常用标点符号"],
+          "answer": 0,
+          "explain": "string.digits 是数字字符 '0123456789'；全部大小写字母是 ascii_letters，小写字母是 ascii_lowercase，标点符号是 punctuation。",
+          "difficulty": 1,
+          "tags": ["string"]
+        },
+        {
+          "type": "single",
+          "stem": "import re\nprint(re.split(r'[,;\\s]+', 'a, b;c  d'))\n输出结果是",
+          "options": ["['a', 'b', 'c', 'd']", "['a, b;c  d']", "['', 'a', 'b', 'c', 'd', '']", "抛出异常"],
+          "answer": 0,
+          "explain": "以“一个或多个逗号、分号或空白字符”为分隔符切分：连续分隔符合并为一次切分，字符串首尾没有分隔符，因此不产生空串，结果为 ['a', 'b', 'c', 'd']。",
+          "difficulty": 2,
+          "tags": ["re方法", "split"]
+        },
+        {
+          "type": "single",
+          "stem": "li = ['apple', 'peach', 'banana', 'pear']\nsep = ','\ns = sep.join(li)\nprint(s)\n输出结果是",
+          "options": ["['apple', 'peach', 'banana', 'pear']", "apple,peach,banana,pear", "apple peach banana pear", "apple,peach,banana,pear,"],
+          "answer": 1,
+          "explain": "join 以调用它的字符串作分隔符拼接序列中的字符串元素，分隔符只出现在元素之间，末尾没有。",
+          "difficulty": 1,
+          "tags": ["join"]
+        },
+        {
+          "type": "single",
+          "stem": "s = 'apple,peach,banana,pear'\nli = s.split(',')\nprint(len(li))\n输出结果是",
+          "options": ["1", "3", "4", "5"],
+          "answer": 2,
+          "explain": "按逗号切分得到 ['apple', 'peach', 'banana', 'pear']，共 4 个元素。",
+          "difficulty": 1,
+          "tags": ["split"]
+        },
+        {
+          "type": "single",
+          "stem": "s = '\\n\\nhello world \\n\\n\\n My name is Dong   '\nprint(s.split())\n输出结果是",
+          "options": ["['hello', 'world', 'My', 'name', 'is', 'Dong']", "['', '', 'hello', 'world', '', '', '', 'My', 'name', 'is', 'Dong']", "['hello world', 'My name is Dong']", "抛出 ValueError"],
+          "answer": 0,
+          "explain": "split() 不指定分隔符时，任何空白字符（空格、换行、制表符等）都算分隔符，且连续空白产生的空字符串会被自动丢弃。",
+          "difficulty": 2,
+          "tags": ["split", "空白分割"]
+        },
+        {
+          "type": "single",
+          "stem": "s = 'a b c'\nprint(s.rsplit(None, 1))\n输出结果是",
+          "options": ["['a', 'b c']", "['a b', 'c']", "['a', 'b', 'c']", "['c', 'b', 'a']"],
+          "answer": 1,
+          "explain": "rsplit 从右端开始分割，第二个参数 1 表示最多分割一次，第一个参数 None 表示按空白分割；只有最右边的空格生效，结果 ['a b', 'c']。",
+          "difficulty": 3,
+          "tags": ["split", "rsplit"]
+        },
+        {
+          "type": "single",
+          "stem": "print('aaaassddf'.strip('af'))\n输出结果是",
+          "options": ["'ssddf'", "'ssdd'", "'aaaassdd'", "'ssddfaaa'"],
+          "answer": 1,
+          "explain": "strip('af') 从两端删除属于字符集合 {a, f} 的连续字符：左端删掉 4 个 a，右端先删 f，遇到 d 停止，结果 'ssdd'。",
+          "difficulty": 2,
+          "tags": ["strip"]
+        },
+        {
+          "type": "single",
+          "stem": "s = 'apple,peach,banana,peach,pear'\nprint(s.find('peach', 7))\n输出结果是",
+          "options": ["6", "19", "-1", "7"],
+          "answer": 1,
+          "explain": "find(sub, start) 从下标 7 开始向右查找：'peach' 第一次出现在下标 6（已被跳过），第二次出现在下标 19，返回 19；找不到时返回 -1。",
+          "difficulty": 3,
+          "tags": ["find"]
+        },
+        {
+          "type": "single",
+          "stem": "当子串在字符串 s 中不存在时，s.index(sub) 的结果是",
+          "options": ["返回 -1", "返回 None", "抛出 ValueError", "抛出 KeyError"],
+          "answer": 2,
+          "explain": "find/rfind 找不到返回 -1；index/rindex 找不到抛出 ValueError（substring not found），这是两组方法的核心区别。",
+          "difficulty": 2,
+          "tags": ["index", "find"]
+        },
+        {
+          "type": "single",
+          "stem": "import re\nprint(re.findall('fo', 'The quick brown fox jumps for food'))\n输出结果是",
+          "options": ["['fo', 'fo']", "['fo', 'fo', 'fo']", "['fox', 'for', 'food']", "['f', 'o']"],
+          "answer": 1,
+          "explain": "findall 列出所有匹配项：'fo' 分别出现在 fox、for、food 中，共 3 次，返回 ['fo', 'fo', 'fo']，返回的是匹配到的内容而非所在单词。",
+          "difficulty": 2,
+          "tags": ["re方法", "findall"]
+        },
+        {
+          "type": "single",
+          "stem": "import re\nprint(re.findall('1+1=2', '1+1=2'))\n输出结果是",
+          "options": ["['1+1=2']", "[]", "['1', '1', '2']", "抛出语法错误"],
+          "answer": 1,
+          "explain": "+ 是元字符，表示前导字符重复 1 次或多次，模式 '1+1=2' 实际要求“连续两个及以上的 1 后接 =2”；字符串中 1 后面是加号，匹配失败，返回空列表。要匹配字面加号需转义：'1\\+1=2'。",
+          "difficulty": 3,
+          "tags": ["元字符", "转义"]
+        },
+        {
+          "type": "single",
+          "stem": "import re\nprint(re.findall(r'\\(note\\)', 'please(note)'))\n输出结果是",
+          "options": ["['note']", "['(note)']", "['please(note)']", "[]"],
+          "answer": 1,
+          "explain": "\\( 和 \\) 把圆括号转义成普通字符，匹配字面上的 '(note)'；若不转义写 '(note)'，括号成为分组，findall 将返回分组内容 ['note']。",
+          "difficulty": 2,
+          "tags": ["元字符", "转义"]
+        },
+        {
+          "type": "single",
+          "stem": "正则表达式中的预定义字符类 \\w 等价于",
+          "options": ["[0-9]", "[a-zA-Z]", "[a-zA-Z0-9_]", "[^a-zA-Z0-9_]"],
+          "answer": 2,
+          "explain": "\\w 匹配任何字母、数字以及下划线，等价于 [a-zA-Z0-9_]；\\W 是其否定形式，\\d 等价于 [0-9]，\\s 匹配空白字符。",
+          "difficulty": 1,
+          "tags": ["预定义字符类"]
+        },
+        {
+          "type": "single",
+          "stem": "import re\ns = '<book><title>Python</title>'\nprint(re.findall('<.+?>', s))\n输出结果是",
+          "options": ["['<book><title>Python</title>']", "['<book>', '<title>', '</title>']", "['<book>', '<title>']", "[]"],
+          "answer": 1,
+          "explain": ".+ 后加 ? 变为懒惰匹配，尽可能少地重复，遇到第一个 > 就结束，逐个匹配出三个标签；若写贪婪的 '<.+>'，会把整串作为一个最长匹配返回。",
+          "difficulty": 2,
+          "tags": ["贪婪与懒惰"]
+        },
+        {
+          "type": "single",
+          "stem": "import re\nprint(re.match('to', 'To be, or not to be'))\n输出结果是",
+          "options": ["None", "Match 对象（匹配成功）", "'to'", "['to']"],
+          "answer": 0,
+          "explain": "match 只从字符串开头匹配且区分大小写；字符串开头是大写 'To'，与模式 'to' 不符，返回 None。若用 re.search 则能找到后面的 'to'。",
+          "difficulty": 2,
+          "tags": ["re方法", "match"]
+        },
+        {
+          "type": "single",
+          "stem": "import re\nm = re.search('to', 'To be, or not to be')\n关于 m 的说法正确的是",
+          "options": ["m 是 None", "m 是 Match 对象，匹配到字符串中下标 14 开始的 'to'", "m 是列表 ['to']", "m 是布尔值 True"],
+          "answer": 1,
+          "explain": "search 扫描整个字符串，跳过开头的大写 'To'，在下标 14 处找到第一个 'to'，返回 Match 对象（span=(14, 16)）；找不到时才返回 None。",
+          "difficulty": 2,
+          "tags": ["re方法", "search"]
+        },
+        {
+          "type": "single",
+          "stem": "import re\ns = 'a s d'\nprint(re.sub('a|s|d', 'good', s))\n输出结果是",
+          "options": ["good good good", "good s d", "a s d", "goodgoodgood"],
+          "answer": 0,
+          "explain": "sub 把所有匹配项替换为指定文本：'a|s|d' 逐个匹配字符 a、s、d，各被替换成 'good'，空格保留，结果 'good good good'。",
+          "difficulty": 2,
+          "tags": ["re方法", "sub"]
+        },
+        {
+          "type": "single",
+          "stem": "import re\ntel = 'My No. is 0535-1234567, yours is 010-12345678'\nprint(re.findall(r'(\\d{3,4})-(\\d{7,8})', tel))\n输出结果是",
+          "options": ["[('0535', '1234567'), ('010', '12345678')]", "['0535-1234567', '010-12345678']", "[('0535-1234567',), ('010-12345678',)]", "[]"],
+          "answer": 0,
+          "explain": "模式含两个分组时，findall 返回每个匹配的分组内容元组组成的列表，而不是整段匹配：第一组 \\d{3,4} 匹配区号（0535、010），第二组 \\d{7,8} 匹配号码（1234567、12345678）。",
+          "difficulty": 3,
+          "tags": ["findall", "分组"]
+        },
+        {
+          "type": "judge",
+          "stem": "执行 import math 之后，可以直接写 sqrt(4) 计算平方根",
+          "answer": false,
+          "explain": "import math 只引入模块名，必须写 math.sqrt(4)；想直接写 sqrt(4) 需要 from math import sqrt。",
+          "difficulty": 1,
+          "tags": ["模块导入"]
+        },
+        {
+          "type": "judge",
+          "stem": "多个模块都用 from 模块 import * 方式导入时，同名函数可能产生名字冲突",
+          "answer": true,
+          "explain": "* 会把模块全部导出名字放进当前命名空间，不同模块的同名函数会相互覆盖，这是课件指出的这种导入方式的缺点。",
+          "difficulty": 2,
+          "tags": ["模块导入"]
+        },
+        {
+          "type": "judge",
+          "stem": "random.randint(a, b) 的返回值既可能是 a 也可能是 b",
+          "answer": true,
+          "explain": "randint(a, b) 是闭区间 [a, b] 上的随机整数，两端值都可能取到。",
+          "difficulty": 1,
+          "tags": ["random"]
+        },
+        {
+          "type": "judge",
+          "stem": "random.uniform(a, b) 返回 a 到 b 之间的随机整数",
+          "answer": false,
+          "explain": "uniform(a, b) 返回区间内的随机实数（浮点数）；随机整数应该用 randint(a, b)。",
+          "difficulty": 1,
+          "tags": ["random"]
+        },
+        {
+          "type": "judge",
+          "stem": "math 模块适用于复数运算",
+          "answer": false,
+          "explain": "math 模块只适用于实数计算，不支持复数；对负数开平方等复数运算需要用 cmath 模块。",
+          "difficulty": 2,
+          "tags": ["math"]
+        },
+        {
+          "type": "judge",
+          "stem": "math.sqrt(4) 的返回值是整数 2",
+          "answer": false,
+          "explain": "math.sqrt 返回浮点数，math.sqrt(4) 的结果是 2.0；类似地 fabs 也返回 float。",
+          "difficulty": 2,
+          "tags": ["math", "sqrt"]
+        },
+        {
+          "type": "judge",
+          "stem": "执行 ','.join([1, 2, 3]) 会抛出 TypeError",
+          "answer": true,
+          "explain": "join 要求序列中的元素全部是字符串，出现整数会抛 TypeError；应先转换，如 ','.join(str(x) for x in [1, 2, 3])。",
+          "difficulty": 2,
+          "tags": ["join", "易错"]
+        },
+        {
+          "type": "judge",
+          "stem": "'a,,b'.split(',') 的结果中包含一个空字符串元素",
+          "answer": true,
+          "explain": "split 严格按分隔符切分，两个连续逗号之间切出空字符串 ''，结果是 ['a', '', 'b']，需要自己过滤。",
+          "difficulty": 2,
+          "tags": ["split", "易错"]
+        },
+        {
+          "type": "judge",
+          "stem": "s.find(sub) 找不到子串时返回 0",
+          "answer": false,
+          "explain": "find 找不到返回 -1；返回 0 表示子串恰好出现在字符串开头，两者含义完全不同。",
+          "difficulty": 1,
+          "tags": ["find"]
+        },
+        {
+          "type": "judge",
+          "stem": "s.replace('a', 'b') 不会修改原字符串 s，而是返回一个新字符串",
+          "answer": true,
+          "explain": "字符串是不可变对象，lower/upper/replace/strip 等方法都只返回新字符串，原串保持不变。",
+          "difficulty": 1,
+          "tags": ["字符串不可变"]
+        },
+        {
+          "type": "judge",
+          "stem": "'123'.isdigit() 的返回值是 True",
+          "answer": true,
+          "explain": "isdigit 判断字符串是否全部由数字字符组成，'123' 满足返回 True；空字符串对它返回 False。",
+          "difficulty": 1,
+          "tags": ["字符串判断"]
+        },
+        {
+          "type": "judge",
+          "stem": "正则表达式中的元字符 . 默认可以匹配换行符",
+          "answer": false,
+          "explain": ". 匹配除换行符以外的任意单个字符；要让 . 也能匹配换行符，需要指定 re.S（DOTALL）选项。",
+          "difficulty": 2,
+          "tags": ["预定义字符类"]
+        },
+        {
+          "type": "judge",
+          "stem": "正则表达式中的 \\b 表示退格字符",
+          "answer": false,
+          "explain": "\\b 在正则表达式中表示单词边界；退格是它在 Python 普通字符串中的含义。所以写模式时要用原始字符串 r'\\b' 或写成 '\\\\b'，才能让正则引擎收到“单词边界”。",
+          "difficulty": 2,
+          "tags": ["边界匹配", "转义"]
+        },
+        {
+          "type": "judge",
+          "stem": "在 Python 中，原始字符串 r'\\d' 与普通字符串 '\\\\d' 表示同一个字符串",
+          "answer": true,
+          "explain": "r'\\d' 不做转义处理，内容就是反斜杠加 d；'\\\\d' 中 \\\\ 转义后也是一个反斜杠，两者等价，因此正则模式推荐用原始字符串书写。",
+          "difficulty": 3,
+          "tags": ["原始字符串"]
+        },
+        {
+          "type": "judge",
+          "stem": "re.match 只从字符串开头匹配，re.search 则可以在字符串任意位置寻找匹配",
+          "answer": true,
+          "explain": "match 要求模式出现在字符串开头（尾部有多余内容也能成功）；search 扫描全串，返回第一个匹配的 Match 对象，找不到返回 None。",
+          "difficulty": 2,
+          "tags": ["re方法"]
+        },
+        {
+          "type": "judge",
+          "stem": "在重复限定符后面加 ?（如 *?）会使其变为贪婪匹配，尽可能多地匹配字符",
+          "answer": false,
+          "explain": "恰好相反：限定符默认就是贪婪的（尽可能多），加 ? 后变为懒惰匹配（尽可能少），如 '<.+?>' 会逐个匹配 XML 标签。",
+          "difficulty": 2,
+          "tags": ["贪婪与懒惰"]
+        },
+        {
+          "type": "judge",
+          "stem": "re.subn(pat, repl, string) 返回一个元组（替换后的新字符串, 替换次数）",
+          "answer": true,
+          "explain": "sub 只返回替换后的新字符串；subn 额外返回替换发生的次数，便于统计。",
+          "difficulty": 2,
+          "tags": ["re方法", "subn"]
+        },
+        {
+          "type": "fill",
+          "stem": "要模拟掷骰子，生成 1 到 6 的随机整数：random.___(1, 6)",
+          "answer": "randint",
+          "alts": [],
+          "explain": "randint(1, 6) 返回闭区间 [1, 6] 内的随机整数，两端都能取到。",
+          "difficulty": 1,
+          "tags": ["random"]
+        },
+        {
+          "type": "fill",
+          "stem": "使用 math 模块计算 5 的平方根：math.___(5)",
+          "answer": "sqrt",
+          "alts": [],
+          "explain": "math.sqrt(x) 返回 x 的平方根（浮点数），math.sqrt(5) 约等于 2.236。",
+          "difficulty": 1,
+          "tags": ["math"]
+        },
+        {
+          "type": "fill",
+          "stem": "正则表达式中，匹配任意一个数字的预定义字符类是 ___（用反斜杠形式书写）",
+          "answer": "\\d",
+          "alts": ["[0-9]"],
+          "explain": "\\d 匹配任何数字，等价于字符类 [0-9]；对应的 \\D 匹配非数字字符。",
+          "difficulty": 1,
+          "tags": ["预定义字符类"]
+        },
+        {
+          "type": "fill",
+          "stem": "正则表达式中，表示 X 重复 n 到 m 次的量词写作 X___",
+          "answer": "{n,m}",
+          "alts": ["{n, m}"],
+          "explain": "{n,m} 表示重复 n 到 m 次；{n} 恰好 n 次，{n,} 至少 n 次，* + ? 分别是 {0,}、{1,}、{0,1} 的简写。",
+          "difficulty": 1,
+          "tags": ["重复限定符"]
+        },
+        {
+          "type": "fill",
+          "stem": "正则表达式的重复限定符默认采用___性匹配算法",
+          "answer": "贪婪",
+          "alts": ["贪婪性", "贪婪性匹配"],
+          "explain": "默认贪婪匹配：尽可能多地重复前导字符，失败时才回溯；在限定符后加 ? 变为懒惰匹配，尽可能少地重复。",
+          "difficulty": 2,
+          "tags": ["贪婪与懒惰"]
+        },
+        {
+          "type": "fill",
+          "stem": "re 模块中以列表形式返回字符串中模式所有匹配项的方法是 re.___",
+          "answer": "findall",
+          "alts": [],
+          "explain": "re.findall(pattern, string) 返回所有匹配的列表；若模式含有分组，返回的将是各分组内容元组组成的列表。",
+          "difficulty": 1,
+          "tags": ["re方法", "findall"]
+        },
+        {
+          "type": "fill",
+          "stem": "import re\nm = re.match(r'www\\.(\\w+)\\.\\w{3}', 'www.python.org')\nm.group(1) 的输出结果是 ___",
+          "answer": "python",
+          "alts": ["'python'"],
+          "explain": "group(0) 或 group() 是整体匹配 'www.python.org'；group(1) 是第一个分组 (\\w+) 匹配到的内容 'python'。",
+          "difficulty": 2,
+          "tags": ["Match对象", "分组"]
+        },
+        {
+          "type": "fill",
+          "stem": "print('a,b,,c'.split(','))\n输出结果是 ___",
+          "answer": "['a', 'b', '', 'c']",
+          "alts": ["['a','b','','c']"],
+          "explain": "两个连续逗号之间切出一个空字符串 ''，split 不会自动丢弃它，结果共 4 个元素。",
+          "difficulty": 3,
+          "tags": ["split", "易错"]
+        }
+      ],
+      "flashcards": [
+        {"term": "模块（module）", "def": "一个 Python 源代码文件，包含定义的函数、类和变量，用 import 加载以实现代码重用。"},
+        {"term": "导入的三种形式", "def": "import m 后用 m.f()；from m import f 后直接用 f()；from m import f as 别名；from m import * 导入全部名字、易冲突。"},
+        {"term": "random 常用函数", "def": "random() 取 [0,1) 实数，randint(a,b) 取闭区间整数，uniform(a,b) 取区间实数，choice(seq) 随机取一个元素，sample(seq,n) 取 n 个不同元素。"},
+        {"term": "math 常用函数", "def": "sqrt、pow、ceil、floor、trunc、fabs、factorial、log(x[,base])、gcd、comb/perm、degrees/radians，常量 pi 和 e；只支持实数不支持复数。"},
+        {"term": "string 模块常量", "def": "ascii_letters（全部大小写字母）、ascii_lowercase/ascii_uppercase、digits（'0123456789'）、punctuation（标点）、whitespace（空白字符）。"},
+        {"term": "str.split 与 join", "def": "split(sep) 按分隔符切成列表，不传参数按任意连续空白切分并丢弃空串；sep.join(字符串序列) 拼接，二者互为逆操作。"},
+        {"term": "正则元字符分类", "def": "字符类 [abc]、[^abc]、[a-z]；预定义类 . \\d \\D \\s \\S \\w \\W；边界 ^ $ \\b \\B；重复 * + ? {n} {n,} {n,m}；分组 ()；选择 |。"},
+        {"term": "贪婪与懒惰匹配", "def": "重复限定符默认贪婪、尽可能多匹配；在限定符后加 ?（如 *?、+?、{n,m}?）变为懒惰、尽可能少匹配。"},
+        {"term": "re 模块主要方法", "def": "findall 返回所有匹配列表，match 从开头匹配，search 全串搜索，split 按模式切分，sub/subn 替换，compile 预编译；可用 re.I 忽略大小写等 flags。"},
+        {"term": "Match 对象", "def": "match/search 成功时返回：group()/group(0) 取整体匹配，group(1) 取第 1 个分组，groups() 取所有分组元组，start/end/span 取位置信息；失败返回 None。"}
+      ],
+      "pitfalls": [
+        "re.match 只要求开头匹配成功，尾部有多余内容也算匹配；要做整串格式校验应使用 re.fullmatch 或在模式两端加 ^ 和 $。",
+        "正则模式字符串建议一律用原始字符串 r'...' 书写，否则 Python 会先转义反斜杠，如 '\\b' 变成退格字符而不是单词边界。",
+        "re.findall 在模式含有分组时，返回的是各分组内容元组组成的列表，而不是整段匹配文本。",
+        "选择符 | 的优先级最低、作用范围常比想象的大，需要整体选择时要用分组括起来，如 (red|green|blue)。",
+        "str.split(',') 遇到连续分隔符会产生空字符串元素；sep.join(...) 要求序列元素全是字符串，否则抛 TypeError。"
+      ]
+    }
+  ]
+}

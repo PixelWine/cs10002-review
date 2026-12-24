@@ -1,0 +1,1316 @@
+{
+  "lectures": [
+    {
+      "id": 3,
+      "title": "AI 辅助编程方法论",
+      "questions": [
+        {
+          "type": "single",
+          "stem": "RTCF 提示词框架中，R（Role）指的是什么？",
+          "options": [
+            "为任务提供背景信息与限制条件",
+            "规定 AI 回答的输出形式",
+            "为 AI 设定身份，例如「你是一位经验丰富的 Python 程序员」",
+            "明确要 AI 完成的具体任务"
+          ],
+          "answer": 2,
+          "explain": "R=Role 即给 AI 设定身份；T=Task 明确任务，C=Context 给背景与限制，F=Format 规定输出形式。",
+          "difficulty": 1,
+          "tags": [
+            "RTCF",
+            "提示词设计"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "RTCF 提示词框架中，T（Task）要求写清的是？",
+          "options": [
+            "要 AI 完成的具体任务，表述要明确具体",
+            "AI 扮演的角色身份",
+            "输出内容的排版格式",
+            "AI 模型使用的训练数据"
+          ],
+          "answer": 0,
+          "explain": "T=Task 指明确说清要完成什么，如「编写一个统计词频的函数」；身份是 Role，输出形式是 Format。",
+          "difficulty": 1,
+          "tags": [
+            "RTCF",
+            "提示词设计"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "按 RTCF 框架写提示词时，下列内容属于 C（Context）的是？",
+          "options": [
+            "规定只输出代码、不要解释",
+            "设定 AI 是课程助教",
+            "要求 AI 附上测试用例",
+            "说明已有的代码、输入输出与限制条件"
+          ],
+          "answer": 3,
+          "explain": "Context 补充背景信息：输入输出、已有代码、限制条件等；「只给代码」「附测试」属于 Format 对输出形式的规定。",
+          "difficulty": 2,
+          "tags": [
+            "RTCF",
+            "提示词设计"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "你希望 AI「只给代码、附逐行注释、再给一组测试用例」。这些要求属于 RTCF 中的哪个要素？",
+          "options": [
+            "Role（角色）",
+            "Format（输出格式）",
+            "Task（任务）",
+            "Context（背景）"
+          ],
+          "answer": 1,
+          "explain": "规定输出的形式（只给代码/加注释/给测试）正是 Format 要素的内容。",
+          "difficulty": 2,
+          "tags": [
+            "RTCF"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "AI 辅助编程中的「幻觉」现象指的是？",
+          "options": [
+            "AI 拒绝回答某些问题",
+            "AI 编造不存在的函数或参数，给出看似合理却跑不通的代码",
+            "AI 回答速度过慢导致超时",
+            "AI 自动删除用户已有的代码"
+          ],
+          "answer": 1,
+          "explain": "幻觉指 AI 一本正经地编造不存在的函数/参数、给出看似正确实际无法运行的代码，因此生成结果必须人工阅读并运行验证。",
+          "difficulty": 1,
+          "tags": [
+            "AI能力边界",
+            "幻觉"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "对 AI 生成的代码，正确的做法是？",
+          "options": [
+            "看起来合理就直接使用",
+            "同学用同样的提示词没出问题就直接使用",
+            "只需检查代码格式是否美观",
+            "人工阅读并运行验证后再采用"
+          ],
+          "answer": 3,
+          "explain": "AI 会产生幻觉、上下文过长还会互相干扰，任何生成结果都是草稿而不是结论，必须阅读并运行验证后再采用。",
+          "difficulty": 1,
+          "tags": [
+            "AI能力边界",
+            "验证"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "让 AI 帮助排查程序运行错误时，最应该提供的材料组合是？",
+          "options": [
+            "报错原文（Traceback）、相关代码和期望行为的描述",
+            "只说「程序有 bug，帮我修」",
+            "只给一张程序运行界面的截图",
+            "只描述电脑的硬件配置"
+          ],
+          "answer": 0,
+          "explain": "错误排查场景要给 AI 报错原文、相关代码与期望结果，上下文充分才能定位准确；只给一句模糊描述容易跑偏。",
+          "difficulty": 2,
+          "tags": [
+            "提问设计",
+            "上下文"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "需要 AI 帮助完成一个较大的综合任务时，更合适的提问策略是？",
+          "options": [
+            "把所有要求一次性写进一条提示词，一步到位",
+            "只给模糊需求，让 AI 自由发挥",
+            "拆成若干小问题，每次提问范围小、聚焦一类要求",
+            "反复询问同一个完整的大问题直到满意"
+          ],
+          "answer": 2,
+          "explain": "一次塞太多要求容易导致遗漏或跑偏；把大任务拆成子问题分别问，单次范围小、聚焦，生成质量更高。",
+          "difficulty": 2,
+          "tags": [
+            "提问设计",
+            "上下文"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "代码重构的根本前提是？",
+          "options": [
+            "程序性能大幅提升",
+            "改变程序的输入输出接口",
+            "把所有代码全部推倒重写",
+            "外部功能保持不变"
+          ],
+          "answer": 3,
+          "explain": "重构是在外部功能不变的前提下调整代码内部结构；一旦功能变了，就不是重构而是重新开发。",
+          "difficulty": 1,
+          "tags": [
+            "重构"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "关于重构的节奏，本讲推荐的做法是？",
+          "options": [
+            "一次做多处大改动，最后统一测试",
+            "小步修改，每改一处立即运行验证",
+            "先随意改，出问题再逐个修",
+            "只改注释不改代码，保证绝对安全"
+          ],
+          "answer": 1,
+          "explain": "小步修改、每改一处立即验证，并配合测试先行，才能在出错时快速定位是哪一步引入的问题。",
+          "difficulty": 2,
+          "tags": [
+            "重构"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "下列哪一项不属于本讲提到的常见重构手法？",
+          "options": [
+            "给变量和函数起有意义的名字",
+            "把重复出现的代码提取为函数",
+            "改变程序的外部功能使其更强大",
+            "为容易出错的输入补充异常处理"
+          ],
+          "answer": 2,
+          "explain": "重构的前提是外部功能不变；有意义命名、提取重复代码、补异常处理、用内置函数/推导式替代手写循环等才是常见重构手法。",
+          "difficulty": 2,
+          "tags": [
+            "重构"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "要求 AI 对代码进行重构时，为了能够验收，提示词中必须同时要求？",
+          "options": [
+            "保持功能不变，并附上测试用例",
+            "代码行数尽可能多",
+            "使用最新最冷门的语法",
+            "回答速度尽可能快"
+          ],
+          "answer": 0,
+          "explain": "没有「功能不变」就没有验收标准，没有测试用例就无法验证功能是否真的不变，二者缺一不可。",
+          "difficulty": 2,
+          "tags": [
+            "重构",
+            "提示词设计"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "按本讲的优化重构提示词模板，正确的书写顺序是？",
+          "options": [
+            "背景 → 约束（不改接口/功能）→ 目标（可读性/去重/性能/健壮性）→ 要求解释修改原因 → 要求附测试用例",
+            "直接要代码 → 补背景 → 设角色 → 提格式",
+            "目标 → 背景 → 格式 → 约束 → 测试用例",
+            "约束 → 格式 → 背景 → 目标 → 角色"
+          ],
+          "answer": 0,
+          "explain": "模板按「背景 → 约束 → 目标 → 要求解释修改原因 → 要求附测试用例」的顺序写，且一次只提一类要求。",
+          "difficulty": 3,
+          "tags": [
+            "重构",
+            "提示词模板"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "重构提示词中「一次只提一类要求」的主要好处是？",
+          "options": [
+            "节省提示词的字数",
+            "让 AI 回答得更快",
+            "降低 AI 的改动范围，便于对照验收",
+            "彻底避免 AI 产生幻觉"
+          ],
+          "answer": 2,
+          "explain": "一次只提一类要求能限制 AI 的改动范围，改完一项核对一项，便于验收；幻觉无法靠这一点彻底避免。",
+          "difficulty": 2,
+          "tags": [
+            "重构",
+            "提示词设计"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "关于提问的上下文，下列说法符合本讲观点的是？",
+          "options": [
+            "上下文越长越好，能贴的都贴上",
+            "上下文过长或太杂会互相干扰，影响生成质量",
+            "上下文对生成质量没有影响",
+            "完全不需要提供已有代码，AI 自己都能猜到"
+          ],
+          "answer": 1,
+          "explain": "无关内容过多会互相干扰；应把相关代码、报错原文、期望结果一起给，而不是无差别堆砌材料。",
+          "difficulty": 2,
+          "tags": [
+            "上下文",
+            "AI能力边界"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "要让 AI 重构一段成绩统计代码，下列提示词中写得最好的是？",
+          "options": [
+            "帮我优化一下这段代码。",
+            "这段代码对不对？",
+            "把这段代码重写一遍，要更快、更漂亮、加注释、写文档，顺便把所有功能都测试一遍。",
+            "你是一位经验丰富的 Python 程序员。请重构下面的成绩统计函数：保持函数接口与功能不变，只改进命名并消除重复代码；输出重构后的代码，解释每处修改的原因，并附一组测试用例。"
+          ],
+          "answer": 3,
+          "explain": "最佳提示词四要素齐全（角色/任务/约束/格式），并要求功能不变、解释修改原因、附测试用例，可验收；「帮我优化一下」「对不对」过于模糊，「更快更漂亮加注释写文档全测试」一次塞入多类要求容易遗漏跑偏。",
+          "difficulty": 3,
+          "tags": [
+            "RTCF",
+            "提示词设计",
+            "重构"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "AI 生成的代码只要看起来合理，就可以不运行验证直接使用。",
+          "answer": false,
+          "explain": "AI 会产生幻觉，看似合理的代码可能根本跑不通或结果错误；任何生成结果都要人工阅读并运行验证。",
+          "difficulty": 1,
+          "tags": [
+            "验证",
+            "AI能力边界"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "RTCF 框架中的 Format 要素用于给 AI 设定身份角色。",
+          "answer": false,
+          "explain": "设定身份角色的是 Role；Format 规定的是输出形式，如只给代码、加注释、给测试。",
+          "difficulty": 1,
+          "tags": [
+            "RTCF"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "验证 AI 生成的代码时，测试用例应覆盖正常、边界、异常几类情况。",
+          "answer": true,
+          "explain": "正常、边界、异常三类用例配合与实际预期输出的对比，才能较完整地验证代码正确性。",
+          "difficulty": 2,
+          "tags": [
+            "验证"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "重构的前提是程序的外部功能保持不变。",
+          "answer": true,
+          "explain": "重构只调整代码内部结构、提升可读性等质量属性，外部行为必须保持一致。",
+          "difficulty": 1,
+          "tags": [
+            "重构"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "要求 AI 重构时不需要它给测试用例，自己读一遍觉得代码更漂亮就可以验收。",
+          "answer": false,
+          "explain": "没有测试用例就无法验证功能是否真的不变，无法验收；必须同时要求「保持功能不变 + 给测试用例」。",
+          "difficulty": 2,
+          "tags": [
+            "重构",
+            "验证"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "把大任务拆成小问题分别提问，可以减少 AI 回答中的遗漏和跑偏。",
+          "answer": true,
+          "explain": "拆小后单次提问范围小、聚焦，AI 更容易完整覆盖每项要求。",
+          "difficulty": 1,
+          "tags": [
+            "提问设计"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "AI 不会编造不存在的函数或参数。",
+          "answer": false,
+          "explain": "编造不存在的函数/参数正是 AI「幻觉」的典型表现，所以生成结果必须运行验证。",
+          "difficulty": 1,
+          "tags": [
+            "幻觉",
+            "AI能力边界"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "重构时应尽量一次性多改一些地方，等全部改完后再统一运行测试。",
+          "answer": false,
+          "explain": "应小步修改、每改一处立即运行验证；一次改太多，出错时难以定位是哪处改动引入的问题。",
+          "difficulty": 2,
+          "tags": [
+            "重构"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "向 AI 提问时，把相关代码、报错原文和期望结果一起给出，能提高生成质量。",
+          "answer": true,
+          "explain": "充分且相关的上下文是高质量生成的关键；只给一句模糊描述容易让 AI 猜测跑偏。",
+          "difficulty": 1,
+          "tags": [
+            "上下文",
+            "提问设计"
+          ]
+        },
+        {
+          "type": "fill",
+          "stem": "RTCF 提示词框架中，R 代表 ___，用于为 AI 设定身份。",
+          "answer": "Role",
+          "alts": [
+            "角色",
+            "role"
+          ],
+          "explain": "RTCF 四要素为 Role、Task、Context、Format；R 即 Role，给 AI 设定身份。",
+          "difficulty": 1,
+          "tags": [
+            "RTCF"
+          ]
+        },
+        {
+          "type": "fill",
+          "stem": "AI 编造不存在的函数或参数、给出看似合理却跑不通的代码，这种现象称为 ___。",
+          "answer": "幻觉",
+          "alts": [
+            "幻觉现象",
+            "AI幻觉"
+          ],
+          "explain": "幻觉是 AI 的典型缺陷，因此任何生成结果都要人工阅读并运行验证。",
+          "difficulty": 1,
+          "tags": [
+            "幻觉"
+          ]
+        },
+        {
+          "type": "fill",
+          "stem": "代码重构是指在保持 ___ 不变的前提下，调整代码内部结构。",
+          "answer": "功能",
+          "alts": [
+            "外部功能",
+            "外部行为"
+          ],
+          "explain": "重构最根本的前提是外部功能不变，只改进内部结构与可读性。",
+          "difficulty": 1,
+          "tags": [
+            "重构"
+          ]
+        },
+        {
+          "type": "fill",
+          "stem": "RTCF 四要素分别是 Role、___、Context 和 Format。",
+          "answer": "Task",
+          "alts": [
+            "任务",
+            "T"
+          ],
+          "explain": "T=Task，明确要 AI 完成的具体任务。",
+          "difficulty": 1,
+          "tags": [
+            "RTCF"
+          ]
+        },
+        {
+          "type": "fill",
+          "stem": "验证 AI 生成的代码时，除了正常用例和边界用例，还应设计 ___ 用例，检查程序对非法输入的容错。",
+          "answer": "异常",
+          "alts": [
+            "异常输入",
+            "异常情况"
+          ],
+          "explain": "正常、边界、异常三类测试用例结合对比实际输出与预期，才构成完整的验证。",
+          "difficulty": 2,
+          "tags": [
+            "验证"
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "term": "RTCF 提示词框架",
+          "def": "撰写提示词的四要素：Role 角色、Task 任务、Context 背景/限制、Format 输出格式，写完逐项自查"
+        },
+        {
+          "term": "Role（R）",
+          "def": "为 AI 设定身份，如「你是一位经验丰富的 Python 程序员」"
+        },
+        {
+          "term": "Task（T）",
+          "def": "明确、具体地写出要 AI 完成什么任务"
+        },
+        {
+          "term": "Context（C）",
+          "def": "补充输入输出、已有代码、限制条件等背景信息"
+        },
+        {
+          "term": "Format（F）",
+          "def": "规定输出形式：只给代码、加注释、附测试用例等"
+        },
+        {
+          "term": "AI 幻觉",
+          "def": "AI 编造不存在的函数/参数、给出看似合理却跑不通的代码的现象"
+        },
+        {
+          "term": "重构",
+          "def": "在外部功能不变的前提下调整代码结构，提升可读性与健壮性"
+        },
+        {
+          "term": "测试先行",
+          "def": "重构前先准备好测试，小步修改并随时运行验证"
+        },
+        {
+          "term": "拆分提问",
+          "def": "把大任务拆成小问题分别问，单次范围小、聚焦一类要求"
+        },
+        {
+          "term": "生成代码的验证",
+          "def": "设计正常/边界/异常用例，对比实际输出与预期，不只看代码「像不像对的」"
+        }
+      ],
+      "pitfalls": [
+        "提示词题最忌只写「帮我优化一下」：没有角色、约束和验收标准，分数上不去。",
+        "要求 AI 重构时必须同时要求「保持功能不变 + 给测试用例」，否则无法验收。",
+        "AI 会产生幻觉：编造的函数和参数以假乱真，任何生成结果都要阅读并运行验证。",
+        "上下文过长或太杂会互相干扰，应只给相关代码、报错原文和期望结果。",
+        "答「为什么这样组织提示词」时要落到可测试、可复用、可验收等具体收益，不要空谈。"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "流程控制",
+      "questions": [
+        {
+          "type": "single",
+          "stem": "下列哪一项不属于结构化程序的三种基本控制结构？",
+          "options": [
+            "顺序结构",
+            "goto 跳转结构",
+            "循环结构",
+            "分支结构"
+          ],
+          "answer": 1,
+          "explain": "三种基本控制结构是顺序、分支（选择）、循环，任何程序都可由它们组合实现；结构化编程不依赖 goto 式跳转。",
+          "difficulty": 1,
+          "tags": [
+            "控制结构"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "执行 list(range(5)) 的结果是？",
+          "options": [
+            "[1, 2, 3, 4, 5]",
+            "[1, 2, 3, 4]",
+            "[0, 1, 2, 3, 4, 5]",
+            "[0, 1, 2, 3, 4]"
+          ],
+          "answer": 3,
+          "explain": "range(5) 的 start 默认为 0，左闭右开不包含 stop 值 5，产生 0~4。",
+          "difficulty": 1,
+          "tags": [
+            "range"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "执行 list(range(1, 10, 2)) 的结果是？",
+          "options": [
+            "[1, 3, 5, 7, 9]",
+            "[1, 3, 5, 7]",
+            "[2, 4, 6, 8]",
+            "[1, 2, 3, 4, 5, 6, 7, 8, 9]"
+          ],
+          "answer": 0,
+          "explain": "从 1 开始步长为 2，到 10 之前（不含 10）结束：1, 3, 5, 7, 9。",
+          "difficulty": 1,
+          "tags": [
+            "range"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "执行 list(range(9, 0, -2)) 的结果是？",
+          "options": [
+            "[1, 3, 5, 7, 9]",
+            "[9, 7, 5, 3, 1, -1]",
+            "[9, 7, 5, 3, 1]",
+            "[9, 8, 7, 6, 5, 4, 3, 2, 1]"
+          ],
+          "answer": 2,
+          "explain": "步长为负时要求 start > stop，从 9 开始每次减 2，到 0 之前（不含 0）结束：9, 7, 5, 3, 1。",
+          "difficulty": 2,
+          "tags": [
+            "range",
+            "负步长"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\nscore = 88\nif score >= 90:\n    print('A')\nelif score >= 80:\n    print('B')\nelif score >= 70:\n    print('C')\nelse:\n    print('D')",
+          "options": [
+            "A",
+            "C",
+            "B",
+            "D"
+          ],
+          "answer": 2,
+          "explain": "自上而下判断：88>=90 不成立，88>=80 成立打印 B，后面的分支不再判断。",
+          "difficulty": 1,
+          "tags": [
+            "if-elif-else"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\nx = 75\nif x >= 60:\n    print('Pass')\nelif x >= 70:\n    print('Good')\nelse:\n    print('Fail')",
+          "options": [
+            "Pass",
+            "Good",
+            "Fail",
+            "Pass 和 Good"
+          ],
+          "answer": 0,
+          "explain": "if-elif 只执行第一个成立的分支：75>=60 先成立打印 Pass，虽然 75>=70 也成立，但不再判断；条件重叠时书写顺序会改变结果。",
+          "difficulty": 2,
+          "tags": [
+            "if-elif-else"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\na = 5\nb = 6 if a > 13 else 9\nprint(b)",
+          "options": [
+            "6",
+            "报错",
+            "5",
+            "9"
+          ],
+          "answer": 3,
+          "explain": "条件 a > 13 为 False，条件表达式取 else 后的值 9 赋给 b。",
+          "difficulty": 1,
+          "tags": [
+            "条件表达式"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "已知未导入 random 模块，阅读程序，判断运行结果：\nimport math\nx = math.sqrt(9) if 5 > 3 else random.randint(1, 100)\nprint(x)",
+          "options": [
+            "抛出 NameError，因为 random 未导入",
+            "输出 3.0",
+            "抛出 SyntaxError",
+            "输出 9"
+          ],
+          "answer": 1,
+          "explain": "条件表达式具有惰性求值：5>3 为 True，只计算 math.sqrt(9)，else 分支的 random.randint(...) 根本不会被求值，因此不报错，输出 3.0。",
+          "difficulty": 3,
+          "tags": [
+            "条件表达式",
+            "惰性求值"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "pass 语句的作用是？",
+          "options": [
+            "空语句，什么也不做，只占住语法位置",
+            "跳过本次迭代的剩余语句",
+            "结束整个循环",
+            "跳过下一个分支"
+          ],
+          "answer": 0,
+          "explain": "pass 是空语句/占位符，执行时什么都不做；它不会跳过后续语句，也不会中断循环。",
+          "difficulty": 1,
+          "tags": [
+            "pass"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\nfor i in range(3):\n    if i == 1:\n        pass\n    print(i, end='')",
+          "options": [
+            "01",
+            "02",
+            "012",
+            "1"
+          ],
+          "answer": 2,
+          "explain": "pass 什么也不做，也不会跳过 print，三次循环都执行 print(i, end='')，输出 012。",
+          "difficulty": 2,
+          "tags": [
+            "pass",
+            "for循环"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\nfor i in range(5):\n    if i == 3:\n        break\n    print(i, end=' ')\nprint('end')",
+          "options": [
+            "0 1 2 3 end",
+            "0 1 2 end",
+            "0 1 2",
+            "0 1 2 3"
+          ],
+          "answer": 1,
+          "explain": "i=3 时 break 立即结束整个循环，3 不会被打印；循环之后的 print('end') 照常执行。",
+          "difficulty": 1,
+          "tags": [
+            "break"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\nfor i in range(5):\n    if i % 2 == 0:\n        continue\n    print(i, end=' ')",
+          "options": [
+            "0 1 2 3 4",
+            "0 2 4",
+            "1 3 5",
+            "1 3"
+          ],
+          "answer": 3,
+          "explain": "偶数（0、2、4）触发 continue 跳过本次打印，只有 1 和 3 被输出。",
+          "difficulty": 1,
+          "tags": [
+            "continue"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\nfor i in range(3):\n    if i == 5:\n        break\nelse:\n    print('done')",
+          "options": [
+            "done 打印三次",
+            "无输出",
+            "报错",
+            "done"
+          ],
+          "answer": 3,
+          "explain": "i 只取 0、1、2，永远不会等于 5，循环没有 break、正常结束，因此执行 else 子句打印一次 done。",
+          "difficulty": 2,
+          "tags": [
+            "循环else"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\nfor i in range(3):\n    if i == 1:\n        break\nelse:\n    print('done')\nprint(i)",
+          "options": [
+            "done",
+            "1",
+            "0",
+            "先输出 done 再输出 1"
+          ],
+          "answer": 1,
+          "explain": "i=1 时 break 结束循环，被 break 打断后 else 子句不执行；循环变量 i 在循环结束后仍存在，值为 break 时的 1。",
+          "difficulty": 3,
+          "tags": [
+            "循环else",
+            "break"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "配合循环使用的 else 子句，书写时必须与什么对齐？",
+          "options": [
+            "循环体内的最后一条语句",
+            "循环体内的 if 语句",
+            "for 或 while 语句",
+            "最内层的 if 语句"
+          ],
+          "answer": 2,
+          "explain": "循环的 else 与 for/while 配对并对齐，表示「循环正常结束（未被 break 打断）时执行」，它不是 if 的 else。",
+          "difficulty": 2,
+          "tags": [
+            "循环else"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\nn = 10\ns = 0\nwhile n > 0:\n    s += n\n    n -= 3\nprint(s, n)",
+          "options": [
+            "22 -2",
+            "22 1",
+            "21 -2",
+            "28 -2"
+          ],
+          "answer": 0,
+          "explain": "逐轮执行：s=10,n=7；s=17,n=4；s=21,n=1；s=22,n=-2；此时 n>0 不成立退出循环，输出 22 -2。",
+          "difficulty": 3,
+          "tags": [
+            "while循环"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\ncount = 0\nwhile True:\n    count += 1\n    if count * count > 50:\n        break\nprint(count)",
+          "options": [
+            "7",
+            "8",
+            "9",
+            "死循环，无输出"
+          ],
+          "answer": 1,
+          "explain": "count=7 时 49>50 不成立继续循环；count=8 时 64>50 成立执行 break，输出 8。",
+          "difficulty": 2,
+          "tags": [
+            "while循环",
+            "break"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\ns = 0\nfor i in range(1, 4):\n    for j in range(1, 3):\n        s += 1\nprint(s)",
+          "options": [
+            "6",
+            "5",
+            "3",
+            "2"
+          ],
+          "answer": 0,
+          "explain": "外层 i 取 1、2、3 共 3 轮，每轮内层 j 取 1、2 共 2 轮，s 累加 3×2=6 次。",
+          "difficulty": 2,
+          "tags": [
+            "嵌套循环"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\nfor i in range(3):\n    for j in range(3):\n        if j == 1:\n            break\n        print(i, j, end=';')",
+          "options": [
+            "0 0;",
+            "0 0;0 1;1 0;1 1;2 0;2 1;",
+            "0 0;1 1;2 2;",
+            "0 0;1 0;2 0;"
+          ],
+          "answer": 3,
+          "explain": "内层 j=1 时 break 只结束最内层循环，外层每一轮都只打印了 j=0 的组合，故输出 0 0;1 0;2 0;。",
+          "difficulty": 3,
+          "tags": [
+            "嵌套循环",
+            "break"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\nn = 9\nfor i in range(2, n):\n    if n % i == 0:\n        print('不是素数')\n        break\nelse:\n    print('是素数')",
+          "options": [
+            "先输出 不是素数 再输出 是素数",
+            "是素数",
+            "不是素数",
+            "无输出"
+          ],
+          "answer": 2,
+          "explain": "i=2 时 9%2≠0；i=3 时 9%3==0 成立，打印「不是素数」并 break；被 break 打断后 else 子句不执行。",
+          "difficulty": 2,
+          "tags": [
+            "循环else",
+            "枚举"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "要判断整数 n 是否为偶数，应使用的条件是？",
+          "options": [
+            "n % 2 == 1",
+            "n // 2 == 0",
+            "n % 2 == 0",
+            "n / 2 == 1"
+          ],
+          "answer": 2,
+          "explain": "偶数的定义是被 2 整除余数为 0，用 % 取余判断；n//2==0 只在 n 为 0 或 1 时成立，含义完全不同。",
+          "difficulty": 1,
+          "tags": [
+            "分支结构",
+            "运算符"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\nfor i in range(3):\n    pass\nprint(i)",
+          "options": [
+            "报错，i 已不存在",
+            "3",
+            "0",
+            "2"
+          ],
+          "answer": 3,
+          "explain": "循环变量在循环结束后仍然存在，值为最后一次迭代的 2（range(3) 产生 0、1、2）。",
+          "difficulty": 2,
+          "tags": [
+            "for循环",
+            "易错点"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\nword = 'Python'\ncount = 0\nfor ch in word:\n    if ch in 'aeiou':\n        count += 1\nprint(count)",
+          "options": [
+            "1",
+            "2",
+            "0",
+            "3"
+          ],
+          "answer": 0,
+          "explain": "逐字符检查 P、y、t、h、o、n，只有 o 出现在 'aeiou' 中（y 不算），count 为 1。",
+          "difficulty": 2,
+          "tags": [
+            "for循环",
+            "计数"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，判断输出的图形：\nfor i in range(1, 4):\n    for j in range(i):\n        print('*', end='')\n    print()",
+          "options": [
+            "共 3 行星号，每行分别 3、2、1 颗",
+            "共 3 行星号，每行分别 1、2、3 颗，呈直角三角形",
+            "共 1 行，输出 6 颗星号",
+            "共 2 行星号，每行分别 1、2 颗"
+          ],
+          "answer": 1,
+          "explain": "i 依次取 1、2、3，内层循环打印 i 颗星后 print() 换行，所以三行分别 1、2、3 颗星。",
+          "difficulty": 2,
+          "tags": [
+            "嵌套循环",
+            "打印图形"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\ntotal = 0\nfor i in range(1, 6):\n    if i % 2 == 0:\n        total += i\nprint(total)",
+          "options": [
+            "6",
+            "9",
+            "15",
+            "4"
+          ],
+          "answer": 0,
+          "explain": "range(1,6) 中的偶数是 2 和 4，只累加它们：total = 2 + 4 = 6。",
+          "difficulty": 1,
+          "tags": [
+            "累加",
+            "for循环"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "阅读程序，写出输出结果：\ns = 0\nn = 17\nfor i in range(2, n):\n    if n % i == 0:\n        s += 1\nprint(s)",
+          "options": [
+            "1",
+            "0",
+            "2",
+            "16"
+          ],
+          "answer": 1,
+          "explain": "17 是素数，在 2~16 中没有能整除它的 i，条件从未成立，s 保持 0。",
+          "difficulty": 2,
+          "tags": [
+            "计数",
+            "枚举"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "与 for 循环相比，while 循环更适合的场景是？",
+          "options": [
+            "需要依次遍历列表中每个元素",
+            "需要生成一个固定长度的整数序列",
+            "循环次数不确定，但有明确的停止条件",
+            "需要依次取出字符串中的每个字符"
+          ],
+          "answer": 2,
+          "explain": "while 基于条件重复执行，适合次数不确定但有明确停止条件的场景；遍历可迭代对象、次数已知时用 for 更合适。",
+          "difficulty": 2,
+          "tags": [
+            "while循环"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "random 模块中，返回 [0, 1) 区间随机浮点数的函数是？",
+          "options": [
+            "random.seed()",
+            "random.randint(0, 1)",
+            "random.uniform(1, 10)",
+            "random.random()"
+          ],
+          "answer": 3,
+          "explain": "random() 返回 [0,1) 的随机浮点数；randint(a,b) 返回 [a,b] 随机整数，uniform(1,10) 返回 [1,10] 随机浮点数，seed 用于设置随机种子。",
+          "difficulty": 1,
+          "tags": [
+            "random"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "用蒙特卡洛方法估算 π 的基本思想是？",
+          "options": [
+            "用解析公式直接推导精确值",
+            "用递归把问题不断分成两半",
+            "枚举所有整数逐一验证",
+            "大量随机投点，用落入圆内的点占总点数的比例进行统计估计"
+          ],
+          "answer": 3,
+          "explain": "在包含圆的正方形内随机投大量点，点落入圆内的比例近似面积之比，据此估计 π；这是基于概率与随机抽样的方法。",
+          "difficulty": 2,
+          "tags": [
+            "蒙特卡洛",
+            "random"
+          ]
+        },
+        {
+          "type": "single",
+          "stem": "match-case 结构中，case _ 表示？",
+          "options": [
+            "表示这一行是注释，不会执行",
+            "表示该分支为空，等价于 pass",
+            "通配符，匹配所有未被前面模式匹配到的情况",
+            "语法错误，case 后必须有具体值"
+          ],
+          "answer": 2,
+          "explain": "_ 是通配符，兜住所有未被前面 case 匹配的情况，类似其他语言 switch 中的 default。",
+          "difficulty": 1,
+          "tags": [
+            "match-case"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "range(1, 10) 会生成 1 到 10 的整数，包含 10。",
+          "answer": false,
+          "explain": "range 是左闭右开区间，range(1, 10) 生成 1~9，不包含 stop 值 10。",
+          "difficulty": 1,
+          "tags": [
+            "range"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "用 for i in range(len(a)) 遍历列表 a 时，i 的最大取值是 len(a)-1。",
+          "answer": true,
+          "explain": "range(len(a)) 生成 0 到 len(a)-1；若误写成 range(len(a)+1) 则 i 会取到 len(a) 导致索引越界。",
+          "difficulty": 2,
+          "tags": [
+            "range",
+            "易错点"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "continue 语句会立即结束整个循环。",
+          "answer": false,
+          "explain": "continue 只结束本次迭代、进入下一次循环；结束整个循环的是 break。",
+          "difficulty": 1,
+          "tags": [
+            "continue",
+            "break"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "在嵌套循环中，break 只影响它所在的那一层（最内层）循环。",
+          "answer": true,
+          "explain": "break 和 continue 都只作用于所在的那一层循环，外层循环不受影响、继续执行。",
+          "difficulty": 2,
+          "tags": [
+            "break",
+            "嵌套循环"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "循环被 break 打断后，循环后面的 else 子句仍然会执行。",
+          "answer": false,
+          "explain": "循环的 else 只在循环正常结束（没有被 break 打断）时执行；一旦 break，else 不执行。",
+          "difficulty": 2,
+          "tags": [
+            "循环else",
+            "break"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "pass 语句会跳过循环中它后面的语句，直接进入下一次迭代。",
+          "answer": false,
+          "explain": "pass 是空语句，什么也不做，仅占住语法位置；它不跳过任何语句，也不中断循环。",
+          "difficulty": 2,
+          "tags": [
+            "pass"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "for 循环结束后，循环变量立即消失，不能再被访问。",
+          "answer": false,
+          "explain": "循环变量在循环结束后仍然存在，值为最后一次迭代的值；若一次都没进入循环，则保持原有值。",
+          "difficulty": 2,
+          "tags": [
+            "for循环",
+            "易错点"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "判断 n 为偶数可以把条件写成 n // 2 == 0。",
+          "answer": false,
+          "explain": "// 是整除，n//2==0 只在 n 为 0 或 1 时成立；判断偶数要用取余：n % 2 == 0。",
+          "difficulty": 1,
+          "tags": [
+            "运算符",
+            "易错点"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "使用 while 循环时，循环体中必须有能使条件变为 False 的语句，否则可能死循环。",
+          "answer": true,
+          "explain": "计数、修改条件变量、读入数据等都能让条件最终变假，这是写 while 循环的必备检查项。",
+          "difficulty": 1,
+          "tags": [
+            "while循环"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "条件表达式 value1 if condition else value2 具有惰性求值特性，只计算被选中的分支。",
+          "answer": true,
+          "explain": "condition 为 True 时只计算 value1，为 False 时只计算 value2，另一分支不会被求值。",
+          "difficulty": 2,
+          "tags": [
+            "条件表达式",
+            "惰性求值"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "match-case 结构中，匹配到某个 case 后必须写 break，否则会继续执行后面的 case。",
+          "answer": false,
+          "explain": "match-case 自上而下匹配，一旦找到匹配的 case 后续不再检查，不存在悬空问题，不需要 break。",
+          "difficulty": 2,
+          "tags": [
+            "match-case"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "range(9, 0, -2) 是非法写法，因为步长不能为负数。",
+          "answer": false,
+          "explain": "负步长合法，表示递减：结果为 [9, 7, 5, 3, 1]；负步长时要求 start > stop。",
+          "difficulty": 2,
+          "tags": [
+            "range",
+            "负步长"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "嵌套循环中，外层循环每执行一次，内层循环就完整执行一遍。",
+          "answer": true,
+          "explain": "这是嵌套循环的执行顺序：内层跑完一整遍后，外层推进一步，再进入下一轮内层循环。",
+          "difficulty": 1,
+          "tags": [
+            "嵌套循环"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "for 循环只能遍历列表，不能遍历字符串。",
+          "answer": false,
+          "explain": "for 可遍历任何可迭代对象：range、字符串、列表、元组、字典、集合等都可以。",
+          "difficulty": 1,
+          "tags": [
+            "for循环"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "if-elif-else 结构中，若多个条件同时成立，会执行所有成立的分支。",
+          "answer": false,
+          "explain": "自上而下逐个判断，只执行第一个成立的分支，后面的条件不再判断。",
+          "difficulty": 2,
+          "tags": [
+            "if-elif-else"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "编写循环时，应把与循环变量无关的计算尽量移到循环外，以提高效率。",
+          "answer": true,
+          "explain": "这是循环优化的基本原则：减少循环内部不必要的计算，多重嵌套时内层的不变计算更要尽量外提。",
+          "difficulty": 2,
+          "tags": [
+            "循环优化"
+          ]
+        },
+        {
+          "type": "judge",
+          "stem": "Python 中 else 只能与 if 配对，for 和 while 循环没有 else 语法。",
+          "answer": false,
+          "explain": "for/while 都可以带 else 子句，在循环正常结束（未被 break 打断）时执行，else 与循环语句对齐。",
+          "difficulty": 2,
+          "tags": [
+            "循环else"
+          ]
+        },
+        {
+          "type": "fill",
+          "stem": "range(1, 10) 生成的整数从 1 开始，最大到 ___（填数字）。",
+          "answer": "9",
+          "alts": [],
+          "explain": "range 左闭右开，不包含 stop 值 10，最大生成到 9。",
+          "difficulty": 1,
+          "tags": [
+            "range"
+          ]
+        },
+        {
+          "type": "fill",
+          "stem": "list(range(0, 10, 3)) 的结果是 ___（用列表形式书写）。",
+          "answer": "[0, 3, 6, 9]",
+          "alts": [
+            "[0,3,6,9]"
+          ],
+          "explain": "从 0 开始步长 3：0, 3, 6, 9；下一个 12 超出 stop 值 10（不含），故停止。",
+          "difficulty": 2,
+          "tags": [
+            "range"
+          ]
+        },
+        {
+          "type": "fill",
+          "stem": "循环中用于立即结束整个循环的语句是 ___。",
+          "answer": "break",
+          "alts": [
+            "break语句"
+          ],
+          "explain": "break 一执行，当前整个循环提前结束；只跳过本次迭代的是 continue。",
+          "difficulty": 1,
+          "tags": [
+            "break"
+          ]
+        },
+        {
+          "type": "fill",
+          "stem": "循环中用于结束本次迭代、跳过剩余代码并进入下一次迭代的语句是 ___。",
+          "answer": "continue",
+          "alts": [
+            "continue语句"
+          ],
+          "explain": "continue 只结束当前这一轮，循环本身继续执行。",
+          "difficulty": 1,
+          "tags": [
+            "continue"
+          ]
+        },
+        {
+          "type": "fill",
+          "stem": "for 或 while 循环正常结束（没有被 break 打断）时，会执行配合循环的 ___ 子句。",
+          "answer": "else",
+          "alts": [
+            "else子句"
+          ],
+          "explain": "循环的 else 只在未被 break 打断、正常跑完时执行，书写时与 for/while 对齐。",
+          "difficulty": 2,
+          "tags": [
+            "循环else"
+          ]
+        },
+        {
+          "type": "fill",
+          "stem": "阅读程序，写出输出结果（填数字）：\ns = 0\nfor i in range(1, 5):\n    s += i\nprint(s)",
+          "answer": "10",
+          "alts": [],
+          "explain": "range(1,5) 生成 1、2、3、4，累加和 s = 1+2+3+4 = 10。",
+          "difficulty": 1,
+          "tags": [
+            "累加",
+            "range"
+          ]
+        },
+        {
+          "type": "fill",
+          "stem": "阅读程序，写出输出结果（填数字）：\ni = 1\nwhile i < 10:\n    i += 3\nprint(i)",
+          "answer": "10",
+          "alts": [],
+          "explain": "i 依次变为 4、7、10；i=10 时条件 i<10 不成立退出循环，输出 10。",
+          "difficulty": 2,
+          "tags": [
+            "while循环"
+          ]
+        },
+        {
+          "type": "fill",
+          "stem": "当 x = -3 时，条件表达式 x if x > 0 else -x 的值是 ___（填数字）。",
+          "answer": "3",
+          "alts": [],
+          "explain": "x > 0 为 False，取 else 分支的 -x，即 -(-3) = 3；这是取绝对值的常用写法。",
+          "difficulty": 2,
+          "tags": [
+            "条件表达式"
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "term": "三种基本控制结构",
+          "def": "顺序、分支（选择）、循环；任何复杂程序都可由三者组合实现"
+        },
+        {
+          "term": "条件表达式",
+          "def": "value1 if condition else value2，是表达式而非语句，具有惰性求值特性"
+        },
+        {
+          "term": "pass 语句",
+          "def": "空语句，什么也不做，只用于占住语法位置"
+        },
+        {
+          "term": "if-elif-else 多分支",
+          "def": "自上而下逐个判断，只执行第一个成立的分支，else 兜底"
+        },
+        {
+          "term": "range(start, stop, step)",
+          "def": "生成 [start, stop) 左闭右开的整数序列，step 可为负表示递减"
+        },
+        {
+          "term": "while 循环",
+          "def": "条件为真时重复执行，适合次数不确定但有明确停止条件的场景"
+        },
+        {
+          "term": "break",
+          "def": "立即结束整个循环；嵌套循环中只影响所在的最内层"
+        },
+        {
+          "term": "continue",
+          "def": "结束本次迭代、跳过剩余代码，进入下一次循环"
+        },
+        {
+          "term": "循环 else 子句",
+          "def": "循环正常结束（未被 break 打断）时执行，与 for/while 对齐"
+        },
+        {
+          "term": "嵌套循环与枚举",
+          "def": "外层执行一次内层完整跑一遍；枚举法遍历变量并用条件筛选，如鸡兔同笼"
+        }
+      ],
+      "pitfalls": [
+        "range 左闭右开：range(n) 只到 n-1；for i in range(len(a)) 误写成 len(a)+1 会索引越界。",
+        "判断偶数用 n % 2 == 0，不是 n // 2 == 0；// 是整除、% 是取余，含义完全不同。",
+        "循环变量在循环结束后仍然存在，值为最后一次的值；若一次都没进入循环则保持原值。",
+        "continue 不是 break：continue 只跳过本次迭代的剩余语句，循环继续执行。",
+        "循环的 else 只在未被 break 打断时执行，且必须与 for/while 对齐，不是与 if 对齐。"
+      ]
+    }
+  ]
+}

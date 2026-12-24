@@ -1,0 +1,1029 @@
+{
+  "lectures": [
+    {
+      "id": 11,
+      "title": "模块化",
+      "questions": [
+        {
+          "type": "single",
+          "stem": "在 Python 中，「模块」指的是什么？",
+          "options": [
+            "一个包含多个 .py 文件的文件夹",
+            "一种用于保存函数和变量的特殊数据结构",
+            "一个包含 Python 代码的 .py 文件，文件名就是模块名",
+            "一份必须先安装才能使用的编译好的库文件"
+          ],
+          "answer": 2,
+          "explain": "模块就是一个包含 Python 代码的 .py 文件，文件名即模块名；模块中可以包含函数定义、变量/常量和类。",
+          "difficulty": 1,
+          "tags": ["模块概念"]
+        },
+        {
+          "type": "single",
+          "stem": "当前脚本所在目录下有模块文件 mymath.py，要导入整个模块，正确的语句是：",
+          "options": [
+            "include mymath",
+            "import mymath",
+            "from mymath",
+            "using mymath"
+          ],
+          "answer": 1,
+          "explain": "import 模块名 表示导入整个模块；from mymath 缺少 import 部分是语法错误，include 和 using 不是 Python 的关键字。",
+          "difficulty": 1,
+          "tags": ["import"]
+        },
+        {
+          "type": "single",
+          "stem": "执行 import mymath 后（mymath.py 中定义了函数 add 和常量 PI），下列调用正确的是：",
+          "options": [
+            "add(10, 5)",
+            "mymath->add(10, 5)",
+            "mymath::add(10, 5)",
+            "mymath.add(10, 5)"
+          ],
+          "answer": 3,
+          "explain": "import 导入整个模块后，必须用「模块名.成员名」的形式访问，即 mymath.add(10, 5)、mymath.PI；-> 和 :: 不是 Python 语法。",
+          "difficulty": 2,
+          "tags": ["import"]
+        },
+        {
+          "type": "single",
+          "stem": "执行 from mymath import add, PI 后，下列用法正确的是：",
+          "options": [
+            "可以直接调用 add(10, 5)、直接使用 PI，无需模块名前缀",
+            "仍然必须写成 mymath.add(10, 5)",
+            "只能导入函数 add，PI 这样的变量不能用这种方式导入",
+            "必须先执行 import mymath 才能生效"
+          ],
+          "answer": 0,
+          "explain": "from...import 把指定成员导入当前命名空间，之后直接使用成员名即可；函数和变量都可以这样导入，也无需先 import 整个模块。",
+          "difficulty": 1,
+          "tags": ["import"]
+        },
+        {
+          "type": "single",
+          "stem": "执行 import numpy as np 后，调用 numpy 模块的 sqrt 函数，正确写法是：",
+          "options": [
+            "numpy.sqrt(4)",
+            "sqrt(4)",
+            "np.sqrt(4)",
+            "np->sqrt(4)"
+          ],
+          "answer": 2,
+          "explain": "as 给模块起别名 np，之后用别名作前缀访问成员；此时名字 numpy 并未绑定到当前命名空间，numpy.sqrt 会报 NameError。",
+          "difficulty": 2,
+          "tags": ["import", "别名"]
+        },
+        {
+          "type": "single",
+          "stem": "先后执行 from mod1 import func 和 from mod2 import func（两个模块都定义了 func），之后直接调用 func()，执行的是哪个函数？",
+          "options": [
+            "mod1 的 func，因为先导入的优先",
+            "mod2 的 func，因为后导入的会覆盖先导入的",
+            "随机执行其中一个",
+            "名字冲突，程序直接报错"
+          ],
+          "answer": 1,
+          "explain": "from...import 导入的同名成员会相互覆盖：后导入的 func 重新绑定名字，覆盖先导入的；并且不会报错，容易引发难以察觉的错误。",
+          "difficulty": 2,
+          "tags": ["import", "命名冲突"]
+        },
+        {
+          "type": "single",
+          "stem": "课件建议在大型项目中优先使用 import mymath 而不是 from mymath import add，主要原因是：",
+          "options": [
+            "import 方式的运行速度更快",
+            "from...import 无法导入模块中的变量",
+            "import 方式占用的内存更少",
+            "mymath.add() 的前缀能明确名字的来源，避免命名冲突"
+          ],
+          "answer": 3,
+          "explain": "import 的优点是代码清晰、能看出函数来源、避免命名冲突，缺点只是写起来稍繁琐；from...import 调用简洁但有同名覆盖风险，适合确定不冲突且只用少数成员的场景。",
+          "difficulty": 2,
+          "tags": ["import"]
+        },
+        {
+          "type": "single",
+          "stem": "在终端直接运行 python mymath.py 时，mymath.py 中内置变量 __name__ 的值是：",
+          "options": [
+            "'__main__'",
+            "'mymath'",
+            "'__mymath__'",
+            "'main'"
+          ],
+          "answer": 0,
+          "explain": "文件被直接运行时，Python 把该模块的 __name__ 赋值为字符串 '__main__'。",
+          "difficulty": 1,
+          "tags": ["__name__"]
+        },
+        {
+          "type": "single",
+          "stem": "usemymath.py 中执行 import mymath 时，mymath 模块内 __name__ 的值是：",
+          "options": [
+            "'__main__'",
+            "'__mymath__'",
+            "'mymath'",
+            "None"
+          ],
+          "answer": 2,
+          "explain": "文件作为模块被导入时，__name__ 的值是模块名（即不带 .py 后缀的文件名）'mymath'。",
+          "difficulty": 1,
+          "tags": ["__name__"]
+        },
+        {
+          "type": "single",
+          "stem": "把模块的测试代码放在 if __name__ == '__main__': 块中，主要作用是：",
+          "options": [
+            "让模块中的函数运行得更快",
+            "直接运行该文件时执行自测代码，而被其他文件导入时不执行",
+            "防止模块被其他文件导入",
+            "自动为模块生成使用文档"
+          ],
+          "answer": 1,
+          "explain": "__name__ 在直接运行时为 '__main__'、被导入时为模块名，利用它可以区分两种使用场景，使模块既能被导入复用、又能单独运行自测。",
+          "difficulty": 2,
+          "tags": ["__name__", "模块测试"]
+        },
+        {
+          "type": "single",
+          "stem": "mymath.py 的内容如下：\ndef add(a, b):\n    return a + b\nprint('A')\nif __name__ == '__main__':\n    print('B')\nuse.py 的内容如下：\nimport mymath\nprint('C')\n在终端运行 python use.py，输出是：",
+          "options": [
+            "A\nB\nC",
+            "B\nC",
+            "A\nC",
+            "C"
+          ],
+          "answer": 2,
+          "explain": "import mymath 时，mymath 的顶层代码（函数定义和 print('A')）执行一次，打印 A；此时 mymath 的 __name__ 是 'mymath'，if 块不执行，不打印 B；随后 use.py 打印 C。",
+          "difficulty": 3,
+          "tags": ["__name__", "代码输出", "模块导入"]
+        },
+        {
+          "type": "single",
+          "stem": "mymath.py 末尾有如下代码：\nif __name__ == '__main__':\n    assert add(2, 2) == 4\n    print('自检通过')\n另一个文件 usemymath.py 执行 import mymath 时会发生什么？",
+          "options": [
+            "没有任何输出，但可以正常使用 mymath 中的函数和变量",
+            "输出「自检通过」",
+            "触发 AssertionError",
+            "含 assert 的模块不能被导入，会报错"
+          ],
+          "answer": 0,
+          "explain": "被导入时 mymath 的 __name__ 是 'mymath' 而不是 '__main__'，自检块整体被跳过，assert 不会执行；模块成员正常导入使用。",
+          "difficulty": 2,
+          "tags": ["__name__", "模块测试"]
+        },
+        {
+          "type": "single",
+          "stem": "关于模块的顶层代码（文件中不在函数、不在 if 块内的最外层语句，如 print、赋值），下列说法正确的是：",
+          "options": [
+            "只有直接运行模块时才会执行",
+            "每次调用模块中的函数都会重新执行一遍",
+            "永远不会执行，只有函数体会执行",
+            "在模块第一次被导入或直接运行时执行一次"
+          ],
+          "answer": 3,
+          "explain": "模块第一次被导入（或直接运行）时，顶层代码自上而下执行一次；同一进程中再次 import 使用的是已缓存的模块，不会重复执行。",
+          "difficulty": 2,
+          "tags": ["模块导入"]
+        },
+        {
+          "type": "single",
+          "stem": "自顶向下（Top-Down）的程序设计方法也被称为：",
+          "options": [
+            "自底向上法",
+            "逐步求精",
+            "穷举法",
+            "原型法"
+          ],
+          "answer": 1,
+          "explain": "自顶向下设计也称「逐步求精（Stepwise Refinement）」：从最抽象的总目标开始，逐层分解为子系统和小模块，直到每个模块能用一个函数清晰实现。",
+          "difficulty": 1,
+          "tags": ["自顶向下设计"]
+        },
+        {
+          "type": "single",
+          "stem": "在学生成绩管理系统案例中，负责「将数据存到文件或从文件读取」的模块是：",
+          "options": [
+            "ui.py",
+            "manager.py",
+            "storage.py",
+            "main.py"
+          ],
+          "answer": 2,
+          "explain": "storage.py 是数据持久化层，只负责与文件打交道（如 save_to_json / load_from_json），不知道也不关心这些数据是什么。",
+          "difficulty": 1,
+          "tags": ["模块职责"]
+        },
+        {
+          "type": "single",
+          "stem": "模块化设计中，下列属于 ui.py（用户界面层）职责的是：",
+          "options": [
+            "打印主菜单、获取并展示用户的选择",
+            "对学生数据进行添加、删除、查找等处理",
+            "将数据保存为 JSON 文件",
+            "控制程序的整体流程"
+          ],
+          "answer": 0,
+          "explain": "ui.py 只负责「看」和「问」（show_menu、get_user_choice、show_message 等），不关心数据如何处理和存储；数据处理归 manager.py，文件读写归 storage.py，流程控制归 main.py。",
+          "difficulty": 2,
+          "tags": ["模块职责"]
+        },
+        {
+          "type": "single",
+          "stem": "在模块化方案中，main.py 的作用是：",
+          "options": [
+            "专门负责数据的格式化显示",
+            "专门负责把数据保存到文件",
+            "专门负责核心数据的内存操作",
+            "程序入口，负责导入并协调调用其他模块，控制整体流程"
+          ],
+          "answer": 3,
+          "explain": "main.py 是「总指挥」：启动时调 storage 加载数据，主循环中调 ui 获取选择、调 manager 处理数据，退出时调 storage 保存；启动代码应放入 if __name__ == '__main__': 块。",
+          "difficulty": 2,
+          "tags": ["模块职责"]
+        },
+        {
+          "type": "single",
+          "stem": "关于模块之间的依赖关系，正确的做法是：",
+          "options": [
+            "允许任意两个模块相互导入，这样更灵活",
+            "保持依赖单向（如 main → manager → storage），避免循环导入",
+            "所有模块都应相互导入，以保证数据共享",
+            "业务模块之间一律不允许导入，所有代码都写在 main.py 里"
+          ],
+          "answer": 1,
+          "explain": "A 导入 B、B 又导入 A 的循环导入会出问题；单向依赖使结构清晰、易于维护与测试。全部塞回 main.py 则回到了「一个脚本写到黑」的老路。",
+          "difficulty": 2,
+          "tags": ["模块依赖"]
+        },
+        {
+          "type": "single",
+          "stem": "课件中所说的「纯函数」是指：",
+          "options": [
+            "没有参数的函数",
+            "函数体只有一行代码的函数",
+            "相同的参数调用总得到相同的结果，且没有副作用的函数",
+            "只做数值计算的函数"
+          ],
+          "answer": 2,
+          "explain": "纯函数只依赖传入的参数、只通过 return 给出结果，不修改外部状态；因此便于测试、可靠、可预测，宜于重构和维护。",
+          "difficulty": 2,
+          "tags": ["纯函数"]
+        },
+        {
+          "type": "single",
+          "stem": "重构时，把内部读取 input 并修改全局变量 students 的 add_student()，改造成只修改传入参数并返回的 add_student(students_data, name, score)。这样做的主要好处是：",
+          "options": [
+            "函数不再依赖全局变量，可以被独立测试和复用",
+            "减少了函数的参数个数，调用更简单",
+            "程序运行速度显著提高",
+            "不再需要导入任何其他模块"
+          ],
+          "answer": 0,
+          "explain": "把隐式的全局变量改为显式的参数传入、结果返回，函数接近纯函数，任何模块都能传入数据调用并验证；课件最佳实践：尽量避免使用全局变量，全局变量是麻烦之源。",
+          "difficulty": 3,
+          "tags": ["纯函数", "重构"]
+        },
+        {
+          "type": "single",
+          "stem": "调试多模块项目时，想从 main.py 的调用语句进入 manager.py 中被调函数的内部逐行执行，应使用的调试器功能是：",
+          "options": [
+            "单步跳过（Step Over）",
+            "继续（Continue）",
+            "停止（Stop）",
+            "单步进入（Step Into）"
+          ],
+          "answer": 3,
+          "explain": "「步入（Step Into）」会进入被调用的函数内部继续单步跟踪；「单步跳过（Step Over）」则把整个函数调用当作一步执行完，不进入其内部。",
+          "difficulty": 1,
+          "tags": ["调试"]
+        },
+        {
+          "type": "single",
+          "stem": "关于 AI 辅助模块化开发，下列做法符合课件要求的是：",
+          "options": [
+            "对 AI 说「帮我写个学生管理系统」即可，生成的单文件脚本直接采用",
+            "在提示词中写清函数名、参数、职责与限制条件，对生成的代码逐项审查并测试后再组装",
+            "AI 生成的代码质量高，可以不审查直接并入项目",
+            "为了发挥 AI 的创造性，不指定函数接口让它自由发挥"
+          ],
+          "answer": 1,
+          "explain": "AI 时代的分工是：你做架构师，精确描述模块边界与函数接口；AI 生成代码；你作为总指挥必须亲自审查（能否运行、命名是否规范、逻辑是否符合预期）并测试，你是最后的责任人。",
+          "difficulty": 2,
+          "tags": ["AI协作"]
+        },
+        {
+          "type": "judge",
+          "stem": "每一个 .py 文件本质上都是一个 Python 模块。",
+          "answer": true,
+          "explain": "模块就是包含 Python 代码的 .py 文件，文件名即模块名，里面可以有函数定义、变量和类。",
+          "difficulty": 1,
+          "tags": ["模块概念"]
+        },
+        {
+          "type": "judge",
+          "stem": "执行 import mymath 后，可以直接调用 add(10, 5) 而不需要 mymath 前缀。",
+          "answer": false,
+          "explain": "import 导入整个模块后必须写 mymath.add(10, 5)；只有 from mymath import add 之后才能直接调用 add(10, 5)。",
+          "difficulty": 1,
+          "tags": ["import"]
+        },
+        {
+          "type": "judge",
+          "stem": "from mymath import add, PI 可以同时导入模块中的函数和变量。",
+          "answer": true,
+          "explain": "from...import 语句可以在一条语句中列出多个成员，函数、变量、类都能导入，之后直接使用成员名。",
+          "difficulty": 1,
+          "tags": ["import"]
+        },
+        {
+          "type": "judge",
+          "stem": "文件被其他文件导入时，其 __name__ 的值是 '__main__'。",
+          "answer": false,
+          "explain": "被导入时 __name__ 的值是模块名（如 'mymath'）；只有直接运行该文件时才是 '__main__'。",
+          "difficulty": 2,
+          "tags": ["__name__"]
+        },
+        {
+          "type": "judge",
+          "stem": "放在 if __name__ == '__main__': 块中的代码，在模块被导入时不会执行。",
+          "answer": true,
+          "explain": "被导入时 __name__ 不等于 '__main__'，条件不成立，块内代码被跳过；只有直接运行文件时才执行。",
+          "difficulty": 2,
+          "tags": ["__name__"]
+        },
+        {
+          "type": "judge",
+          "stem": "模块的顶层代码在第一次导入该模块时会执行一次。",
+          "answer": true,
+          "explain": "首次导入时模块顶层代码自上而下执行一次；同一进程中再次导入使用缓存，不会重复执行。",
+          "difficulty": 2,
+          "tags": ["模块导入"]
+        },
+        {
+          "type": "judge",
+          "stem": "用 from...import 从两个不同模块导入同名函数时，程序会报命名冲突错误。",
+          "answer": false,
+          "explain": "不会报错：后导入的同名函数会静默覆盖先导入的，直接调用时执行的是后导入的那个，可能引发难以察觉的错误。",
+          "difficulty": 2,
+          "tags": ["命名冲突"]
+        },
+        {
+          "type": "judge",
+          "stem": "自顶向下设计是指从总目标开始逐层分解为子任务，直到每个子任务能用一个函数清晰实现。",
+          "answer": true,
+          "explain": "这就是逐步求精：总目标 → 子系统 → 小模块 → 函数，先规划蓝图，再砌砖盖楼。",
+          "difficulty": 1,
+          "tags": ["自顶向下设计"]
+        },
+        {
+          "type": "judge",
+          "stem": "storage.py 模块应当负责打印菜单并向用户展示信息。",
+          "answer": false,
+          "explain": "展示与交互是 ui.py 的职责；storage.py 只负责与文件打交道的数据持久化，不关心数据是什么、更不做界面。",
+          "difficulty": 2,
+          "tags": ["模块职责"]
+        },
+        {
+          "type": "judge",
+          "stem": "划分模块时，依赖关系应保持单向，避免出现 A 导入 B、B 又导入 A 的循环导入。",
+          "answer": true,
+          "explain": "循环导入会出问题；单向依赖（如 main → manager → storage）让结构清晰、易于维护。",
+          "difficulty": 2,
+          "tags": ["模块依赖"]
+        },
+        {
+          "type": "judge",
+          "stem": "纯函数在每次调用时都可以随意修改全局变量。",
+          "answer": false,
+          "explain": "纯函数没有副作用：相同参数总得到相同结果，不修改外部状态；依赖或修改全局变量的函数难测试、难维护。",
+          "difficulty": 2,
+          "tags": ["纯函数"]
+        },
+        {
+          "type": "judge",
+          "stem": "AI 生成的代码只要能运行一次，就可以直接并入项目，无需人工审查。",
+          "answer": false,
+          "explain": "AI 不是神，生成的代码可能有 Bug 或不符合最佳实践；必须亲自检查命名、逻辑与边界并测试，你是所有代码的最后责任人。",
+          "difficulty": 1,
+          "tags": ["AI协作"]
+        },
+        {
+          "type": "fill",
+          "stem": "在 Python 中，模块就是一个包含 Python 代码的 ___ 文件，文件名就是模块名。",
+          "answer": ".py",
+          "alts": ["py", ".PY"],
+          "explain": "任何 .py 文件都是一个模块，可以包含函数定义、变量/常量和类。",
+          "difficulty": 1,
+          "tags": ["模块概念"]
+        },
+        {
+          "type": "fill",
+          "stem": "若希望调用时直接写 add(10, 5) 而不带模块名前缀，应使用语句 ___（写出从模块 mymath 导入函数 add 的完整语句）。",
+          "answer": "from mymath import add",
+          "alts": [],
+          "explain": "from mymath import add 把 add 导入当前命名空间，调用时无需模块名前缀；但要注意同名覆盖风险。",
+          "difficulty": 2,
+          "tags": ["import"]
+        },
+        {
+          "type": "fill",
+          "stem": "在终端直接运行 python mymath.py 时，__name__ 的值为 ___。",
+          "answer": "__main__",
+          "alts": ["'__main__'"],
+          "explain": "文件被直接运行时，Python 将其 __name__ 设为字符串 '__main__'，这正是 if __name__ == '__main__': 判断的依据。",
+          "difficulty": 1,
+          "tags": ["__name__"]
+        },
+        {
+          "type": "fill",
+          "stem": "usemymath.py 执行 import mymath 时，mymath 模块中 __name__ 的值为 ___。",
+          "answer": "mymath",
+          "alts": ["'mymath'"],
+          "explain": "被导入时 __name__ 等于模块名，即不带 .py 后缀的文件名 mymath。",
+          "difficulty": 2,
+          "tags": ["__name__"]
+        },
+        {
+          "type": "fill",
+          "stem": "学生管理系统案例中，负责把数据保存为 JSON 文件的模块是 ___ .py。",
+          "answer": "storage",
+          "alts": ["storage.py"],
+          "explain": "storage.py 是数据持久化层，提供 save_to_json(data, filepath) 和 load_from_json(filepath) 等函数。",
+          "difficulty": 1,
+          "tags": ["模块职责"]
+        },
+        {
+          "type": "fill",
+          "stem": "相同的参数调用总得到相同的结果、且没有副作用的函数称为 ___ 函数。",
+          "answer": "纯",
+          "alts": ["纯函数", "pure"],
+          "explain": "纯函数只依赖入参、用 return 给出结果，不修改外部状态，便于测试、可靠、可预测，宜于重构和维护。",
+          "difficulty": 2,
+          "tags": ["纯函数"]
+        }
+      ],
+      "flashcards": [
+        {"term": "模块（Module）", "def": "一个包含 Python 代码的 .py 文件，文件名即模块名，可包含函数定义、变量和类。"},
+        {"term": "import 语句", "def": "import mymath 导入整个模块，调用需写 mymath.func() 前缀，来源清晰、不易命名冲突。"},
+        {"term": "from...import 语句", "def": "from mymath import add 只导入指定成员，调用无需模块名前缀，但不同模块的同名成员会相互覆盖。"},
+        {"term": "as 别名", "def": "给模块起别名，如 import numpy as np，之后调用统一用别名 np 作前缀。"},
+        {"term": "__name__", "def": "模块的内置变量：直接运行文件时值为 '__main__'，被导入时为模块名。"},
+        {"term": "if __name__ == '__main__':", "def": "让块内代码只在直接运行文件时执行，常用于模块自测或程序入口。"},
+        {"term": "自顶向下设计", "def": "又称逐步求精：从总目标分解为子系统和小模块，直到每个模块能用一个函数实现，先画蓝图再写代码。"},
+        {"term": "模块职责分层", "def": "ui.py 管界面交互、manager.py 管业务逻辑、storage.py 管数据持久化、main.py 只做组装与启动。"},
+        {"term": "纯函数", "def": "只依赖传入参数、相同参数总得到相同结果且无副作用的函数，便于独立测试与复用。"},
+        {"term": "步入（Step Into）", "def": "调试器功能：进入被调用函数的内部逐行执行，是多模块项目调试的主要手段。"}
+      ],
+      "pitfalls": [
+        "被导入模块的顶层若写了 print 或可执行语句，import 时就会跑一遍——测试/演示代码必须放进 if __name__ == '__main__': 或函数里。",
+        "from 不同模块 import 同名函数不会报错：后导入的会静默覆盖先导入的，调用 func() 时执行的其实是后者，容易造成难以察觉的错误。",
+        "A 导入 B、B 又导入 A 的循环导入会出问题，模块间依赖必须保持单向（如 main → manager → storage）。",
+        "纯计算函数里混入 input/print/open 会让它无法被单独复用与测试；划分模块时要写清职责边界，把 I/O 与计算分离。",
+        "依赖全局变量的函数难测试难维护；重构时应改为用参数显式传入数据、用 return 返回结果。"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "文件与交互",
+      "questions": [
+        {
+          "type": "single",
+          "stem": "用 'r' 模式打开一个不存在的文件 data.txt，会发生什么？",
+          "options": [
+            "抛出 FileNotFoundError",
+            "自动创建该文件并打开",
+            "返回 None",
+            "返回空字符串"
+          ],
+          "answer": 0,
+          "explain": "'r' 是只读模式，要求文件必须存在，不存在则抛出 FileNotFoundError；'w' 和 'a' 模式才会在文件不存在时新建。",
+          "difficulty": 1,
+          "tags": ["open模式", "异常处理"]
+        },
+        {
+          "type": "single",
+          "stem": "用 'w' 模式打开一个已存在的非空文件 t.txt，原有内容会：",
+          "options": [
+            "保留，新内容追加在其后",
+            "保留，但变为只读",
+            "被备份为 t.txt.bak",
+            "被清空，文件变为空"
+          ],
+          "answer": 3,
+          "explain": "'w' 模式打开本身就清空已存在的文件（不存在则新建），不是「写完再清空」；只想读取的文件千万不要用 w 打开。",
+          "difficulty": 1,
+          "tags": ["open模式"]
+        },
+        {
+          "type": "single",
+          "stem": "open('log.txt', 'a', encoding='utf-8') 的行为是：",
+          "options": [
+            "清空文件后等待写入",
+            "文件存在时写入位置在末尾，新内容追加在原内容之后；不存在则新建",
+            "只读打开，文件必须存在",
+            "以二进制读写方式打开"
+          ],
+          "answer": 1,
+          "explain": "'a' 是追加模式：文件存在时文件指针初始位于末尾，写入的内容接在原内容之后；文件不存在时新建。",
+          "difficulty": 2,
+          "tags": ["open模式"]
+        },
+        {
+          "type": "single",
+          "stem": "先执行代码段一：\nwith open('t.txt', 'w', encoding='utf-8') as f:\n    f.write('ab')\n再执行代码段二：\nwith open('t.txt', 'a', encoding='utf-8') as f:\n    f.write('cd')\n最终 t.txt 的内容是：",
+          "options": [
+            "cd",
+            "ab",
+            "abcd",
+            "abcdcd"
+          ],
+          "answer": 2,
+          "explain": "代码段一用 'w' 新建文件并写入 ab；代码段二用 'a' 在文件末尾追加 cd，最终内容为 abcd。",
+          "difficulty": 2,
+          "tags": ["open模式", "代码输出"]
+        },
+        {
+          "type": "single",
+          "stem": "与手动调用 f.close() 相比，使用 with open(...) as f: 的主要优点是：",
+          "options": [
+            "with 块结束时自动关闭文件，即使块内发生异常也会关闭",
+            "可以同时打开多个文件进行合并",
+            "文件读写速度更快",
+            "自动为文件加上 UTF-8 编码"
+          ],
+          "answer": 0,
+          "explain": "with 语句保证块结束（包括因异常退出）时自动关闭文件，避免忘记 close 造成资源泄漏或数据未落盘，是文件操作的推荐标准写法。",
+          "difficulty": 1,
+          "tags": ["with语句"]
+        },
+        {
+          "type": "single",
+          "stem": "下面的代码存在的问题是：\nwith open('t.txt', 'r', encoding='utf-8') as f:\n    pass\ndata = f.read()",
+          "options": [
+            "pass 语句会导致语法错误",
+            "没有任何问题，data 能取到文件全部内容",
+            "f.read() 只能在循环中使用",
+            "data = f.read() 写在 with 块外，文件已被自动关闭，执行时抛出 ValueError"
+          ],
+          "answer": 3,
+          "explain": "with 块结束时文件自动关闭，对已关闭文件调用 read() 抛出 ValueError（I/O operation on closed file）；读取和处理代码都应写在 with 块内。",
+          "difficulty": 2,
+          "tags": ["with语句"]
+        },
+        {
+          "type": "single",
+          "stem": "文件 t.txt 的内容为三行：one、two、three（每行末尾都有换行符）。执行 with open('t.txt', 'r', encoding='utf-8') as f: 后，第一次调用 f.readline() 的返回值是：",
+          "options": [
+            "'one'",
+            "'one\\n'",
+            "['one\\n', 'two\\n', 'three\\n']",
+            "'one\\ntwo\\nthree\\n'"
+          ],
+          "answer": 1,
+          "explain": "readline() 一次只读一行，返回值包含行尾的换行符 \\n；再调用一次返回 'two\\n'。",
+          "difficulty": 2,
+          "tags": ["文件读取"]
+        },
+        {
+          "type": "single",
+          "stem": "对内容为三行 one、two、three（每行末尾有换行符）的文件，f.readlines() 的返回值是：",
+          "options": [
+            "['one\\n', 'two\\n', 'three\\n']",
+            "['one', 'two', 'three']",
+            "'one\\ntwo\\nthree\\n'",
+            "(('one\\n',), ('two\\n',), ('three\\n',))"
+          ],
+          "answer": 0,
+          "explain": "readlines() 把所有行一次读入并返回列表，每个元素是一行字符串且保留行尾换行符 \\n。",
+          "difficulty": 2,
+          "tags": ["文件读取"]
+        },
+        {
+          "type": "single",
+          "stem": "文件 data.txt 的内容为两行：3 和 5（每行末尾有换行符）。执行以下代码：\nwith open('data.txt', 'r', encoding='utf-8') as f:\n    lines = f.readlines()\ntotal = 0\nfor x in lines:\n    total += int(x)\nprint(total)\n输出是：",
+          "options": [
+            "抛出 TypeError",
+            "抛出 ValueError",
+            "8",
+            "'3\\n5\\n'"
+          ],
+          "answer": 2,
+          "explain": "readlines() 得到 ['3\\n', '5\\n']；int() 转换会自动去掉首尾空白（含换行符），int('3\\n') == 3、int('5\\n') == 5，累加结果为 8。",
+          "difficulty": 3,
+          "tags": ["文件读取", "代码输出"]
+        },
+        {
+          "type": "single",
+          "stem": "要逐行处理一个非常大的文本文件，最节省内存的写法是：",
+          "options": [
+            "用 f.read() 一次读入整个大字符串，再切分处理",
+            "用 f.readlines() 把所有行读入列表，再遍历列表",
+            "用 while 循环反复调用 f.readline()，把所有行拼接成一个大字符串",
+            "直接 for line in f: 逐行遍历文件对象"
+          ],
+          "answer": 3,
+          "explain": "直接对文件对象迭代每次只在内存中保留一行，不会把整个文件读入内存，对大文件最省内存；read/readlines 都会一次载入全部内容。",
+          "difficulty": 2,
+          "tags": ["文件读取"]
+        },
+        {
+          "type": "single",
+          "stem": "用 f.write('hello') 向文本文件写入字符串，下列说法正确的是：",
+          "options": [
+            "写入后会自动在末尾添加一个换行符",
+            "只写入 hello 这 5 个字符，不会自动换行，需要换行时要显式写 '\\n'",
+            "write 只能用于写二进制文件",
+            "每次调用 write 都会先清空文件"
+          ],
+          "answer": 1,
+          "explain": "write() 不会自动添加换行符，想让多次写入分行，必须在字符串中自带 '\\n'；文件只在以 'w' 打开的那一刻清空一次。",
+          "difficulty": 1,
+          "tags": ["文件写入"]
+        },
+        {
+          "type": "single",
+          "stem": "以 'w' 模式打开文件 t.txt 后执行 f.writelines(['ab', 'cd'])，t.txt 的内容是：",
+          "options": [
+            "abcd",
+            "ab 和 cd 各占一行",
+            "['ab', 'cd']",
+            "ab cd（中间有空格）"
+          ],
+          "answer": 0,
+          "explain": "writelines() 把列表中的元素依次写入文件，名字里的 lines 有迷惑性——它并不会自动插入换行符，要分行必须让元素自带 '\\n'。",
+          "difficulty": 2,
+          "tags": ["文件写入"]
+        },
+        {
+          "type": "single",
+          "stem": "执行以下代码：\nwith open('t.txt', 'w', encoding='utf-8') as f:\n    f.write('Py')\n    f.write('thon')\nt.txt 的内容是：",
+          "options": [
+            "Py",
+            "thon",
+            "Py 和 thon 各占一行",
+            "Python"
+          ],
+          "answer": 3,
+          "explain": "'w' 模式只在打开时清空一次文件；两次 write 依次追加写入（文件指针随写入后移），最终内容为 Python，中间没有换行。",
+          "difficulty": 2,
+          "tags": ["文件写入", "代码输出"]
+        },
+        {
+          "type": "single",
+          "stem": "读写包含中文的文本文件时，为避免乱码，通常应当：",
+          "options": [
+            "用 readlines() 代替 read()",
+            "用二进制模式打开",
+            "在 open() 中显式指定 encoding='utf-8'",
+            "先关闭文件再重新打开"
+          ],
+          "answer": 2,
+          "explain": "不指定 encoding 时使用平台默认编码（Windows 中文环境常是 GBK），在不同环境间读写容易乱码；统一显式写 encoding='utf-8'。",
+          "difficulty": 1,
+          "tags": ["encoding"]
+        },
+        {
+          "type": "single",
+          "stem": "以 'rb' 模式打开文件后，f.read() 的返回值类型是：",
+          "options": [
+            "str",
+            "bytes",
+            "list",
+            "bytearray"
+          ],
+          "answer": 1,
+          "explain": "二进制模式不做编码解码，直接返回 bytes 对象；文本模式（如 'r'）返回的才是 str。",
+          "difficulty": 2,
+          "tags": ["二进制"]
+        },
+        {
+          "type": "single",
+          "stem": "关于 open('data/scores.csv', 'r') 中写的相对路径 'data/scores.csv'，下列说法正确的是：",
+          "options": [
+            "以程序运行时的当前工作目录为基准，即启动程序时所在的目录",
+            "以脚本文件所在的目录为基准",
+            "是绝对路径",
+            "以 Python 的安装目录为基准"
+          ],
+          "answer": 0,
+          "explain": "相对路径以当前工作目录（启动程序的目录）为基准，而不一定是脚本所在目录——这是「文件明明在脚本旁边却找不到」的常见原因；绝对路径从盘符/根目录写起。",
+          "difficulty": 2,
+          "tags": ["文件路径"]
+        },
+        {
+          "type": "single",
+          "stem": "为了让脚本无论从哪个目录运行，都能可靠地读取到与脚本同目录下的数据文件，提纲推荐的做法是：",
+          "options": [
+            "把文件的绝对路径硬编码在代码里",
+            "直接用文件名作为相对路径打开",
+            "用 os.getcwd() 获取工作目录再拼接",
+            "用 __file__ 或 Path(__file__).parent 定位脚本所在目录，再拼接文件名"
+          ],
+          "answer": 3,
+          "explain": "__file__ 是脚本自身的路径，Path(__file__).parent 得到脚本所在目录，与启动目录无关；硬编码绝对路径不可移植，os.getcwd() 得到的是工作目录，不一定等于脚本目录。",
+          "difficulty": 2,
+          "tags": ["文件路径"]
+        },
+        {
+          "type": "single",
+          "stem": "用 csv.reader(f) 逐行读取 CSV 文件时，迭代得到的每一行是：",
+          "options": [
+            "一个完整的字符串，字段之间用逗号分隔",
+            "一个以表头为键的字典",
+            "一个字符串列表",
+            "一个元组"
+          ],
+          "answer": 2,
+          "explain": "csv.reader 把每一行按 CSV 规则切分成字符串列表；若文件带表头，通常先用 next(reader) 取走表头行再处理数据行。",
+          "difficulty": 1,
+          "tags": ["csv"]
+        },
+        {
+          "type": "single",
+          "stem": "用 csv.reader 读取数据后，要对「成绩」列求平均分，必须先：",
+          "options": [
+            "无需处理，读出的成绩已经是数值类型",
+            "用 int() 或 float() 把成绩字符串转换成数值",
+            "用 eval() 处理整个文件",
+            "重新用 'rb' 模式打开文件"
+          ],
+          "answer": 1,
+          "explain": "csv.reader 读出的所有字段都是字符串，参与数值运算前必须显式 int()/float() 转换，否则字符串相加会变成拼接、与数字运算会报 TypeError。",
+          "difficulty": 2,
+          "tags": ["csv"]
+        },
+        {
+          "type": "single",
+          "stem": "执行以下代码：\nx = input()\ny = input()\nprint(x + y)\n用户先输入 3 并回车，再输入 5 并回车，输出是：",
+          "options": [
+            "8",
+            "35",
+            "抛出 TypeError",
+            "3 5"
+          ],
+          "answer": 1,
+          "explain": "input() 永远返回字符串：x 是 '3'、y 是 '5'，x + y 是字符串拼接，结果为 '35'；要得到 8 需写 int(x) + int(y)。",
+          "difficulty": 2,
+          "tags": ["input交互", "代码输出"]
+        },
+        {
+          "type": "single",
+          "stem": "要把 Python 字典 data 转换成一个 JSON 格式的字符串（不写入文件，例如用于 print 查看），应使用：",
+          "options": [
+            "json.load(data)",
+            "json.dump(data)",
+            "json.loads(data)",
+            "json.dumps(data)"
+          ],
+          "answer": 3,
+          "explain": "带 s 的函数面向字符串：dumps 把对象序列化为 JSON 字符串，loads 把 JSON 字符串解析为对象；dump/load 面向文件对象，且 json.dump(data) 缺少文件参数会直接报 TypeError。",
+          "difficulty": 2,
+          "tags": ["json"]
+        },
+        {
+          "type": "single",
+          "stem": "要从文件 config.json 中读取 JSON 内容并得到 Python 字典，正确的写法是：",
+          "options": [
+            "data = json.loads('config.json')",
+            "with open('config.json', 'r', encoding='utf-8') as f:\n    data = json.load(f)",
+            "data = json.load('config.json')",
+            "data = json.read('config.json')"
+          ],
+          "answer": 1,
+          "explain": "json.load 接收已打开的文件对象，需先 open；json.loads 接收 JSON 字符串而不是文件名，json 模块也没有 read 函数——把文件名直接传给 load/loads 会报 AttributeError/TypeError。",
+          "difficulty": 2,
+          "tags": ["json"]
+        },
+        {
+          "type": "single",
+          "stem": "用 json.dump 把含中文的字典保存到 JSON 文件，希望中文字符保持可读（而不是 \\uXXXX 转义形式），应添加的参数是：",
+          "options": [
+            "indent=4",
+            "encoding='utf-8'",
+            "ensure_ascii=False",
+            "ascii=False"
+          ],
+          "answer": 2,
+          "explain": "json.dump/dumps 默认 ensure_ascii=True，会把非 ASCII 字符转义成 \\uXXXX；ensure_ascii=False 才能保留中文原样。indent 只控制缩进美化。",
+          "difficulty": 2,
+          "tags": ["json"]
+        },
+        {
+          "type": "single",
+          "stem": "文件存在但当前用户没有读取权限，打开它时会抛出的异常是：",
+          "options": [
+            "FileNotFoundError",
+            "KeyError",
+            "ValueError",
+            "PermissionError"
+          ],
+          "answer": 3,
+          "explain": "文件不存在抛 FileNotFoundError，无权限抛 PermissionError；二者都是 OSError 的子类，可以用 except OSError: 统一捕获。",
+          "difficulty": 1,
+          "tags": ["异常处理"]
+        },
+        {
+          "type": "single",
+          "stem": "要编写一个读取文件的函数 read_data(path)，要求在文件读取失败时不让程序崩溃，合理的设计是：",
+          "options": [
+            "用 try 包住 with open 和读取过程，捕获异常后给出提示并返回失败状态（如 None 或 False），供调用方判断",
+            "不做任何异常处理，让程序直接崩溃并打印 Traceback",
+            "只用 except KeyError 捕获，因为文件问题都属于 KeyError",
+            "先返回一个空数据，然后再打开文件读取"
+          ],
+          "answer": 0,
+          "explain": "防御性编程：用 try 包住 with open，捕获 FileNotFoundError/PermissionError（或统一用 OSError），失败时给出明确提示并返回失败状态而不是崩溃；注意区分「读失败」与「读成功但内容为空」，返回之后代码才可能执行，D 顺序错误。",
+          "difficulty": 3,
+          "tags": ["异常处理", "防御性编程"]
+        },
+        {
+          "type": "judge",
+          "stem": "用 open() 打开文件后，如果不使用 with 语句，应当调用 f.close() 关闭文件。",
+          "answer": true,
+          "explain": "文件对象占用系统资源，不用 with 时需要显式调用 f.close()；with 语句会在块结束时自动关闭，因此是推荐写法。",
+          "difficulty": 1,
+          "tags": ["with语句"]
+        },
+        {
+          "type": "judge",
+          "stem": "with open(...) as f: 只有在块内不发生异常时才会关闭文件；块内抛出异常则文件不会被关闭。",
+          "answer": false,
+          "explain": "with 保证无论块正常结束还是因异常退出，文件都会被关闭，这正是它优于手动 close 的地方。",
+          "difficulty": 2,
+          "tags": ["with语句"]
+        },
+        {
+          "type": "judge",
+          "stem": "f.read() 会一次性读入文件的全部内容，返回一个字符串。",
+          "answer": true,
+          "explain": "read() 从当前文件指针位置读到文件末尾，文本模式下返回包含全部内容的单个字符串。",
+          "difficulty": 1,
+          "tags": ["文件读取"]
+        },
+        {
+          "type": "judge",
+          "stem": "f.readlines() 返回的列表中，每个元素都不包含行尾的换行符。",
+          "answer": false,
+          "explain": "readlines() 的每个元素是完整的一行，保留行尾的 '\\n'；处理或比较前通常需要先 strip()。",
+          "difficulty": 2,
+          "tags": ["文件读取"]
+        },
+        {
+          "type": "judge",
+          "stem": "以 'w' 模式打开文件后执行 f.writelines(['a\\n', 'b\\n'])，文件中会得到 a、b 两行内容。",
+          "answer": true,
+          "explain": "writelines 按顺序写入各元素且不自动加换行，但元素本身带的 '\\n' 使 a 和 b 分成了两行。",
+          "difficulty": 2,
+          "tags": ["文件写入"]
+        },
+        {
+          "type": "judge",
+          "stem": "用 'w' 模式打开一个不存在的文件会抛出 FileNotFoundError。",
+          "answer": false,
+          "explain": "'w' 模式在文件不存在时会自动新建；只有 'r' 模式要求文件必须存在，不存在才抛 FileNotFoundError。",
+          "difficulty": 1,
+          "tags": ["open模式"]
+        },
+        {
+          "type": "judge",
+          "stem": "以 'a' 模式打开文件时，文件指针的初始位置在文件末尾。",
+          "answer": true,
+          "explain": "文件指针初始位置随模式不同：'r' 在文件开头，'a' 在文件末尾，因此 'a' 模式的写入总是追加在原内容之后。",
+          "difficulty": 2,
+          "tags": ["open模式"]
+        },
+        {
+          "type": "judge",
+          "stem": "文本模式下 f.read() 返回 bytes 类型，二进制模式下返回 str 类型。",
+          "answer": false,
+          "explain": "恰好说反了：文本模式按 encoding 做编解码，返回 str；二进制模式（如 'rb'）不做转换，返回 bytes。",
+          "difficulty": 2,
+          "tags": ["二进制"]
+        },
+        {
+          "type": "judge",
+          "stem": "json.load(f) 接收文件对象，json.loads(s) 接收字符串。",
+          "answer": true,
+          "explain": "不带 s 的 dump/load 面向文件对象，带 s 的 dumps/loads 面向字符串；参数写错会报 AttributeError/TypeError。",
+          "difficulty": 1,
+          "tags": ["json"]
+        },
+        {
+          "type": "judge",
+          "stem": "Python 的 True 和 None 保存到 JSON 后，分别对应 JSON 中的 'True' 和 'None'。",
+          "answer": false,
+          "explain": "JSON 使用小写的 true / false / null 对应 Python 的 True / False / None，由 json 模块自动转换。",
+          "difficulty": 2,
+          "tags": ["json"]
+        },
+        {
+          "type": "judge",
+          "stem": "文件读取过程中发生异常后，程序一定会崩溃且无法继续。",
+          "answer": false,
+          "explain": "用 try/except 捕获 FileNotFoundError、PermissionError 或统一的 OSError 后，程序可以给出提示、返回失败状态并继续运行，而不是崩溃。",
+          "difficulty": 2,
+          "tags": ["异常处理"]
+        },
+        {
+          "type": "judge",
+          "stem": "input() 得到的数据可以直接与整数做加法运算，不会有类型问题。",
+          "answer": false,
+          "explain": "input() 永远返回字符串，str 与 int 相加会抛 TypeError；必须先 int()/float() 显式转换再运算。",
+          "difficulty": 1,
+          "tags": ["input交互"]
+        },
+        {
+          "type": "judge",
+          "stem": "用 csv.reader 读取时，如果某字段本身含有逗号，csv 模块能借助引号规则正确切分，不需要自己手动 split(',')。",
+          "answer": true,
+          "explain": "字段含逗号/引号时由 csv 模块按 CSV 引用规则处理；自己按逗号 split 会把这种字段错误地切开。",
+          "difficulty": 2,
+          "tags": ["csv"]
+        },
+        {
+          "type": "fill",
+          "stem": "open(path) 省略模式参数时，默认的模式是 ___。",
+          "answer": "'r'",
+          "alts": ["r", "r 模式"],
+          "explain": "省略 mode 时默认为 'r' 只读文本模式，要求文件必须存在，否则抛出 FileNotFoundError。",
+          "difficulty": 1,
+          "tags": ["open模式"]
+        },
+        {
+          "type": "fill",
+          "stem": "文件 t.txt 中只有一行内容：hello 后跟一个换行符。执行 with open('t.txt', 'r', encoding='utf-8') as f: 后，len(f.read()) 的值是 ___。",
+          "answer": "6",
+          "alts": ["6个字符"],
+          "explain": "read() 返回文件全部内容 'hello\\n'，包含行尾的换行符，5 个字母加 1 个 '\\n' 共 6 个字符。",
+          "difficulty": 2,
+          "tags": ["文件读取"]
+        },
+        {
+          "type": "fill",
+          "stem": "Python 的 True、False、None 在 JSON 中分别对应 ___、false、null。",
+          "answer": "true",
+          "alts": ["true 字面量"],
+          "explain": "JSON 用小写的 true/false/null 表示布尔值与空值，json 模块在序列化/反序列化时自动完成对应转换。",
+          "difficulty": 2,
+          "tags": ["json"]
+        },
+        {
+          "type": "fill",
+          "stem": "想用一个 except 同时捕获「文件不存在」和「没有权限」等文件读写错误，可以写 except ___:。",
+          "answer": "OSError",
+          "alts": ["IOError"],
+          "explain": "FileNotFoundError 和 PermissionError 都是 OSError 的子类，except OSError 可统一捕获；IOError 是 OSError 的别名。",
+          "difficulty": 2,
+          "tags": ["异常处理"]
+        },
+        {
+          "type": "fill",
+          "stem": "csv.writer(f) 向文件写入一行数据（一个列表）使用的方法是 ___。",
+          "answer": "writerow",
+          "alts": ["writerow()", "csv.writer 的 writerow"],
+          "explain": "writerow(列表) 写入一行，writerows(二维列表) 一次写入多行。",
+          "difficulty": 1,
+          "tags": ["csv"]
+        },
+        {
+          "type": "fill",
+          "stem": "从键盘获取一行输入的内置函数是 ___（答案带括号）。",
+          "answer": "input()",
+          "alts": ["input"],
+          "explain": "input() 可带提示语参数，返回值永远是字符串，参与数值运算前需 int()/float() 显式转换。",
+          "difficulty": 1,
+          "tags": ["input交互"]
+        },
+        {
+          "type": "fill",
+          "stem": "补全标准文件写法：with open('t.txt', 'r') ___ f:，横线处应填 ___。",
+          "answer": "as",
+          "alts": [],
+          "explain": "as 把 open() 返回的文件对象绑定到名字 f，f 只在 with 块内可用，块结束时文件自动关闭。",
+          "difficulty": 1,
+          "tags": ["with语句"]
+        }
+      ],
+      "flashcards": [
+        {"term": "open()", "def": "open(路径, 模式, encoding='utf-8') 返回文件对象；模式 r 只读、w 清空/新建、a 追加、+ 可读写，加 b 表示二进制。"},
+        {"term": "with 语句", "def": "with open(...) as f: 在块结束时自动关闭文件，块内发生异常也会关闭，是文件操作的推荐标准写法。"},
+        {"term": "read / readline / readlines", "def": "read() 读全部内容为字符串；readline() 一次读一行且带行尾换行符；readlines() 返回所有行的列表；for line in f 逐行遍历最省内存。"},
+        {"term": "write / writelines", "def": "write(s) 写入字符串、不自动换行；writelines(列表) 按顺序写入各元素、同样不自动添加换行符。"},
+        {"term": "文本 vs 二进制模式", "def": "文本模式按 encoding 编解码、读写 str；模式加 b（如 'rb'/'wb'）按 bytes 读写，不做编码转换。"},
+        {"term": "encoding 参数", "def": "open 不指定 encoding 时用平台默认编码，Windows 上易中文乱码；统一显式写 encoding='utf-8'。"},
+        {"term": "相对路径与绝对路径", "def": "绝对路径从盘符/根目录写起；相对路径以当前工作目录为基准；可用 __file__ 或 Path(__file__).parent 定位脚本所在目录。"},
+        {"term": "csv 模块", "def": "csv.reader(f) 逐行迭代、每行是字符串列表；csv.writer(f) 用 writerow/writerows 写行；表头通常先用 next(reader) 取走。"},
+        {"term": "json 模块", "def": "dump/load 面向文件对象，dumps/loads 面向字符串；ensure_ascii=False 保留中文；True/False/None 对应 true/false/null。"},
+        {"term": "文件异常处理", "def": "FileNotFoundError（不存在）与 PermissionError（无权限）都是 OSError 子类；用 try 包住 with open，失败时返回状态而不是崩溃。"}
+      ],
+      "pitfalls": [
+        "open 不加 encoding='utf-8'，在 Windows（默认 GBK 等）与不同环境间读写容易中文乱码——统一显式指定编码。",
+        "用 'w' 打开本身就清空已存在文件的内容，不是「写完再清空」；只想读取的文件千万别用 w 模式打开。",
+        "json.load 接文件对象、json.loads 接字符串；把文件名直接传进去会报 AttributeError/TypeError。",
+        "csv.reader 读出的字段全是字符串，数值统计前必须 int()/float() 转换；readlines() 的每行末尾带 '\\n'，比较或处理前通常要 strip()。",
+        "文件路径找不到时，先分清是相对路径基准问题（以运行目录而非脚本目录为基准）还是文件真不存在；同时要区分「读失败」与「读成功但内容为空」。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1082 @@
+{
+  "lectures": [
+    {
+      "id": 9,
+      "title": "函数",
+      "questions": [
+        {
+          "type": "single",
+          "stem": "下列哪一个是正确的 Python 函数定义语法？",
+          "options": [
+            "function myfunc(a, b):\n    return a + b",
+            "def myfunc(a, b):\n    return a + b",
+            "def myfunc(a, b)\n    return a + b",
+            "def myfunc[a, b]:\n    return a + b"
+          ],
+          "answer": 1,
+          "explain": "函数定义用 def 关键字，格式为 def 函数名(形式参数):，行尾必须有冒号，函数体相对 def 缩进；Python 没有 function 关键字，形参写在圆括号中。",
+          "difficulty": 1,
+          "tags": ["函数定义", "语法"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef greet(name):\n    print('Hello,' + name)\n\nresult = greet('Tom')\nprint(result)",
+          "options": [
+            "Hello,Tom\nNone",
+            "None\nHello,Tom",
+            "Hello,Tom",
+            "报错：函数没有 return 语句"
+          ],
+          "answer": 0,
+          "explain": "调用 greet('Tom') 先执行函数体内的 print，输出 Hello,Tom；函数没有 return 语句，返回值为 None，result 得到 None，再打印 result 输出 None。",
+          "difficulty": 1,
+          "tags": ["返回值", "None"]
+        },
+        {
+          "type": "single",
+          "stem": "执行下面代码会发生什么？\ndef demo(a, b, c=5):\n    print(a, b, c)\n\ndemo(1, 2, 3, 4)",
+          "options": [
+            "输出 1 2 3",
+            "输出 1 2 3 4",
+            "抛出 TypeError：实参个数多于形参个数",
+            "抛出 SyntaxError"
+          ],
+          "answer": 2,
+          "explain": "demo 只有 3 个形参（a、b、c），调用却传了 4 个实参，实参与形参数量必须匹配，运行时抛出 TypeError: demo() takes from 2 to 3 positional arguments but 4 were given。代码本身语法合法，不是 SyntaxError。",
+          "difficulty": 2,
+          "tags": ["位置参数", "TypeError"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef func(a, b, c=5, d=6):\n    print(a, b, c, d)\n\nfunc(1, 2, d=8)",
+          "options": [
+            "1 2 8 6",
+            "1 2 5 8",
+            "1 2 5 6",
+            "报错：关键字参数不能跳过 c"
+          ],
+          "answer": 1,
+          "explain": "1、2 按位置赋给 a、b；d=8 按名字赋给 d；c 未传值取默认值 5。输出 1 2 5 8。有多个默认值参数时，可用关键字参数只改变其中某一个。",
+          "difficulty": 2,
+          "tags": ["默认参数", "关键字参数"]
+        },
+        {
+          "type": "single",
+          "stem": "已知函数定义 def demo(a, b, c=5):，下列哪个调用会产生语法错误（SyntaxError）？",
+          "options": [
+            "demo(3, 7)",
+            "demo(a=7, b=3, c=6)",
+            "demo(a=7, 3, c=6)",
+            "demo(9, c=8, b=0)"
+          ],
+          "answer": 2,
+          "explain": "调用时位置参数必须写在关键字参数前面。demo(a=7, 3, c=6) 中位置实参 3 出现在关键字实参 a=7 之后，是 SyntaxError: positional argument follows keyword argument。其余三个调用都合法。",
+          "difficulty": 2,
+          "tags": ["关键字参数", "SyntaxError"]
+        },
+        {
+          "type": "single",
+          "stem": "下列哪个函数定义会直接产生语法错误？",
+          "options": [
+            "def f(a, b=1):\n    return a + b",
+            "def f(a=1, b=2):\n    return a + b",
+            "def f(a=1, b):\n    return a + b",
+            "def f(a, b):\n    return a + b"
+          ],
+          "answer": 2,
+          "explain": "定义函数时默认值参数必须位于无默认值的位置参数之后。def f(a=1, b) 中无默认值的 b 跟在默认参数 a=1 后面，产生 SyntaxError: non-default argument follows default argument。",
+          "difficulty": 1,
+          "tags": ["默认参数", "SyntaxError"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef say(message, times=1):\n    print(message * times)\n\nprint(say.__defaults__)",
+          "options": [
+            "(1,)",
+            "(1)",
+            "[1]",
+            "None"
+          ],
+          "answer": 0,
+          "explain": "函数名.__defaults__ 以元组形式返回所有默认值参数的当前值。times 的默认值是 1，元组只有一个元素时必须加逗号，所以是 (1,)；(1) 只是整数 1 的括号表达式。",
+          "difficulty": 2,
+          "tags": ["默认参数", "__defaults__"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef say(message, times=1):\n    print(message * times)\n\nsay('hello', 3)",
+          "options": [
+            "hellohellohello",
+            "hello 3",
+            "hello",
+            "报错"
+          ],
+          "answer": 0,
+          "explain": "调用时显式传入 times=3，覆盖默认值 1；字符串乘整数表示重复，'hello' * 3 得到 'hellohellohello'。",
+          "difficulty": 1,
+          "tags": ["默认参数", "字符串运算"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef add_item(item, lst=[]):\n    lst.append(item)\n    return lst\n\nprint(add_item(1))\nprint(add_item(2))",
+          "options": [
+            "[1]\n[1, 2]",
+            "[1]\n[2]",
+            "[1, 2]\n[1, 2]",
+            "报错：默认参数不能是列表"
+          ],
+          "answer": 0,
+          "explain": "默认值 [] 只在函数定义时求值一次，两次未传 lst 的调用共享同一个列表对象。第一次 append(1) 得到 [1]；第二次在 [1] 基础上 append(2)，得到 [1, 2]。这就是可变默认值陷阱。",
+          "difficulty": 3,
+          "tags": ["默认参数", "可变默认值"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef add_item(item, lst=[]):\n    lst.append(item)\n    return lst\n\nprint(add_item(1))\nprint(add_item(2, [9]))\nprint(add_item(3))",
+          "options": [
+            "[1]\n[9, 2]\n[1, 3]",
+            "[1]\n[9, 2]\n[3]",
+            "[1]\n[2]\n[3]",
+            "[1]\n[9, 2]\n[9, 2, 3]"
+          ],
+          "answer": 0,
+          "explain": "第一次调用使用默认列表，得到 [1]；第二次显式传入 [9]，append 的是这个新列表，返回 [9, 2]，默认列表不受影响仍是 [1]；第三次又用默认列表，append(3) 得到 [1, 3]。",
+          "difficulty": 3,
+          "tags": ["默认参数", "可变默认值"]
+        },
+        {
+          "type": "single",
+          "stem": "希望函数参数默认是「空列表」，且未显式传参时每次调用都得到一个全新的独立列表，正确的写法是？",
+          "options": [
+            "def f(item, lst=[]):\n    lst.append(item)\n    return lst",
+            "def f(item, lst=None):\n    if lst is None:\n        lst = []\n    lst.append(item)\n    return lst",
+            "def f(item, lst={}):\n    lst.append(item)\n    return lst",
+            "在函数体内用 global lst 声明后再使用"
+          ],
+          "answer": 1,
+          "explain": "默认值写 None，函数体内判断 lst is None 时再新建列表，这样每次调用都得到独立的新列表。选项 0 是可变默认值陷阱（共享同一个列表）；选项 2 字典没有 append 方法；选项 3 会引入全局状态，不能实现「每次独立」。",
+          "difficulty": 2,
+          "tags": ["默认参数", "可变默认值"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef f(*args):\n    print(type(args), len(args))\n\nf(1, 2, 3)",
+          "options": [
+            "<class 'tuple'> 3",
+            "<class 'list'> 3",
+            "<class 'dict'> 3",
+            "<class 'tuple'> 1"
+          ],
+          "answer": 0,
+          "explain": "*args 把调用时多余的 1 到多个位置实参收集打包成一个元组，所以 type(args) 是 tuple，len(args) 是 3。",
+          "difficulty": 2,
+          "tags": ["*args/**kwargs"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef my_sum(*nums):\n    s = 0\n    for n in nums:\n        s += n\n    return s\n\nprint(my_sum(1, 2, 3), my_sum())",
+          "options": [
+            "6 0",
+            "6",
+            "报错：my_sum() 调用缺少实参",
+            "6 None"
+          ],
+          "answer": 0,
+          "explain": "*nums 可以接收任意多个（包括 0 个）位置实参：my_sum(1,2,3) 累加得 6；my_sum() 时 nums 是空元组，循环不执行，返回初始值 0。",
+          "difficulty": 2,
+          "tags": ["*args/**kwargs"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef show(**info):\n    print(info['name'], info.get('age', 18))\n\nshow(name='Tom')",
+          "options": [
+            "Tom 18",
+            "Tom None",
+            "KeyError：'age' 不存在",
+            "TypeError：缺少参数 age"
+          ],
+          "answer": 0,
+          "explain": "**info 把多余的关键字实参收集成字典 {'name': 'Tom'}；info['age'] 不存在，但用 get('age', 18) 取不到键时返回默认值 18，不会报 KeyError。输出 Tom 18。",
+          "difficulty": 2,
+          "tags": ["*args/**kwargs", "字典"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef f(a, b=2, *args, **kwargs):\n    print(a, b, args, kwargs)\n\nf(1, 3, 4, 5, x=6)",
+          "options": [
+            "1 3 (4, 5) {'x': 6}",
+            "1 2 (3, 4, 5) {'x': 6}",
+            "1 3 [4, 5] {'x': 6}",
+            "报错：参数形式混用非法"
+          ],
+          "answer": 0,
+          "explain": "匹配规则：位置实参 1 给 a，3 给 b（覆盖默认值 2）；剩下的位置实参 4、5 打包成元组 (4, 5) 给 *args；关键字实参 x=6 无同名形参，收集成字典 {'x': 6} 给 **kwargs。",
+          "difficulty": 3,
+          "tags": ["*args/**kwargs", "参数匹配"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef demo(a, b, c):\n    print(a + b + c)\n\nseq = [1, 2, 3]\ndemo(*seq)",
+          "options": [
+            "6",
+            "123",
+            "[1, 2, 3]",
+            "TypeError：参数类型不匹配"
+          ],
+          "answer": 0,
+          "explain": "调用时在实参前加 * 会对序列自动解包，demo(*seq) 等价于 demo(1, 2, 3)，a+b+c = 1+2+3 = 6。",
+          "difficulty": 2,
+          "tags": ["序列解包"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef demo(a, b, c):\n    print(a + b + c)\n\nd = {'a': 1, 'b': 2, 'c': 3}\ndemo(**d)",
+          "options": [
+            "6",
+            "报错：字典不能作为实参",
+            "{'a': 1, 'b': 2, 'c': 3}",
+            "3"
+          ],
+          "answer": 0,
+          "explain": "** 对字典解包，等价于按「键=值」传递关键字参数：demo(a=1, b=2, c=3)，输出 1+2+3=6。要求字典的键是与形参名一致的字符串。",
+          "difficulty": 2,
+          "tags": ["序列解包", "关键字参数"]
+        },
+        {
+          "type": "single",
+          "stem": "执行下面代码会发生什么？\ndef f(a, b):\n    return a + b\n\nprint(f(1, a=2))",
+          "options": [
+            "输出 3",
+            "抛出 TypeError：形参 a 得到多个值",
+            "抛出 SyntaxError",
+            "输出 1"
+          ],
+          "answer": 1,
+          "explain": "位置实参 1 按顺序已经赋给 a，关键字实参 a=2 又给 a 赋值，每个形参只能匹配一次，运行时抛出 TypeError: f() got multiple values for argument 'a'。语法本身合法，不是 SyntaxError。",
+          "difficulty": 3,
+          "tags": ["参数匹配", "TypeError"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef swap(x, y):\n    t = x\n    x = y\n    y = t\n\na, b = 1, 2\nswap(a, b)\nprint(a, b)",
+          "options": [
+            "1 2",
+            "2 1",
+            "None None",
+            "报错"
+          ],
+          "answer": 0,
+          "explain": "整数是不可变对象，传值调用：形参 x、y 与实参 a、b 是不同的对象绑定，函数内交换的只是局部名字的绑定，不影响外部。a、b 仍是 1 2。",
+          "difficulty": 2,
+          "tags": ["参数传递", "不可变对象"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef swap(x):\n    t = x[0]\n    x[0] = x[1]\n    x[1] = t\n\na = [1, 2]\nswap(a)\nprint(a)",
+          "options": [
+            "[2, 1]",
+            "[1, 2]",
+            "None",
+            "报错"
+          ],
+          "answer": 0,
+          "explain": "列表是可变对象，传址调用：形参 x 与实参 a 指向同一个列表对象，函数内通过下标原地交换元素，外部 a 也随之变为 [2, 1]。",
+          "difficulty": 2,
+          "tags": ["参数传递", "可变对象"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef f(lst):\n    lst = lst + [4]\n    return lst\n\na = [1, 2, 3]\nb = f(a)\nprint(a)\nprint(b)",
+          "options": [
+            "[1, 2, 3]\n[1, 2, 3, 4]",
+            "[1, 2, 3, 4]\n[1, 2, 3, 4]",
+            "[1, 2, 3]\n[1, 2, 3]",
+            "[1, 2, 3, 4]\n[1, 2, 3]"
+          ],
+          "answer": 0,
+          "explain": "lst + [4] 创建了一个新列表并把局部名字 lst 重新绑定到新列表，不是原地修改，所以原列表 a 不变仍是 [1, 2, 3]；函数返回新列表，b 为 [1, 2, 3, 4]。对比：lst.append(4) 才是原地修改，会影响 a。",
+          "difficulty": 3,
+          "tags": ["参数传递", "可变对象"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef modify(d):\n    d['age'] = 38\n\na = {'name': 'Dong', 'age': 37}\nmodify(a)\nprint(a['age'])",
+          "options": [
+            "38",
+            "37",
+            "None",
+            "KeyError"
+          ],
+          "answer": 0,
+          "explain": "字典是可变对象，形参 d 与实参 a 指向同一字典；函数内修改键 'age' 的值属于原地操作，外部 a['age'] 变为 38。",
+          "difficulty": 2,
+          "tags": ["参数传递", "字典"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\nx = 10\n\ndef f():\n    x = 20\n    print(x, end=' ')\n\nf()\nprint(x)",
+          "options": [
+            "20 10",
+            "10 10",
+            "20 20",
+            "报错：UnboundLocalError"
+          ],
+          "answer": 0,
+          "explain": "函数内对 x 赋值，x 就是局部变量，函数内打印局部的 20；函数执行结束局部变量销毁，全局 x 不受影响仍是 10。赋值发生的位置决定了变量所在的作用域。",
+          "difficulty": 2,
+          "tags": ["作用域", "局部变量"]
+        },
+        {
+          "type": "single",
+          "stem": "执行下面代码会发生什么？\nx = 88\n\ndef f():\n    print(x)\n    x = x + 1\n\nf()",
+          "options": [
+            "输出 88",
+            "输出 89",
+            "抛出 UnboundLocalError",
+            "抛出 NameError"
+          ],
+          "answer": 2,
+          "explain": "函数体内有对 x 的赋值语句，x 整个函数内都被视为局部变量，不会向外查找全局 x；print(x) 在赋值之前执行，抛出 UnboundLocalError: local variable 'x' referenced before assignment。若想使用全局 x 需先声明 global x。",
+          "difficulty": 3,
+          "tags": ["作用域", "UnboundLocalError"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ncount = 0\n\ndef inc():\n    global count\n    count += 1\n\ninc()\ninc()\nprint(count)",
+          "options": [
+            "2",
+            "0",
+            "1",
+            "报错：UnboundLocalError"
+          ],
+          "answer": 0,
+          "explain": "global count 声明 count 为全局变量，函数内 count += 1 修改的是全局 count；调用两次 inc 后 count 为 2。若没有 global 声明，count += 1 会因把 count 当作局部变量而抛 UnboundLocalError。",
+          "difficulty": 2,
+          "tags": ["作用域", "global"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef outer():\n    x = 1\n    def inner():\n        nonlocal x\n        x += 1\n    inner()\n    inner()\n    return x\n\nprint(outer())",
+          "options": [
+            "3",
+            "1",
+            "2",
+            "报错：UnboundLocalError"
+          ],
+          "answer": 0,
+          "explain": "nonlocal x 声明 x 不是 inner 的局部变量，而是外层函数 outer 中定义的变量；两次调用 inner 各使 x 加 1，outer 返回 3。",
+          "difficulty": 3,
+          "tags": ["作用域", "nonlocal"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\nx = 'G'\n\ndef outer():\n    x = 'E'\n    def inner():\n        print(x)\n    inner()\n\nouter()",
+          "options": [
+            "G",
+            "E",
+            "报错：UnboundLocalError",
+            "报错：NameError"
+          ],
+          "answer": 1,
+          "explain": "按 LEGB 规则查找变量：inner 内没有局部 x（只读不赋值），向外层函数 Enclosing 作用域找到 outer 中的 x = 'E'，不再继续到全局 G。",
+          "difficulty": 2,
+          "tags": ["作用域", "LEGB"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef fact(n):\n    if n == 1:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(5))",
+          "options": [
+            "120",
+            "24",
+            "15",
+            "报错：无限递归"
+          ],
+          "answer": 0,
+          "explain": "递归展开：fact(5)=5*fact(4)=5*4*fact(3)=...=5*4*3*2*fact(1)，到达基例 fact(1)=1 后回归，结果为 5*4*3*2*1=120。n==1 是递归基例（退出分支），保证递归能终止。",
+          "difficulty": 2,
+          "tags": ["递归"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef f(n):\n    if n <= 1:\n        return 1\n    return n + f(n - 1)\n\nprint(f(4))",
+          "options": [
+            "10",
+            "24",
+            "4",
+            "1"
+          ],
+          "answer": 0,
+          "explain": "逐层追踪：f(4)=4+f(3)，f(3)=3+f(2)，f(2)=2+f(1)，f(1)=1（基例）；回归得 f(2)=3，f(3)=6，f(4)=4+3+2+1=10。这是递归求和，不是阶乘。",
+          "difficulty": 3,
+          "tags": ["递归", "执行过程追踪"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\nnums = [3, 1, 4, 1, 5]\nresult = sorted(nums, key=lambda x: -x)\nprint(result)",
+          "options": [
+            "[5, 4, 3, 1, 1]",
+            "[1, 1, 3, 4, 5]",
+            "[-5, -4, -3, -1, -1]",
+            "报错：lambda 不能作为 key"
+          ],
+          "answer": 0,
+          "explain": "key=lambda x: -x 让 sorted 按每个元素的相反数升序排列，等价于按原值降序，得到 [5, 4, 3, 1, 1]；sorted 返回新列表，原列表 nums 不变，元素本身也不会变成负数。",
+          "difficulty": 3,
+          "tags": ["lambda", "排序"]
+        },
+        {
+          "type": "judge",
+          "stem": "函数中如果没有 return 语句，或者只有不带表达式的 return，调用该函数的返回值是 None。",
+          "answer": true,
+          "explain": "没有 return 或只写 return 时函数返回 None，其类型为 NoneType。",
+          "difficulty": 1,
+          "tags": ["返回值", "None"]
+        },
+        {
+          "type": "judge",
+          "stem": "一个函数中可以写多条 return 语句，但每次调用最多只会执行其中一条，且 return 一旦执行函数立即结束。",
+          "answer": true,
+          "explain": "return 不论出现在函数什么位置，一旦执行就直接结束函数并返回相应对象，return 之后的代码不会执行。",
+          "difficulty": 2,
+          "tags": ["返回值", "return"]
+        },
+        {
+          "type": "judge",
+          "stem": "按位置传参调用函数时，实参与形参的顺序必须严格一致，且数量相同。",
+          "answer": true,
+          "explain": "位置参数按出现顺序逐个匹配实参，数量不符会抛出 TypeError。",
+          "difficulty": 1,
+          "tags": ["位置参数"]
+        },
+        {
+          "type": "judge",
+          "stem": "调用函数时只写函数名而不加括号（如写 f 而不是 f()），同样会执行该函数并得到返回值。",
+          "answer": false,
+          "explain": "不加括号得到的是函数对象本身而不会执行，打印会得到 <function f at 0x...> 这样的信息；type(f) 是 function。",
+          "difficulty": 1,
+          "tags": ["函数调用"]
+        },
+        {
+          "type": "judge",
+          "stem": "定义函数时，默认值参数可以写在无默认值的位置参数前面。",
+          "answer": false,
+          "explain": "默认值参数一定要放在无默认值参数（普通位置参数）的后面，否则产生 SyntaxError。",
+          "difficulty": 1,
+          "tags": ["默认参数"]
+        },
+        {
+          "type": "judge",
+          "stem": "函数默认参数的默认值只在函数定义时求值一次，之后每次调用共享同一个默认对象。",
+          "answer": true,
+          "explain": "默认值在定义时求值并保存在函数的 __defaults__ 元组中，不是每次调用重新创建，因此可变默认值会在多次调用间共享。",
+          "difficulty": 3,
+          "tags": ["默认参数", "可变默认值"]
+        },
+        {
+          "type": "judge",
+          "stem": "若默认参数是列表等可变对象，函数体内对它的原地修改（如 append）会反映到默认值上，影响之后未显式传参的调用。",
+          "answer": true,
+          "explain": "调用时未给默认参数传值，函数内操作的就是定义时创建的那个默认对象本身；可用 函数名.__defaults__ 查看默认值已被改变。除非故意利用该特性在多次调用间保存状态，否则应避免可变默认值。",
+          "difficulty": 3,
+          "tags": ["默认参数", "可变默认值"]
+        },
+        {
+          "type": "judge",
+          "stem": "*args 会把调用时多余的关键字实参收集成一个字典。",
+          "answer": false,
+          "explain": "*args 收集的是多余的位置实参，打包成元组；收集多余关键字实参成字典的是 **kwargs。",
+          "difficulty": 2,
+          "tags": ["*args/**kwargs"]
+        },
+        {
+          "type": "judge",
+          "stem": "调用函数时用 **字典 解包传参，要求字典的键是与形参名一致的字符串。",
+          "answer": true,
+          "explain": "** 解包把字典的每个键值对变成「键=值」形式的关键字实参，键必须是与形参名匹配的字符串，否则报错。",
+          "difficulty": 2,
+          "tags": ["序列解包", "关键字参数"]
+        },
+        {
+          "type": "judge",
+          "stem": "把整数等不可变对象作为实参传给函数，在函数内给形参重新赋值会改变外部实参的值。",
+          "answer": false,
+          "explain": "不可变对象（数值、字符串、元组）按传值方式：形参与实参是两个不同的对象绑定，函数内重新赋值形参不影响实参。",
+          "difficulty": 2,
+          "tags": ["参数传递", "不可变对象"]
+        },
+        {
+          "type": "judge",
+          "stem": "把列表作为实参传给函数，在函数内用下标修改列表元素的值，会改变函数外部的实参列表。",
+          "answer": true,
+          "explain": "可变对象（列表、字典、集合）按传址方式：形参与实参是同一对象的两个别名，函数内的原地修改（下标赋值、append、增删键等）直接影响外部实参。",
+          "difficulty": 2,
+          "tags": ["参数传递", "可变对象"]
+        },
+        {
+          "type": "judge",
+          "stem": "函数内部可以直接读取全局变量的值；但只要函数内对同名变量有赋值语句，该变量在函数内就成为局部变量。",
+          "answer": true,
+          "explain": "赋值改变作用域，赋值发生的位置决定变量所在作用域；想在函数内给全局变量赋值必须先用 global 声明，否则赋值创建的是局部变量。",
+          "difficulty": 3,
+          "tags": ["作用域", "global"]
+        },
+        {
+          "type": "judge",
+          "stem": "函数内定义的局部变量在函数执行结束后仍可以在函数外访问。",
+          "answer": false,
+          "explain": "局部变量只在函数内部起作用，函数执行结束后自动删除，在外部访问会抛出 NameError: name 'x' is not defined。",
+          "difficulty": 1,
+          "tags": ["作用域", "局部变量"]
+        },
+        {
+          "type": "judge",
+          "stem": "nonlocal 语句用于把函数内的变量声明为全局变量。",
+          "answer": false,
+          "explain": "nonlocal 表示变量不是局部变量，而是外层函数中定义的变量（跳过 local 作用域向外层函数搜索，但不会到函数外）；声明全局变量用的是 global。",
+          "difficulty": 2,
+          "tags": ["作用域", "nonlocal"]
+        },
+        {
+          "type": "judge",
+          "stem": "递归函数必须有递归基例（终止条件），否则会导致无限递归而报错。",
+          "answer": true,
+          "explain": "递归由基例（退出分支，不再调用自己）和递归链条（递归分支，调用自己）组成；缺少基例或递归不向基例推进会无限递归，最终抛出 RecursionError。",
+          "difficulty": 2,
+          "tags": ["递归"]
+        },
+        {
+          "type": "judge",
+          "stem": "对列表执行 lst.sort() 后，该调用会返回排好序的新列表。",
+          "answer": false,
+          "explain": "sort 是原地排序方法，返回 None；写 lst = lst.sort() 会把 lst 变成 None。想得到排序后的新列表应使用 sorted(lst)。append 等原地方法同理。",
+          "difficulty": 2,
+          "tags": ["返回值", "原地方法"]
+        },
+        {
+          "type": "judge",
+          "stem": "定义函数时必须编写文档字符串（docstring），否则无法通过语法检查。",
+          "answer": false,
+          "explain": "文档字符串不是必需的，但建议编写：它保存在函数对象的 __doc__ 属性中，可用 help() 查看，是函数的「使用说明书」。",
+          "difficulty": 1,
+          "tags": ["文档字符串"]
+        },
+        {
+          "type": "fill",
+          "stem": "Python 中定义函数使用的关键字是 ___。",
+          "answer": "def",
+          "alts": ["def关键字"],
+          "explain": "函数定义语法：def 函数名([形式参数]):，函数体缩进，可选 return 返回值。",
+          "difficulty": 1,
+          "tags": ["函数定义"]
+        },
+        {
+          "type": "fill",
+          "stem": "函数没有 return 语句或只有不带表达式的 return 时，调用它的返回值是 ___。",
+          "answer": "None",
+          "alts": ["none"],
+          "explain": "没有返回值时函数返回 None，类型为 NoneType。",
+          "difficulty": 1,
+          "tags": ["返回值", "None"]
+        },
+        {
+          "type": "fill",
+          "stem": "函数中写 return a, b 时，实际返回值的类型是 ___，可以用序列解包接收。",
+          "answer": "元组",
+          "alts": ["tuple", "元组类型"],
+          "explain": "返回多个值时实际是返回一个元组，如 return add, sub, mul, div；调用侧可用 x, y = f(...) 解包。",
+          "difficulty": 2,
+          "tags": ["返回值", "元组"]
+        },
+        {
+          "type": "fill",
+          "stem": "Python 变量作用域查找遵循 LEGB 规则，其中 E 代表 ___ 作用域。",
+          "answer": "外层函数",
+          "alts": ["Enclosing", "enclosing", "嵌套外层函数", "外层函数（Enclosing）"],
+          "explain": "LEGB 依次为 Local（局部）→ Enclosing（外层函数）→ Global（全局）→ Builtin（内置），按顺序搜索直到找到匹配为止。",
+          "difficulty": 2,
+          "tags": ["作用域", "LEGB"]
+        },
+        {
+          "type": "fill",
+          "stem": "在函数体内要修改全局变量的值，必须先用 ___ 语句声明该变量。",
+          "answer": "global",
+          "alts": ["global声明", "global 语句"],
+          "explain": "global x 把 x 的作用域改为全局变量；不声明而直接赋值会创建局部变量，先读后赋值还会抛 UnboundLocalError。",
+          "difficulty": 1,
+          "tags": ["作用域", "global"]
+        },
+        {
+          "type": "fill",
+          "stem": "函数的文档字符串保存在函数对象的 ___ 属性中，也可以用 help(函数名) 查看。",
+          "answer": "__doc__",
+          "alts": ["doc", "__doc__属性"],
+          "explain": "docstring 写在函数体开头，用三引号包裹，保存在 __doc__ 属性中；help(func) 可查看相应内容。",
+          "difficulty": 2,
+          "tags": ["文档字符串"]
+        },
+        {
+          "type": "fill",
+          "stem": "下面代码中 fact(5) 的值是 ___。\ndef fact(n):\n    if n == 1:\n        return 1\n    return n * fact(n - 1)",
+          "answer": "120",
+          "alts": [],
+          "explain": "fact(5)=5*fact(4)=5*4*fact(3)=5*4*3*fact(2)=5*4*3*2*fact(1)=5*4*3*2*1=120，fact(5) 的函数体共执行 5 次（n=5,4,3,2,1）。",
+          "difficulty": 2,
+          "tags": ["递归"]
+        },
+        {
+          "type": "fill",
+          "stem": "lambda 表达式定义的是 ___ 函数，其函数体只能包含一个表达式，常用作 sorted、max、min 的 key。",
+          "answer": "匿名",
+          "alts": ["匿名函数", "anonymous"],
+          "explain": "lambda 形参: 表达式 定义简短的匿名函数，如 add = lambda x, y: x + y 等价于 def add(x, y): return x + y。",
+          "difficulty": 1,
+          "tags": ["lambda"]
+        }
+      ],
+      "flashcards": [
+        {"term": "函数（Function）", "def": "一组可重复使用的代码块，接收输入（参数）、执行特定任务，可通过 return 产生输出（返回值）。"},
+        {"term": "形参与实参", "def": "形参是函数定义时括号中声明的形式变量，实参是函数调用时实际传入的值，按位置或按名字绑定。"},
+        {"term": "默认参数", "def": "定义时给形参指定默认值，调用可省略；必须位于无默认值参数之后，默认值只在定义时求值一次。"},
+        {"term": "关键字参数", "def": "调用时以 名字=值 形式传递的实参，按名字匹配形参，顺序可与定义不一致，但不能写在位置参数之前。"},
+        {"term": "*args 与 **kwargs", "def": "*args 把多余的位置实参收集为元组，**kwargs 把多余的关键字实参收集为字典，实现个数可变的参数。"},
+        {"term": "序列解包传参", "def": "调用时在实参前加 * 把列表/元组/集合（或字典的键）解包为多个位置参数，加 ** 把字典解包为多个关键字参数。"},
+        {"term": "LEGB 规则", "def": "变量查找顺序：Local（局部）→ Enclosing（外层函数）→ Global（全局）→ Builtin（内置），找到即止。"},
+        {"term": "global 与 nonlocal", "def": "global 声明函数内变量指向模块级全局变量；nonlocal 声明指向外层函数的变量，二者都会跳过局部作用域。"},
+        {"term": "lambda 表达式", "def": "lambda 形参: 表达式 定义的匿名函数，只含一个表达式并返回其值，常用于 sorted/max/min 的 key。"},
+        {"term": "递归", "def": "函数直接或间接调用自身，必须由递归基例（退出分支）和递归链条（向基例推进的调用）组成。"}
+      ],
+      "pitfalls": [
+        "可变默认值陷阱：默认值写成 [] 或 {} 时只在定义时求值一次，多次调用共享同一对象；应默认 None，函数体内判断后再新建。",
+        "赋值即局部：函数内只要对同名变量赋值，它就是局部变量，赋值前读取会抛 UnboundLocalError；要修改全局变量必须先 global 声明。",
+        "sort()、append() 等原地方法返回 None：写 a = a.sort() 会让 a 变成 None；要新列表用 sorted(a)。",
+        "参数位置规则：定义时无默认值参数不能跟在默认参数后面，调用时位置参数不能写在关键字参数之后，违反都是 SyntaxError；f(1, a=2) 这种重复赋值是运行时的 TypeError。",
+        "重新绑定不等于原地修改：函数内 lst = lst + [x] 只是把局部名字指向新列表，不影响实参；append、下标赋值等原地操作才会改变实参。"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "程序调试基础",
+      "questions": [
+        {
+          "type": "single",
+          "stem": "下列哪段代码存在语法错误（Syntax Error）？",
+          "options": [
+            "x = 10 / 0",
+            "print(my_name)  # my_name 从未定义",
+            "if x > 0\n    print(x)",
+            "value = int('abc')"
+          ],
+          "answer": 2,
+          "explain": "if 语句末尾缺少冒号，违反 Python 语言规则，解释器在运行代码之前就会发现并指出错误行。其余三段语法合法，只在运行时才可能抛出异常（ZeroDivisionError、NameError、ValueError）。",
+          "difficulty": 1,
+          "tags": ["语法错误", "错误分类"]
+        },
+        {
+          "type": "single",
+          "stem": "执行 result = 10 / 0 会抛出哪种异常？",
+          "options": [
+            "ValueError",
+            "TypeError",
+            "ZeroDivisionError",
+            "NameError"
+          ],
+          "answer": 2,
+          "explain": "0 出现在分母位置，除数为零，抛出 ZeroDivisionError。这是典型的运行时错误：语法正确，执行到该行才触发。",
+          "difficulty": 1,
+          "tags": ["常见异常", "运行时错误"]
+        },
+        {
+          "type": "single",
+          "stem": "执行 value = int('abcdefg') 会抛出哪种异常？",
+          "options": [
+            "TypeError",
+            "ValueError",
+            "SyntaxError",
+            "NameError"
+          ],
+          "answer": 1,
+          "explain": "int() 支持字符串参数（类型没错），但 'abcdefg' 不是有效数字表示，值不合法，抛出 ValueError。区分：类型不对是 TypeError，类型对但值不对是 ValueError。",
+          "difficulty": 1,
+          "tags": ["常见异常", "ValueError"]
+        },
+        {
+          "type": "single",
+          "stem": "执行 'hello' + 100 会抛出哪种异常？",
+          "options": [
+            "ValueError",
+            "TypeError",
+            "SyntaxError",
+            "NameError"
+          ],
+          "answer": 1,
+          "explain": "字符串与整数的加法没有定义，操作数类型不匹配，抛出 TypeError。想拼接需先转换：'hello' + str(100)。",
+          "difficulty": 1,
+          "tags": ["常见异常", "TypeError"]
+        },
+        {
+          "type": "single",
+          "stem": "变量 my_name 从未定义，执行 print(my_name) 会抛出哪种异常？",
+          "options": [
+            "NameError",
+            "KeyError",
+            "ValueError",
+            "AttributeError"
+          ],
+          "answer": 0,
+          "explain": "使用了未定义的名字（变量），抛出 NameError: name 'my_name' is not defined。这是运行时错误中的「变量未定义」。",
+          "difficulty": 1,
+          "tags": ["常见异常", "NameError"]
+        },
+        {
+          "type": "single",
+          "stem": "执行下面代码会抛出哪种异常？\nd = {'a': 1}\nprint(d['b'])",
+          "options": [
+            "IndexError",
+            "KeyError",
+            "NameError",
+            "TypeError"
+          ],
+          "answer": 1,
+          "explain": "字典中不存在键 'b'，用 d[key] 取值抛出 KeyError。想安全取值可用 d.get('b', 默认值)。",
+          "difficulty": 1,
+          "tags": ["常见异常", "KeyError"]
+        },
+        {
+          "type": "single",
+          "stem": "执行下面代码会抛出哪种异常？\nlst = [1, 2, 3]\nprint(lst[5])",
+          "options": [
+            "KeyError",
+            "IndexError",
+            "ValueError",
+            "OverflowError"
+          ],
+          "answer": 1,
+          "explain": "列表下标 5 超出范围（有效下标 0~2 或 -3~-1），抛出 IndexError: list index out of range。下标越界是 IndexError，字典键不存在是 KeyError。",
+          "difficulty": 1,
+          "tags": ["常见异常", "IndexError"]
+        },
+        {
+          "type": "single",
+          "stem": "以 'r' 模式打开一个不存在的文件，会抛出哪种异常？",
+          "options": [
+            "PermissionError",
+            "NameError",
+            "FileNotFoundError",
+            "ValueError"
+          ],
+          "answer": 2,
+          "explain": "'r' 模式要求文件必须存在，文件不存在时抛出 FileNotFoundError（它是 OSError 的子类）；PermissionError 对应权限不足的情形。",
+          "difficulty": 1,
+          "tags": ["常见异常", "文件"]
+        },
+        {
+          "type": "single",
+          "stem": "关于逻辑错误（Logical Error），下列说法正确的是？",
+          "options": [
+            "程序一运行就崩溃并打印异常信息",
+            "Python 解释器在运行代码之前就能发现",
+            "程序能从头到尾正常运行，但输出结果与预期不符",
+            "可以用 try/except 捕获并自动处理"
+          ],
+          "answer": 2,
+          "explain": "逻辑错误是最隐蔽的错误：语法正确、不崩溃、不报错，只是结果与预期不符（或部分不符、偶尔不符），问题出在思路而非语法；只能靠测试、打印日志、断点调试发现，try/except 捕捉不到。",
+          "difficulty": 2,
+          "tags": ["逻辑错误", "错误分类"]
+        },
+        {
+          "type": "single",
+          "stem": "下面的函数属于哪类错误？\nfrom math import pi\n\ndef calculate_circle_area(radius):\n    area = 2 * pi * radius\n    return area",
+          "options": [
+            "语法错误：表达式写法不合法",
+            "运行时错误：会抛出 TypeError",
+            "逻辑错误：圆面积公式应为 pi * radius * radius，程序不报错但结果错误",
+            "没有错误：代码完全正确"
+          ],
+          "answer": 2,
+          "explain": "代码语法正确也能正常运行，但 2*pi*r 是圆周长公式，圆面积应为 pi*r*r；运行不崩溃、结果与预期不符，是典型的逻辑错误。",
+          "difficulty": 2,
+          "tags": ["逻辑错误", "错误分类"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ntry:\n    x = int('5')\nexcept ValueError:\n    print('A')\nelse:\n    print('B')\nfinally:\n    print('C')",
+          "options": [
+            "A\nC",
+            "B\nC",
+            "C",
+            "A\nB\nC"
+          ],
+          "answer": 1,
+          "explain": "int('5') 转换成功，try 块没有发生异常：except 不执行，else 执行输出 B，finally 总是执行输出 C。执行顺序为 try 正常 → else → finally。",
+          "difficulty": 2,
+          "tags": ["try/except", "else子句", "finally子句"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ntry:\n    x = int('abc')\nexcept ValueError:\n    print('A')\nelse:\n    print('B')\nfinally:\n    print('C')",
+          "options": [
+            "A\nC",
+            "B\nC",
+            "A\nB\nC",
+            "A"
+          ],
+          "answer": 0,
+          "explain": "int('abc') 抛出 ValueError，跳到匹配的 except 子句输出 A；发生了异常所以 else 不执行；finally 无论是否异常都执行输出 C。执行顺序为 try 异常 → 匹配 except → finally。",
+          "difficulty": 2,
+          "tags": ["try/except", "else子句", "finally子句"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ntry:\n    d = {'a': 1}\n    print(d['b'])\nexcept Exception:\n    print('1')\nexcept KeyError:\n    print('2')",
+          "options": [
+            "1",
+            "2",
+            "1 和 2 都输出",
+            "语法错误：except 子句顺序非法"
+          ],
+          "answer": 0,
+          "explain": "d['b'] 抛出 KeyError；多个 except 按书写顺序从上到下匹配，只执行第一个匹配的子句。Exception 是 KeyError 的父类且写在前面，先被捕获输出 1，后面的 KeyError 子句永远执行不到。正确写法应把具体异常放前面、宽泛异常放后面。",
+          "difficulty": 3,
+          "tags": ["try/except", "except匹配顺序"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef f():\n    try:\n        return 1\n    finally:\n        print('cleanup')\n\nx = f()\nprint(x)",
+          "options": [
+            "1\ncleanup",
+            "cleanup\n1",
+            "cleanup",
+            "1"
+          ],
+          "answer": 1,
+          "explain": "finally 子句在函数真正返回之前必定执行：先输出 cleanup，然后 f() 返回 1 赋给 x，再打印 1。即使 try 中有 return，finally 也会执行。",
+          "difficulty": 3,
+          "tags": ["finally子句", "return"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef f():\n    try:\n        x = 1 / 0\n    except ZeroDivisionError:\n        print('zero')\n        return 0\n    finally:\n        print('end')\n\nprint(f())",
+          "options": [
+            "zero\nend\n0",
+            "zero\n0",
+            "zero\nend",
+            "end\nzero\n0"
+          ],
+          "answer": 0,
+          "explain": "1/0 抛出 ZeroDivisionError，except 输出 zero 并执行 return 0；在 return 生效之前 finally 仍然执行输出 end；函数返回 0 后被外层 print 输出。所以依次是 zero、end、0。在 except 里 return 也仍会执行 finally。",
+          "difficulty": 3,
+          "tags": ["try/except", "finally子句"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序的输出是？\ndef check_age(age):\n    if age < 0:\n        raise ValueError('年龄不能为负')\n    return age\n\ntry:\n    check_age(-5)\nexcept ValueError as e:\n    print(e)",
+          "options": [
+            "-5",
+            "ValueError",
+            "年龄不能为负",
+            "程序崩溃，没有任何输出"
+          ],
+          "answer": 2,
+          "explain": "raise ValueError('年龄不能为负') 主动抛出带信息的异常；except ValueError as e 捕获并把异常对象绑定到 e，print(e) 输出异常附带的信息「年龄不能为负」。异常被捕获，程序不会崩溃。",
+          "difficulty": 2,
+          "tags": ["raise", "try/except"]
+        },
+        {
+          "type": "single",
+          "stem": "下面程序运行结果是？\ndef f(x):\n    if x < 0:\n        raise ValueError('negative')\n    return x * 2\n\nprint(f(1))\nprint(f(-1))",
+          "options": [
+            "依次输出 2 和 -1",
+            "依次输出 2 和 negative",
+            "先输出 2，随后因未捕获的 ValueError 异常终止，打印 Traceback",
+            "第一条 print(f(1)) 就抛出 ValueError，没有任何输出"
+          ],
+          "answer": 2,
+          "explain": "f(1) 正常返回 2 并输出；f(-1) 抛出 ValueError，没有任何 try/except 捕获，异常沿调用链向上冒泡到顶层，程序终止并打印 Traceback，之后的语句不再执行。",
+          "difficulty": 2,
+          "tags": ["raise", "异常传播"]
+        },
+        {
+          "type": "single",
+          "stem": "要用同一个 except 子句同时捕获 ValueError 和 TypeError，正确的写法是？",
+          "options": [
+            "except ValueError, TypeError:",
+            "except (ValueError, TypeError):",
+            "except [ValueError, TypeError]:",
+            "except ValueError or TypeError:"
+          ],
+          "answer": 1,
+          "explain": "多种异常类型写在元组中：except (Error1, Error2):，还可以加 as e 获取异常对象。其他写法都是非法语法。",
+          "difficulty": 2,
+          "tags": ["try/except", "语法"]
+        },
+        {
+          "type": "single",
+          "stem": "防御性编程中常用下面的函数获取用户输入的整数，其行为是？\ndef get_user_input_int(msg='请输入整数: '):\n    while True:\n        try:\n            s = input(msg)\n            number = int(s)\n            return number\n        except:\n            print('输入错误，请重新输入！')",
+          "options": [
+            "用户输入非整数字符串时程序崩溃",
+            "输入非整数时提示「输入错误，请重新输入！」并重新等待输入，直到输入整数才返回",
+            "只允许输入一次，出错后返回 None",
+            "无论输入什么都直接返回 int(s) 的结果"
+          ],
+          "answer": 1,
+          "explain": "整个 try…except 放在 while True 中：输入合法整数时 int(s) 成功并 return 结束函数；输入非法时 int(s) 抛异常被 except 捕获，打印提示后进入下一轮循环重新输入，程序不会崩溃。这是「不信任用户输入 + 校验重试」的防御性编程套路。",
+          "difficulty": 2,
+          "tags": ["防御性编程", "try/except"]
+        },
+        {
+          "type": "judge",
+          "stem": "语法错误在程序真正运行之前就会被 Python 解释器发现，并指出错误所在的行。",
+          "answer": true,
+          "explain": "语法错误是违反 Python 语言规则（缩进错误、冒号缺失、括号不匹配、引号不配对等），解释器在执行代码之前就会发现并明确指出位置。",
+          "difficulty": 1,
+          "tags": ["语法错误"]
+        },
+        {
+          "type": "judge",
+          "stem": "逻辑错误会导致程序在运行中崩溃并打印 Traceback。",
+          "answer": false,
+          "explain": "逻辑错误不崩溃、不报错，程序可正常运行完，只是结果与预期不符；崩溃并打印 Traceback 的是未处理的运行时错误（异常）。",
+          "difficulty": 1,
+          "tags": ["逻辑错误", "错误分类"]
+        },
+        {
+          "type": "judge",
+          "stem": "一个 try 结构可以写多个 except 子句，但 else 和 finally 子句最多各只有一个。",
+          "answer": true,
+          "explain": "except 子句可以有多个，分别处理不同异常类型；try、else、finally 子句各最多一个，try 必须存在，是异常处理的核心。",
+          "difficulty": 2,
+          "tags": ["try/except"]
+        },
+        {
+          "type": "judge",
+          "stem": "无论 try 块中是否发生异常，finally 子句中的代码都一定会执行。",
+          "answer": true,
+          "explain": "finally 用于资源清理、日志记录等必须执行的操作，在所有其他子句执行完毕后必定执行，即使 except 中有 return 也会先执行 finally。",
+          "difficulty": 1,
+          "tags": ["finally子句"]
+        },
+        {
+          "type": "judge",
+          "stem": "else 子句在 try 块发生异常时执行。",
+          "answer": false,
+          "explain": "恰好相反：else 子句只在 try 块成功执行完毕、没有发生任何异常时才执行，用于放置依赖 try 成功的代码。",
+          "difficulty": 2,
+          "tags": ["else子句"]
+        },
+        {
+          "type": "judge",
+          "stem": "书写多个 except 子句时，应把 Exception 这类宽泛的异常写在前面，具体异常写在后面。",
+          "answer": false,
+          "explain": "except 按书写顺序从上到下匹配、只执行第一个匹配的子句；宽泛异常写在前面会先捕获所有异常，使具体异常子句永远执行不到。正确顺序是具体异常在前、抽象异常在后，万能子句 except: 写在最后。",
+          "difficulty": 2,
+          "tags": ["except匹配顺序"]
+        },
+        {
+          "type": "judge",
+          "stem": "裸 except: 子句（不指定异常类型）连 Ctrl+C 这类用户中断都会捕获，应当写在所有 except 子句的最后并谨慎使用。",
+          "answer": true,
+          "explain": "裸 except: 是万能子句，会捕获包括系统中断在内的一切异常，写在前面会吞掉本应专门处理的异常，所以应当放在最后。",
+          "difficulty": 3,
+          "tags": ["try/except", "except匹配顺序"]
+        },
+        {
+          "type": "judge",
+          "stem": "异常若没有被任何 except 子句捕获，会沿调用链向上传播，直到顶层仍未被捕获则程序终止并打印 Traceback。",
+          "answer": true,
+          "explain": "异常会向上冒泡，直到被某个 try/except 接住；不对运行时错误进行处理时，解释器输出异常信息（Traceback）后直接终止程序执行。",
+          "difficulty": 3,
+          "tags": ["异常传播", "Traceback"]
+        },
+        {
+          "type": "judge",
+          "stem": "捕获异常后用 pass 什么都不做是推荐做法，因为它能让程序安静地继续运行。",
+          "answer": false,
+          "explain": "捕获了异常却 pass 会把真正的问题藏起来，导致错误难以定位；至少应打印异常信息、记录日志或返回失败状态告知调用方。",
+          "difficulty": 2,
+          "tags": ["try/except", "防御性编程"]
+        },
+        {
+          "type": "judge",
+          "stem": "调试器单步执行时，「步过」（Step Over）遇到函数调用会把整个函数执行完而不进入函数内部，「步入」（Step Into）则进入该函数内部的第一行逐行调试。",
+          "answer": true,
+          "explain": "步过适合不关心函数内部细节时快速推进；步入用于需要逐行检查被调函数；「步出」（Step Out）则执行完当前函数剩余部分并跳回调用处。配合断点和变量监视使用。",
+          "difficulty": 2,
+          "tags": ["调试器", "调试方法"]
+        },
+        {
+          "type": "fill",
+          "stem": "Python 中主动抛出异常使用的语句是 ___，例如 ___ ValueError('负值非法')。",
+          "answer": "raise",
+          "alts": ["raise语句", "raise 语句"],
+          "explain": "raise 异常类(信息) 主动抛出异常，常用于入口校验：参数不合法就抛出异常而不是继续计算。",
+          "difficulty": 1,
+          "tags": ["raise"]
+        },
+        {
+          "type": "fill",
+          "stem": "执行 10 / 0 会抛出 ___ 异常。",
+          "answer": "ZeroDivisionError",
+          "alts": ["ZeroDivisionError异常", "除零错误"],
+          "explain": "被 0 除是典型的运行时错误，抛出 ZeroDivisionError。",
+          "difficulty": 1,
+          "tags": ["常见异常"]
+        },
+        {
+          "type": "fill",
+          "stem": "已知字典 d = {'a': 1}，执行 d['b'] 会抛出 ___ 异常。",
+          "answer": "KeyError",
+          "alts": ["KeyError异常", "键错误"],
+          "explain": "字典中不存在的键用下标方式访问抛出 KeyError；可用 d.get('b') 或先 in 判断避免。",
+          "difficulty": 1,
+          "tags": ["常见异常", "字典"]
+        },
+        {
+          "type": "fill",
+          "stem": "以 'r' 模式打开一个不存在的文件会抛出 ___ 异常。",
+          "answer": "FileNotFoundError",
+          "alts": ["FileNotFoundError异常"],
+          "explain": "FileNotFoundError 是 OSError 的子类，读文件前应考虑文件不存在的情形并用 try/except 处理。",
+          "difficulty": 1,
+          "tags": ["常见异常", "文件"]
+        },
+        {
+          "type": "fill",
+          "stem": "在 try/except/else/finally 结构中，无论是否发生异常都一定会执行的子句是 ___ 子句。",
+          "answer": "finally",
+          "alts": ["finally子句", "finally 子句"],
+          "explain": "finally 用于资源清理、日志记录等必须执行的操作；else 只在无异常时执行，except 只在发生对应异常时执行。",
+          "difficulty": 2,
+          "tags": ["finally子句"]
+        },
+        {
+          "type": "fill",
+          "stem": "三类错误中，程序能正常运行、不崩溃不报错，但运行结果与预期不符、最难发现的是 ___ 错误。",
+          "answer": "逻辑",
+          "alts": ["逻辑错误", "Logical", "logical"],
+          "explain": "逻辑错误问题出在思路上而非语法上（如公式用错、边界差一），只能靠测试用例、打印日志和调试器定位，try/except 无法发现。",
+          "difficulty": 2,
+          "tags": ["逻辑错误", "错误分类"]
+        }
+      ],
+      "flashcards": [
+        {"term": "语法错误（Syntax Error）", "def": "代码违反 Python 语言规则（缩进错误、冒号缺失、括号不匹配、引号不配对），解释器在运行之前就发现并指出错误行。"},
+        {"term": "运行时错误（异常）", "def": "语法正确但执行中遇到无法处理的情况（除零、未定义变量、类型不匹配、下标越界等），解释器抛出异常并终止程序。"},
+        {"term": "逻辑错误（Logical Error）", "def": "程序正常运行不崩溃不报错，但结果与预期不符，是最隐蔽、最难发现的错误，问题出在思路而非语法。"},
+        {"term": "Traceback", "def": "异常发生时打印的追踪信息：最后一行是异常类型与描述，向上依次是函数调用栈，从下往上读定位出错位置。"},
+        {"term": "try/except", "def": "try 包住可能发生异常的代码，except 按类型捕获处理；多个 except 从上到下匹配，只执行第一个匹配的子句。"},
+        {"term": "else 子句", "def": "在 try 块成功执行完毕、没有发生任何异常时才执行的子句，用于放置依赖 try 成功的代码。"},
+        {"term": "finally 子句", "def": "无论是否发生异常都必定执行的子句，常用于关闭文件等资源清理和日志记录。"},
+        {"term": "raise", "def": "主动抛出异常的语句，如 raise ValueError('负值非法')，用于入口校验；异常沿调用链向上冒泡直到被捕获或程序终止。"},
+        {"term": "断点与单步调试", "def": "断点让程序运行到某行自动暂停；步过不进入函数内部、步入进入函数逐行调试、步出执行完当前函数跳回调用处，配合变量监视查看值的变化。"},
+        {"term": "防御性编程", "def": "不假设用户输入永远合法：用校验、try…except 和重试机制（如 while True + try + return）处理意外，让程序在异常情况下不崩溃。"}
+      ],
+      "pitfalls": [
+        "异常类型写错（如把 ValueError 写成 TypeError）会导致接不住真正的异常，程序照样崩溃终止。",
+        "except 子句顺序：具体异常在前、Exception 等宽泛异常在后、裸 except: 放最后；顺序写反会让具体子句永远执行不到。",
+        "except 中用 pass 静默吞掉异常会掩盖真正的问题，至少应打印异常信息或返回失败状态。",
+        "try 块包得太大，会把自己写错的地方也当「正常异常」吞掉；只包住真正可能出错的那几行代码。",
+        "逻辑错误不抛异常，try/except 发现不了算错；要靠测试用例、print 日志和调试器（断点、单步、变量监视）定位。"
+      ]
+    }
+  ]
+}
