@@ -1,0 +1,177 @@
+{
+  "lectures": [
+    {
+      "id": 11,
+      "questions": [
+        {
+          "type": "output",
+          "stem": "目录中有 mymath.py 和 usemath.py 两个模块文件，其内容如下面代码所示（以注释分节标出各文件内容）。在终端运行 python usemath.py，程序的输出是什么？",
+          "code": "# === mymath.py 的内容 ===\nprint(\"1. mymath 顶层代码被执行\")\n\nPI = 3.14159\n\ndef add(a, b):\n    \"\"\"返回两个数的和\"\"\"\n    return a + b\n\nif __name__ == \"__main__\":\n    print(\"2. mymath 开始自检\")\n    assert add(2, 2) == 4\n    print(\"3. mymath 自检通过\")\n\n# === usemath.py 的内容 ===\nprint(\"4. usemath 开始运行\")\n\nimport mymath\n\nprint(\"5. 导入完成, PI =\", mymath.PI)\nprint(\"6. add(10, 5) =\", mymath.add(10, 5))\n\nif __name__ == \"__main__\":\n    print(\"7. usemath 自测\")",
+          "answer": "4. usemath 开始运行\n1. mymath 顶层代码被执行\n5. 导入完成, PI = 3.14159\n6. add(10, 5) = 15\n7. usemath 自测",
+          "alts": [],
+          "explain": "运行 python usemath.py 的执行轨迹：① usemath 是主程序，其 __name__ == '__main__' 成立，先打印「4. usemath 开始运行」；② 执行 import mymath 时，被导入模块的顶层代码会从上到下完整执行一遍，于是打印「1. mymath 顶层代码被执行」；此时 mymath 的 __name__ 是模块名 'mymath' 而不是 '__main__'，所以 mymath 中 if __name__ == \"__main__\": 下的自检块（第 2、3 行输出）被整体跳过；③ 回到 usemath 继续执行，mymath.PI 为 3.14159，mymath.add(10, 5) 返回 15，分别打印第 5、6 行；④ usemath 自己被直接运行，__name__ == '__main__' 成立，打印「7. usemath 自测」。考点：import 时模块顶层代码会执行一次；if __name__ == \"__main__\" 块只在文件被直接运行时执行，被导入时不执行。",
+          "difficulty": 3,
+          "tags": [
+            "模块导入",
+            "顶层代码执行",
+            "__name__"
+          ]
+        },
+        {
+          "type": "output",
+          "stem": "目录中有 utils1.py、utils2.py 和 main.py 三个模块文件，其内容如下面代码所示（以注释分节标出各文件内容）。在终端运行 python main.py，程序的输出是什么？",
+          "code": "# === utils1.py 的内容 ===\ndef clean(s):\n    \"\"\"清洗数据（版本一）\"\"\"\n    return \"utils1 清洗:\" + s\n\n# === utils2.py 的内容 ===\ndef clean(s):\n    \"\"\"清洗数据（版本二）\"\"\"\n    return \"utils2 清洗:\" + s\n\n# === main.py 的内容 ===\nimport utils1\nimport utils2 as u2\nfrom utils1 import clean\nfrom utils2 import clean\n\nprint(clean(\"数据\"))\nprint(utils1.clean(\"数据\"))\nprint(u2.clean(\"数据\"))\nprint(clean is utils1.clean)",
+          "answer": "utils2 清洗:数据\nutils1 清洗:数据\nutils2 清洗:数据\nFalse",
+          "alts": [],
+          "explain": "from utils1 import clean 先把名字 clean 绑定到 utils1 的版本；接着 from utils2 import clean 又把 clean 重新绑定到 utils2 的版本——from...import 导入的同名成员后导入的会覆盖先导入的，且不会报错，容易引发难以察觉的错误。因此 clean(\"数据\") 输出「utils2 清洗:数据」，clean is utils1.clean 为 False（若写 clean is utils2.clean 则为 True）。而 import utils1 与 import utils2 as u2 是通过模块命名空间（u2 是 utils2 的别名）访问，各自的 clean 互不影响，分别输出「utils1 清洗:数据」「utils2 清洗:数据」。考点：from...import 同名覆盖、import 模块名前缀访问、as 别名。",
+          "difficulty": 3,
+          "tags": [
+            "from...import",
+            "同名覆盖",
+            "别名as"
+          ]
+        },
+        {
+          "type": "fillcode",
+          "stem": "以下程序是学生成绩管理系统模块化重构后的 manager.py（业务逻辑层）。阅读程序头部注释中的功能说明，补全两处缺失的代码（每处限填一行），使直接运行 python manager.py 的结果与说明中给出的运行结果示例一致。",
+          "code": "#  -*- coding: utf-8 -*-\n'''-----------------------------------------------------\n下述代码实现如下功能（「学生成绩管理系统」模块化重构后的 manager.py，\n业务逻辑层）：\n(1) 函数 add_student(students, name, score)：向字典 students 中添加一条\n    学生成绩记录（姓名为键、成绩为值），并返回该字典；数据通过参数传入，\n    不使用全局变量。\n(2) 函数 get_average(students)：计算并返回所有学生的平均分；\n    若字典为空则返回 0.0。\n(3) 直接运行本文件时，执行 if __name__ == \"__main__\" 下的自测代码；\n    被其他模块（如 main.py）导入时，自测代码不会执行。\n\n直接运行 python manager.py 的运行结果如下所示：\n平均分: 89.0\n自测通过: 3 名学生\n-----------------------------------------------------\n注意:\n(1) 每行限填一行代码。\n(2) 除要求填空的位置之外，请勿改动程序中的其他内容。\n------------------------------------------------------'''\ndef add_student(students, name, score):\n    \"\"\"添加一条学生成绩记录，返回字典\"\"\"\n    1               \n    return students\n\ndef get_average(students):\n    \"\"\"计算所有学生的平均分，字典为空时返回 0.0\"\"\"\n    if not students:\n        return 0.0\n    2               \n    return total / len(students)\n\nif __name__ == \"__main__\":\n    data = {}\n    add_student(data, \"张三\", 85)\n    add_student(data, \"李四\", 92)\n    add_student(data, \"王五\", 90)\n    print(f\"平均分: {get_average(data):.1f}\")\n    print(f\"自测通过: {len(data)} 名学生\")",
+          "blanks": [
+            {
+              "answers": [
+                "students[name] = score",
+                "students.update({name: score})"
+              ]
+            },
+            {
+              "answers": [
+                "total = sum(students.values())",
+                "total = sum(score for score in students.values())",
+                "total = sum([students[k] for k in students])"
+              ]
+            }
+          ],
+          "explain": "空1：重构后的 add_student 不再依赖全局变量，而是显式地把传入的参数写入字典：students[name] = score（students.update({name: score}) 亦可）；字典是可变对象，函数内修改对调用者可见，最后 return students。空2：get_average 需要先求出所有成绩的总和 total = sum(students.values())，再由已给出的 return total / len(students) 计算平均分；字典为空时已提前返回 0.0。自测：三名学生平均分 (85+92+90)/3 = 89.0，按 .1f 格式化为「89.0」。if __name__ == \"__main__\" 保证自测代码只在直接运行该文件时执行，被 main.py 导入时不执行。",
+          "difficulty": 3,
+          "tags": [
+            "模块职责划分",
+            "参数传递",
+            "__name__"
+          ]
+        },
+        {
+          "type": "debug",
+          "stem": "【程序改错】以下程序是学生成绩管理系统中的「成绩统计模块」，调用 math 模块计算成绩的平均分与样本标准差，并在文件被直接运行时输出统计结果。程序恰好有两处错误，请写出错误行的编号（每行最右边注释里的数字，没有注释的行不会出错）和改正后的整行代码（改正后的代码只能是一行，不允许跨越多行），使程序输出与代码头部注释中给出的期望输出一致。",
+          "code": "\"\"\"------------------------------------------------------\n以下程序是学生成绩管理系统中的「成绩统计模块」grades.py：\n调用 math 模块的 sqrt 函数，计算成绩列表的平均分与样本标准差，\n并在文件被直接运行时输出统计结果（被其他模块导入时不输出）。\n样本标准差公式：sqrt(离差平方和 / (n - 1))，n 为成绩个数。\n------------------------------------------------------\n以下程序有两处错误，请在答题位置填写错误行的编号（每行最右边注释里的数\n字。如果代码行后面没有注释，表示该行不会出错）和改正后的整行代码。改正\n后的代码只能是一行，不允许跨越多行。\n------------------------------------------------------\n期望输出：\n平均分: 89.00\n标准差: 3.61\n------------------------------------------------------\"\"\"\nimport math                                        # 1\n\ndef average(scores):                               # 2\n    \"\"\"计算平均分\"\"\"\n    return sum(scores) / len(scores)               # 3\n\ndef std_dev(scores):                               # 4\n    \"\"\"计算样本标准差\"\"\"\n    avg = average(scores)                          # 5\n    total = sum((s - avg) ** 2 for s in scores)    # 6\n    return math.sqrt(total / len(scores))          # 7\n\nif __name__ == __main__:                           # 8\n    data = [85, 92, 90]                            # 9\n    print(f\"平均分: {average(data):.2f}\")          # 10\n    print(f\"标准差: {std_dev(data):.2f}\")          # 11",
+          "answers": [
+            {
+              "line": 7,
+              "fix": "    return math.sqrt(total / (len(scores) - 1))"
+            },
+            {
+              "line": 8,
+              "fix": "if __name__ == \"__main__\":"
+            }
+          ],
+          "explain": "错误一（第 7 行）：样本标准差的离差平方和应除以 (n-1)，原代码 math.sqrt(total / len(scores)) 除以 n，算出的是总体标准差 2.94 而非期望的 3.61，应改为 return math.sqrt(total / (len(scores) - 1))。错误二（第 8 行）：__main__ 没有加引号，Python 把它当作一个变量名，运行到该行会抛出 NameError: name '__main__' is not defined；应改为 if __name__ == \"__main__\":（写成单引号 '__main__' 亦可）。只有当 __name__ 等于字符串 '__main__'（文件被直接运行）时才执行自测；被其他文件导入时 __name__ 为模块名 'grades'，该块不执行。两处改完后运行输出：平均分: 89.00、标准差: 3.61（平均分 (85+92+90)/3=89，离差平方和 16+9+1=26，sqrt(26/2)≈3.6056）。",
+          "difficulty": 3,
+          "tags": [
+            "__name__",
+            "模块成员访问",
+            "程序改错"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "questions": [
+        {
+          "type": "output",
+          "stem": "假设当前目录下已存在文件 log.txt，其内容为（共两行）：\n旧记录1\n旧记录2\n阅读下面的程序，写出程序运行后的输出结果。（提示：最后一行打印的是列表，其中 \\n 是字符串内换行符的显示形式）",
+          "code": "with open(\"log.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"新记录A\")\n    f.writelines([\"新记录B\", \"新记录C\\n\"])\n\nwith open(\"log.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()\nprint(content)\n\nprint(\"---\")\n\nwith open(\"log.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"新记录D\\n\")\n\nwith open(\"log.txt\", \"r\", encoding=\"utf-8\") as f:\n    print(f.readlines())",
+          "answer": "新记录A新记录B新记录C\n\n---\n['新记录A新记录B新记录C\\n', '新记录D\\n']",
+          "alts": [
+            "新记录A新记录B新记录C\n\n---\n[\"新记录A新记录B新记录C\\n\", \"新记录D\\n\"]"
+          ],
+          "explain": "① 以 'w' 模式打开 log.txt 时文件立即被清空——原有的「旧记录1/旧记录2」两行消失；f.write(\"新记录A\") 不会自动换行，f.writelines([...]) 也只是把列表各项依次写入、不会为每项自动添加换行符，因此文件内容变成一行：「新记录A新记录B新记录C\\n」。② with 块内 content = f.read() 一次性读出全部内容（含末尾换行符）；with 块结束后 f 被自动关闭，但块内读出的变量 content 仍可使用；print(content) 输出时，content 末尾的 \\n 加上 print 自带的换行，使输出中出现一个空行。（若直接在 with 块外调用 f.read() 则会报 ValueError: I/O operation on closed file。）③ 'a' 模式在文件末尾追加「新记录D\\n」，原有内容不受影响。④ f.readlines() 返回按行拆分的列表，每个元素都保留行尾换行符；打印列表时显示各字符串的 repr，换行符以字面 \\n 形式出现。",
+          "difficulty": 3,
+          "tags": [
+            "文件模式",
+            "writelines",
+            "read",
+            "readlines",
+            "with语句"
+          ]
+        },
+        {
+          "type": "output",
+          "stem": "假设当前目录下文件 students.csv 的内容为（共四行）：\nid,name,score\n101,张三,95\n102,李四,88\n103,王五,100\n阅读下面的程序，写出程序运行后的输出结果。",
+          "code": "import csv\n\nwith open(\"students.csv\", \"r\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f)\n    header = next(reader)\n    rows = list(reader)\n\nprint(header)\nprint(rows[0][2] + rows[1][2])\n\nscores = [row[2] for row in rows]\nprint(max(scores))\n\ntotal = 0\nfor row in rows:\n    total += int(row[2])\nprint(f\"平均分: {total / len(rows):.2f}\")",
+          "answer": "['id', 'name', 'score']\n9588\n95\n平均分: 94.33",
+          "alts": [
+            "[\"id\", \"name\", \"score\"]\n9588\n95\n平均分: 94.33"
+          ],
+          "explain": "csv.reader 把每一行解析成一个字符串列表，所有字段都是 str 类型。header = next(reader) 取走表头 ['id', 'name', 'score']，rows 是其余三条数据记录。rows[0][2] + rows[1][2] 是字符串拼接 '95' + '88' = '9588'，而不是数值相加的 183。max(scores) 对字符串列表按字典序逐字符比较：'95' > '88'（'9' > '8'）、'95' > '100'（'9' > '1'），因此返回 '95' 而不是分数最大的 '100'。最后的循环先用 int(row[2]) 把字符串转成整数再累加：95+88+100=283，283/3≈94.33，按 .2f 格式化为 94.33。考点：csv.reader 读取的内容全是字符串，做数值运算前必须手动进行类型转换。",
+          "difficulty": 3,
+          "tags": [
+            "csv.reader",
+            "字符串类型",
+            "类型转换"
+          ]
+        },
+        {
+          "type": "fillcode",
+          "stem": "以下程序实现带异常处理的成绩文件读取与报告生成。阅读程序头部注释中的功能说明，补全两处缺失的代码（每处限填一行）。假设当前目录下文件 scores.txt 的内容为三行：85、92、90（每行一个），missing.txt 不存在，程序运行结果应与说明中给出的示例一致。",
+          "code": "#  -*- coding: utf-8 -*-\n'''-----------------------------------------------------\n下述代码实现如下功能：\n(1) 函数 load_scores(filepath)：读取每行一个成绩的文本文件，把非空行\n    转成 float 依次加入列表 scores 并返回；若文件不存在，则捕获\n    FileNotFoundError，输出错误提示并返回空列表。\n(2) 函数 save_report(scores, filepath)：计算 scores 的平均分，以覆盖写\n    方式把「平均分: XX.XX」（保留 2 位小数，行末带换行符）写入报告文件\n    filepath；写入成功返回 True，写入过程发生 OSError 异常则返回 False。\n(3) 主程序：先读取 scores.txt，再读取不存在的 missing.txt（触发异常\n    分支），然后把报告写入 report.txt 并打印状态，最后读回报告显示。\n\n假设当前目录下文件 scores.txt 的内容为（共三行）：\n85\n92\n90\n直接运行程序的运行结果如下所示：\n读到 3 个成绩\n错误: 文件 missing.txt 不存在\n读到 0 个成绩\n写入报告: True\n平均分: 89.00\n-----------------------------------------------------\n注意:\n(1) 每行限填一行代码。\n(2) 除要求填空的位置之外，请勿改动程序中的其他内容。\n------------------------------------------------------'''\ndef load_scores(filepath):\n    \"\"\"读取每行一个成绩的文件，返回浮点数列表\"\"\"\n    scores = []\n    try:\n        with open(filepath, \"r\", encoding=\"utf-8\") as f:\n            for line in f:\n                if line.strip():\n                    1               \n    except FileNotFoundError:\n        print(f\"错误: 文件 {filepath} 不存在\")\n    return scores\n\ndef save_report(scores, filepath):\n    \"\"\"计算平均分并覆盖写入报告文件，成功返回 True，失败返回 False\"\"\"\n    if not scores:\n        return False\n    avg = sum(scores) / len(scores)\n    try:\n        with open(filepath, \"w\", encoding=\"utf-8\") as f:\n            2               \n        return True\n    except OSError:\n        return False\n\nif __name__ == \"__main__\":\n    data = load_scores(\"scores.txt\")\n    print(f\"读到 {len(data)} 个成绩\")\n    data2 = load_scores(\"missing.txt\")\n    print(f\"读到 {len(data2)} 个成绩\")\n    ok = save_report(data, \"report.txt\")\n    print(f\"写入报告: {ok}\")\n    with open(\"report.txt\", \"r\", encoding=\"utf-8\") as f:\n        print(f.read(), end=\"\")",
+          "blanks": [
+            {
+              "answers": [
+                "scores.append(float(line))",
+                "scores.append(float(line.strip()))",
+                "scores += [float(line)]"
+              ]
+            },
+            {
+              "answers": [
+                "f.write(f\"平均分: {avg:.2f}\\n\")",
+                "f.write(\"平均分: {:.2f}\\n\".format(avg))",
+                "f.write(\"平均分: %.2f\\n\" % avg)"
+              ]
+            }
+          ],
+          "explain": "空1：for line in f 直接迭代文件对象逐行读取（line 含行尾换行符），非空行用 float() 转换后加入列表：scores.append(float(line))（float 可处理带换行/空白的字符串，写成 float(line.strip()) 亦可）。空2：在 with 块内通过文件对象把格式化后的平均分写入文件：f.write(f\"平均分: {avg:.2f}\\n\")——write 不会自动换行，必须在字符串中带上 \\n；.2f 保留两位小数。执行轨迹：load_scores('scores.txt') 返回 [85.0, 92.0, 90.0]，打印「读到 3 个成绩」；load_scores('missing.txt') 触发 FileNotFoundError 被 except 捕获，打印「错误: 文件 missing.txt 不存在」并返回空列表；save_report 计算 avg=89.0，以 'w' 模式写入「平均分: 89.00\\n」并返回 True；最后读回 report.txt 显示（print 带 end='' 不再追加换行）。",
+          "difficulty": 3,
+          "tags": [
+            "文件读写",
+            "异常处理",
+            "with语句",
+            "程序填空"
+          ]
+        },
+        {
+          "type": "debug",
+          "stem": "【程序改错】以下程序先把三条「姓名,成绩」记录逐行追加写入 students.txt（假定运行前 students.txt 不存在），再读回文件统计及格（score >= 60）的学生人数。程序恰好有两处错误，请写出错误行的编号（每行最右边注释里的数字，没有注释的行不会出错）和改正后的整行代码（改正后的代码只能是一行，不允许跨越多行），使程序输出与代码头部注释中给出的期望输出一致。",
+          "code": "'''------------------------------------------------------\n【程序改错】\n以下程序先把三条「姓名,成绩」记录逐行追加写入 students.txt（假定运行前\nstudents.txt 不存在，'a' 模式会自动创建该文件），再读回文件，统计成绩\n及格（score >= 60）的学生人数。\n-----------------------------------------------------\n以下程序有两处错误，请在答题位置填写错误行的编号（每行最右边注释里的数\n字。如果代码行后面没有注释，表示该行不会出错）和改正后的整行代码。改正\n后的代码只能是一行，不允许跨越多行。\n------------------------------------------------------\n期望输出：\n写入完成，共 3 条记录\n及格人数: 2\n------------------------------------------------------'''\nrecords = [\"张三,85\", \"李四,58\", \"王五,90\"]      # 1\n\nwith open(\"students.txt\", \"a\", encoding=\"utf-8\") as f:   # 2\n    for r in records:                                    # 3\n        f.write(r)                                       # 4\n\nprint(\"写入完成，共 3 条记录\")                           # 5\n\nwith open(\"students.txt\", \"r\", encoding=\"utf-8\") as f:   # 6\n    lines = f.readlines()                                # 7\n\ncount = 0                                                # 8\nfor line in lines:                                       # 9\n    name, score = line.split(\",\")                        # 10\n    if score >= 60:                                      # 11\n        count += 1                                       # 12\n\nprint(f\"及格人数: {count}\")                              # 13",
+          "answers": [
+            {
+              "line": 4,
+              "fix": "        f.write(r + \"\\n\")"
+            },
+            {
+              "line": 11,
+              "fix": "    if int(score) >= 60:"
+            }
+          ],
+          "explain": "错误一（第 4 行）：f.write() 不会自动添加换行符，三条记录被连成一行「张三,85李四,58王五,90」，读回后 line.split(\",\") 得到 4 个元素，name, score = line.split(\",\") 抛出 ValueError: too many values to unpack；应改为 f.write(r + \"\\n\")（等价写法：print(r, file=f)）。错误二（第 11 行）：从文件读出的内容都是字符串，score 是 str（如 '85\\n'），与整数 60 直接用 >= 比较会抛出 TypeError: '>=' not supported between instances of 'str' and 'int'；应改为 if int(score) >= 60:（int() 能处理带行尾换行符的字符串，写成 if float(score) >= 60: 亦可）。两处改完后文件每行一条记录，85 和 90 及格，输出：写入完成，共 3 条记录 / 及格人数: 2。",
+          "difficulty": 3,
+          "tags": [
+            "文件写入",
+            "换行符",
+            "类型转换",
+            "程序改错"
+          ]
+        }
+      ]
+    }
+  ]
+}

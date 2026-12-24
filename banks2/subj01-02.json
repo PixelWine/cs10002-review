@@ -1,0 +1,108 @@
+{
+  "lectures": [
+    {
+      "id": 1,
+      "questions": [
+        {
+          "type": "output",
+          "stem": "阅读下列程序，写出运行后的输出结果。",
+          "code": "# IPO模型示例：计算圆的面积\n# 输入：实际运行时由用户通过 input(\"请输入圆的半径: \") 输入，\n# 此处预先赋值，假设用户输入为：2.5（Enter）\nradius_str = \"2.5\"\n\n# 处理\nradius = float(radius_str)      # 类型转换：字符串转浮点数\npi = 3.14159\narea = pi * radius ** 2         # 先幂运算，再乘法\nwhole = int(area)               # float 转 int 直接截掉小数部分\n\nradius + area                   # 未用 print 输出的表达式，脚本模式下无显示\n\n# 输出\nprint(\"半径为\", radius, \"的圆：\")\nprint(f\"面积是: {area:.2f}\")\nprint(\"面积取整为:\", whole)\nprint(\"直径是\" + str(2 * radius))",
+          "answer": "半径为 2.5 的圆：\n面积是: 19.63\n面积取整为: 19\n直径是5.0",
+          "alts": [],
+          "explain": "radius_str 是字符串 \"2.5\"，float(radius_str) 转换得 2.5。计算 area 时 ** 优先级高于 *：radius ** 2 = 6.25，area = 3.14159 * 6.25 = 19.6349375；int(area) 直接截去小数得 19（不是四舍五入）。裸表达式 radius + area 未经 print 输出，脚本模式下不显示任何内容（交互模式才会回显）。print(\"半径为\", radius, \"的圆：\") 输出多个值，默认以空格分隔，得「半径为 2.5 的圆：」。f-string 中 {area:.2f} 保留两位小数得 19.63。最后一行先算 2 * radius = 5.0，str(5.0) 得 \"5.0\"，字符串用 + 拼接得「直径是5.0」（注意 5.0 是 float，转成字符串带 .0）。",
+          "difficulty": 2,
+          "tags": ["第1讲", "IPO模型", "类型转换", "print输出"]
+        },
+        {
+          "type": "fillcode",
+          "stem": "'''-----------------------------------------------------\n下述程序按 IPO 模型实现如下功能：\n(1) 输入：假设用户通过 input(\"请输入摄氏温度: \") 输入 36.5（Enter），\n    此处预先赋值给变量 celsius_str，便于测试；\n(2) 处理：将 celsius_str 转换为 float 后赋给 celsius，再按公式\n    fahrenheit = celsius * 9 / 5 + 32 计算华氏温度 fahrenheit；\n(3) 输出：按下面的格式输出结果，其中华氏温度保留 2 位小数。\n\n程序运行结果如下所示：\n摄氏36.5度 = 华氏97.70度\n-----------------------------------------------------\n注意:\n(1) 每空限填一行代码。\n(2) 除要求填空的位置之外，请勿改动程序中的其他内容。\n(3) 请用f-string实现字符串格式化。\n------------------------------------------------------'''",
+          "code": "# 输入\ncelsius_str = \"36.5\"      # 假设用户输入为：36.5（Enter）\n# 处理\n        1        \nfahrenheit = celsius * 9 / 5 + 32\n# 输出\n        2        ",
+          "blanks": [
+            {
+              "answers": [
+                "celsius = float(celsius_str)",
+                "celsius=float(celsius_str)"
+              ]
+            },
+            {
+              "answers": [
+                "print(f\"摄氏{celsius}度 = 华氏{fahrenheit:.2f}度\")",
+                "print(f'摄氏{celsius}度 = 华氏{fahrenheit:.2f}度')"
+              ]
+            }
+          ],
+          "explain": "空1：celsius_str 是字符串 \"36.5\"，不能直接参与算术运算，必须用 float() 显式转换为浮点数并赋给 celsius，即 celsius = float(celsius_str)；若写成 int(celsius_str) 会因 \"36.5\" 含小数点抛 ValueError。空2：按题目要求用 f-string 把变量嵌入输出文本，{celsius} 直接输出 36.5，{fahrenheit:.2f} 将 36.5 * 9 / 5 + 32 = 97.7 格式化为保留两位小数的 97.70，整行输出「摄氏36.5度 = 华氏97.70度」。",
+          "difficulty": 2,
+          "tags": ["第1讲", "IPO模型", "类型转换", "f-string"]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "questions": [
+        {
+          "type": "output",
+          "stem": "阅读下列程序，写出运行后的输出结果。",
+          "code": "# 情节：4 名同学一起点外卖，使用了一张优惠券后平摊费用。\n# 数据均已预先赋值（实际交互中可通过 input() 读入，此处从略）。\nbill = 137          # 账单总额（元）\npeople = 4          # 人数\ncoupon = 15         # 优惠券面额（元）\n\n# 先用券，再平摊\nreal_pay = bill - coupon\neach = real_pay // people        # 每人应付的整数部分\nleft = real_pay % people         # 除不尽的零头由组织者承担\nprint(f\"应付{real_pay}元，每人{each}元，组织者多付{left}元\")\n\n# 组织者的实际支出\norganizer = each + left\nprint(\"组织者实付:\", organizer)\n\n# 验算几个容易混淆的表达式\nprint(2 + 3 * 4 ** 2)\nprint(-(3 * 4) ** 2)\nprint(real_pay / people, int(real_pay / people))\nprint(each == real_pay / people)\nprint(bool(left) and \"有零头\" or \"正好整除\")",
+          "answer": "应付122元，每人30元，组织者多付2元\n组织者实付: 32\n50\n-144\n30.5 30\nFalse\n有零头",
+          "alts": [],
+          "explain": "real_pay = 137 - 15 = 122；each = 122 // 4 = 30（// 为整除，向下取整），left = 122 % 4 = 2；第一行 f-string 输出「应付122元，每人30元，组织者多付2元」。organizer = 30 + 2 = 32，print 逗号分隔多值默认空格连接，输出「组织者实付: 32」。2 + 3 * 4 ** 2：优先级 ** > * > +，先 4**2=16，再 3*16=48，最后 2+48=50。-(3 * 4) ** 2：先括号得 12，** 优先级高于单目负号，故为 -(12**2) = -144。real_pay / people = 122 / 4 = 30.5（/ 的结果一定是 float），int(30.5) 直接截断得 30，输出「30.5 30」。each == real_pay / people 即 30 == 30.5，int 与 float 比较按数值，结果为 False。最后一行：bool(2) 为 True，True and \"有零头\" 返回操作数 \"有零头\"，\"有零头\" 为真值使 or 短路，最终输出「有零头」。",
+          "difficulty": 3,
+          "tags": ["第2讲", "整除与取余", "运算符优先级", "布尔运算与短路"]
+        },
+        {
+          "type": "output",
+          "stem": "阅读下列程序，写出运行后的输出结果。",
+          "code": "# 数字谜题：先手工推理，再上机验证（数据均已预先赋值，无需输入）\na = 7\nb = 2\nprint(a / b, a // b, a % b)\nprint(-a // b, -a % b)\nprint(a ** b ** 2)\nprint(-a ** 2)\nprint(0 or \"abc\" and \"xyz\")\nprint(\"\" or 0 and False)\nprint(int(3.99), float(3), str(3.5))\nprint(int(True) * 10 + False)\nprint(2 < 3 < 1, 2 < 3 and 3 < 1)\ns = \"Python\"\nprint(s + \"3\", s * 2, len(s))\nprint(\"py\" < \"Py\", s == \"python\")",
+          "answer": "3.5 3 1\n-4 1\n2401\n-49\nxyz\n0\n3 3.0 3.5\n10\nFalse False\nPython3 PythonPython 6\nFalse False",
+          "alts": [],
+          "explain": "逐行分析：(1) a/b=3.5（/ 结果必为 float），a//b=3（整除），a%b=1（取余）。(2) -a//b 即 -7//2：// 向负无穷方向取整得 -4；-a%b 即 -7%2=1（余数符号与除数一致）。(3) ** 右结合：先算 b**2=4，再算 7**4=2401。(4) -a**2 中 ** 优先级高于单目负号，等于 -(7**2)=-49。(5) and 优先级高于 or：\"abc\" and \"xyz\" 两者皆真返回后者 \"xyz\"，0 or \"xyz\" 返回真值 \"xyz\"。(6) 0 and False：0 为假直接返回 0；\"\" or 0：两者皆假返回最后一个 0，故输出 0（and/or 返回的是操作数本身，不一定是布尔值）。(7) int(3.99) 截断小数得 3，float(3) 得 3.0，str(3.5) 得 \"3.5\"。(8) int(True)*10 + False = 1*10 + 0 = 10（bool 参与算术时 True 当 1、False 当 0）。(9) 链式比较 2<3<1 等价于 2<3 and 3<1，即 True and False，为 False；右边表达式同为 False。(10) 字符串 + 拼接得 \"Python3\"，* 重复得 \"PythonPython\"，len(s)=6。(11) 字符串按字典序逐字符比较码点，'p'(112) > 'P'(80)，故 \"py\" < \"Py\" 为 False；\"Python\" == \"python\" 区分大小写，为 False。",
+          "difficulty": 4,
+          "tags": ["第2讲", "运算符优先级", "短路求值", "类型转换", "字符串操作"]
+        },
+        {
+          "type": "fillcode",
+          "stem": "'''-----------------------------------------------------\n下述程序实现如下功能：\n(1) 预先赋值商品名、单价字符串 price_str 与数量字符串 count_str\n    （实际交互中 price_str、count_str 由 input() 读入，此处预先赋值，\n    便于测试）；\n(2) 将单价转换为 float、数量转换为整数，计算总金额 total；\n(3) 按格式要求输出小票行：商品名左对齐，占 8 个字符的宽度；总金额\n    保留 2 位小数，右对齐，占 10 个字符的宽度，宽度不足处以 '*' 填充。\n\n该程序运行结果如下所示：\nmilk    *****54.00\n-----------------------------------------------------\n注意:\n(1) 每空限填一行代码。\n(2) 除要求填空的位置之外，请勿改动程序中的其他内容。\n(3) 请用f-string实现字符串格式化。\n------------------------------------------------------'''",
+          "code": "name = \"milk\"\nprice_str = \"13.5\"\ncount_str = \"4\"\n        1        \n        2        ",
+          "blanks": [
+            {
+              "answers": [
+                "total = float(price_str) * int(count_str)",
+                "total=float(price_str)*int(count_str)",
+                "total = int(count_str) * float(price_str)",
+                "price = float(price_str); count = int(count_str); total = price * count"
+              ]
+            },
+            {
+              "answers": [
+                "print(f\"{name:<8}{total:*>10.2f}\")",
+                "print(f'{name:<8}{total:*>10.2f}')"
+              ]
+            }
+          ],
+          "explain": "空1：input() 读入（此处预先赋值）的内容都是字符串，不能直接参与算术运算：price_str 需用 float() 转换（\"13.5\" 含小数点，写 int(price_str) 会抛 ValueError），count_str 是纯整数字符串可用 int() 转换，相乘得 total = 13.5 * 4 = 54.0。空2：f-string 格式说明符顺序为「填充字符→对齐→宽度→精度→类型」：{name:<8} 让商品名左对齐占 8 个字符（\"milk\" 占 4 个，右侧补 4 个空格）；{total:*>10.2f} 先把 54.0 保留两位小数得 \"54.00\"，再右对齐占 10 个字符、左侧用 '*' 补足 5 个，得 \"*****54.00\"。两段拼接后输出「milk    *****54.00」。",
+          "difficulty": 3,
+          "tags": ["第2讲", "类型转换", "f-string"]
+        },
+        {
+          "type": "debug",
+          "stem": "以下程序有两处错误，请写出错误行的编号（每行最右边注释里的数字。如果代码行后面没有注释，表示该行不会出错）和改正后的整行代码。改正后的代码只能是一行，不允许跨越多行。程序目的：预先赋值购物小票的总金额字符串与商品件数字符串（模拟用户通过 input() 输入），计算平均单价 average，并按格式输出：说明文字 'avg' 左对齐占 6 个字符，平均单价保留 2 位小数、右对齐占 10 个字符。改正后程序的运行结果应为：avg        64.11",
+          "code": "total_str = \"256.44\"                   # 1\ncount_str = \"4\"                        # 2\ncount = int(count_str)                 # 3\ntotal = int(total_str)                 # 4\naverage = total // count               # 5\nprint(f\"{'avg':<6}{average:>10.2f}\")   # 6",
+          "answers": [
+            {
+              "line": 4,
+              "fix": "total = float(total_str)"
+            },
+            {
+              "line": 5,
+              "fix": "average = total / count"
+            }
+          ],
+          "explain": "第 4 行错误：int() 只能转换纯整数字符串，\"256.44\" 含小数点，运行到该行抛出 ValueError: invalid literal for int() with base 10: '256.44'，应改用 float() 转换为浮点数（对比第 3 行：\"4\" 是纯整数字符串，用 int() 转换合法，该行无误）。第 5 行错误：// 是整除（向下取整），256.44 // 4 得 64.0，丢失了小数部分，输出 64.00 与题目要求的 64.11 不符，属于不报错的逻辑错误，应改用浮点除法 average = total / count。改正后 total = 256.44，average = 64.11，第 6 行 f-string 输出 'avg' 左对齐占 6 字符（\"avg\"+3 个空格）拼接 64.11 右对齐占 10 字符（5 个空格+\"64.11\"），即「avg        64.11」（avg 与 64.11 之间共 8 个空格）。",
+          "difficulty": 3,
+          "tags": ["第2讲", "类型转换", "整除与浮点除法", "程序改错"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "lectures": [
+    {
+      "id": 9,
+      "questions": [
+        {
+          "type": "output",
+          "stem": "阅读下面程序代码，写出程序运行后的输出结果。",
+          "code": "def collect(item, box=[]):\n    \"\"\"把 item 追加到 box 中，返回 box（注意默认参数）\"\"\"\n    box.append(item)\n    return box\n\ndef rescale(nums, factor):\n    \"\"\"把 factor 拼接到 nums 之后，返回结果\"\"\"\n    nums = nums + [factor]\n    return nums\n\ndef merge_stats(*values, **options):\n    \"\"\"汇总任意多个数值；options 可提供 label 与 double 开关\"\"\"\n    total = sum(values)\n    if options.get(\"double\", False):\n        total = total * 2\n    return total, options.get(\"label\", \"无\")\n\nrecords = [(\"a\", 3), (\"b\", 1), (\"c\", 2)]\nrecords.sort(key=lambda r: r[1])\n\nprint(\"第一次 collect:\", collect(10))\nprint(\"第二次 collect:\", collect(20))\nprint(\"第三次 collect:\", collect(30, [1]))\n\noriginal = [1, 2, 3]\nreturned = rescale(original, 9)\nprint(\"调用后 original =\", original)\nprint(\"rescale 返回值 =\", returned)\n\nprint(\"排序后 records =\", records)\n\ntotal, label = merge_stats(1, 2, 3, 4, label=\"sum\", double=True)\nprint(\"total =\", total, \"label =\", label)",
+          "answer": "第一次 collect: [10]\n第二次 collect: [10, 20]\n第三次 collect: [1, 30]\n调用后 original = [1, 2, 3]\nrescale 返回值 = [1, 2, 3, 9]\n排序后 records = [('b', 1), ('c', 2), ('a', 3)]\ntotal = 20 label = sum",
+          "alts": [],
+          "explain": "①collect 的默认参数 box=[] 在函数定义时只求值一次：第一次调用未传 box，向默认列表追加 10 得 [10]；第二次仍用同一个默认列表，得 [10, 20]（可变默认参数陷阱）；第三次显式传入新列表 [1]，追加 30 得 [1, 30]，默认列表不再变化。②rescale 中 nums = nums + [factor] 创建新列表并重新绑定形参 nums，不影响实参 original，故 original 仍为 [1, 2, 3]，函数返回新列表 [1, 2, 3, 9]（重绑定形参≠原地修改）。③records.sort(key=lambda r: r[1]) 以每个元组的第 2 个元素为键升序原地排序，得 [('b', 1), ('c', 2), ('a', 3)]。④merge_stats 把位置实参 1,2,3,4 收集进 values（sum=10），关键字实参收集进 options={'label': 'sum', 'double': True}；double 为真使 total=20；返回元组 (20, 'sum') 被解包为 total=20、label='sum'，print 以空格分隔输出 total = 20 label = sum。",
+          "difficulty": 3,
+          "tags": [
+            "可变默认参数",
+            "参数传递",
+            "重绑定与原地修改",
+            "*args与**kwargs",
+            "lambda作key"
+          ]
+        },
+        {
+          "type": "output",
+          "stem": "阅读下面程序代码，写出程序运行后的输出结果。",
+          "code": "def trace(n):\n    \"\"\"递归追踪：进入时打印，返回前打印返回值\"\"\"\n    print(f\"进入 trace({n})\")\n    if n == 1:\n        result = 1\n    else:\n        result = n + trace(n - 1)\n    print(f\"离开 trace({n}) 返回 {result}\")\n    return result\n\ndef bump():\n    \"\"\"想对全局变量 count 加 1 后返回\"\"\"\n    count = count + 1\n    return count\n\nprint(\"trace(3) =\", trace(3))\n\ncount = 10\ntry:\n    print(\"bump() =\", bump())\nexcept UnboundLocalError:\n    print(\"bump() 抛出 UnboundLocalError：count 被当成局部变量\")\nprint(\"全局 count =\", count)",
+          "answer": "进入 trace(3)\n进入 trace(2)\n进入 trace(1)\n离开 trace(1) 返回 1\n离开 trace(2) 返回 3\n离开 trace(3) 返回 6\ntrace(3) = 6\nbump() 抛出 UnboundLocalError：count 被当成局部变量\n全局 count = 10",
+          "alts": [],
+          "explain": "①print(\"trace(3) =\", trace(3)) 先求值实参 trace(3)：递归展开时依次打印 进入 trace(3)/trace(2)/trace(1)；到达基例 n==1 返回 1 后逐层回归，先打印 离开 trace(1) 返回 1，再 2+1=3、3+3=6，即 离开 trace(2) 返回 3、离开 trace(3) 返回 6；trace(3) 全部执行完后外层 print 才输出 trace(3) = 6。②bump 内出现赋值语句 count = count + 1，赋值使 count 在函数内被视为局部变量，等号右边读取尚未赋值的局部 count 抛出 UnboundLocalError（local variable 'count' referenced before assignment），被 try/except 捕获后打印提示信息；bump() 在 print 求值实参阶段就抛出异常，因此 bump() = 这一行不会输出。③全局 count 未被修改，仍为 10。",
+          "difficulty": 3,
+          "tags": [
+            "递归追踪",
+            "变量作用域",
+            "UnboundLocalError",
+            "求值顺序"
+          ]
+        },
+        {
+          "type": "fillcode",
+          "stem": "程序填空：下面程序头部三引号内给出了功能说明与运行结果示例，请在空缺处各填一行代码，使程序功能完整（每行限填一行代码，除填空位置外不得改动其他内容，空 2 必须用 lambda 表达式作 max 的 key）。",
+          "code": "#  -*- coding: utf-8 -*-\n\"\"\"-----------------------------------------------------\n下述程序实现如下功能：\n(1) add_score(name, score, record=None)：把一条学生成绩记录 (name, score)\n    登记到 record 列表中并返回 record；当调用时未传入 record\n    （record 为 None）时，函数内部新建一个空列表再登记，\n    以避免\"可变对象作默认值\"的陷阱。\n(2) top_student(record)：record 为 (姓名, 分数) 元组组成的列表，\n    用 max 函数并以 lambda 表达式作为 key，找出分数最高的元组 best，\n    返回最高分学生的姓名。\n对下面的测试代码，该程序运行结果如下所示：\nrecord = [('Tom', 78), ('Amy', 95), ('Bob', 88)]\n最高分: Amy\n-----------------------------------------------------\n注意:\n(1) 每行限填一行代码。\n(2) 除要求填空的位置之外，请勿改动程序中的其他内容。\n(3) 空 2 必须用 lambda 表达式作为 max 的 key 参数。\n------------------------------------------------------\"\"\"\ndef add_score(name, score, record=None):\n    \"\"\"登记一名学生的成绩，返回登记记录\"\"\"\n    if record is None:\n                1               \n    record.append((name, score))\n    return record\n\ndef top_student(record):\n    \"\"\"返回分数最高的学生姓名\"\"\"\n                2               \n    return best[0]\n\nrecord = add_score(\"Tom\", 78)\nrecord = add_score(\"Amy\", 95, record)\nrecord = add_score(\"Bob\", 88, record)\nprint(\"record =\", record)\nprint(\"最高分:\", top_student(record))",
+          "blanks": [
+            {
+              "answers": [
+                "record = []",
+                "record = list()"
+              ]
+            },
+            {
+              "answers": [
+                "best = max(record, key=lambda s: s[1])",
+                "best = max(record, key=lambda x: x[1])",
+                "best = max(record, key=lambda t: t[-1])"
+              ]
+            }
+          ],
+          "explain": "空 1（填在 if record is None: 之下，缩进 8 个空格）：record = []，在未传记录时新建空列表——这是避免可变默认参数陷阱的标准写法（默认值写 None，函数体内再创建）。空 2（函数体缩进 4 个空格）：best = max(record, key=lambda s: s[1])，以元组第 2 个元素（分数）为键取最大值元组，best[0] 即姓名。执行轨迹：三次登记依次追加，record = [('Tom', 78), ('Amy', 95), ('Bob', 88)]；最高分 ('Amy', 95)，top_student 返回 'Amy'，与头部运行结果示例一致。",
+          "difficulty": 2,
+          "tags": [
+            "默认参数None",
+            "可变默认参数陷阱",
+            "max",
+            "lambda作key"
+          ]
+        },
+        {
+          "type": "debug",
+          "stem": "程序改错：以下程序登记三名学生的成绩并输出报告。add_score(name, score, record=None) 把 (name, score) 追加到 record 中并返回 record，未传 record 时应在函数内部新建列表（用 None 作默认值，避免可变默认参数陷阱）；average(record) 计算平均分；report(record, title) 打印报告。以下程序有两处错误，请在答题位置填写错误行的编号（每行最右边注释里的数字，如果代码行后面没有注释，表示该行不会出错）和改正后的整行代码。改正后的代码只能是一行，不允许跨越多行，并保持原有缩进。改正后程序的输出应为：\nfirst = [('Tom', 78), ('Bob', 88)]\nsecond = [('Amy', 95)]\n甲组 平均分: 83.0",
+          "code": "def add_score(name, score, record=[]):          # 1\n    \"\"\"登记一名学生的成绩，返回登记记录\"\"\"\n    if record is None:                          # 2\n        record = []                             # 3\n    record.append((name, score))                # 4\n    return record                               # 5\n\ndef average(record):                            # 6\n    \"\"\"计算 record 中所有学生成绩的平均分\"\"\"\n    total = 0                                   # 7\n    for name, score in record:                  # 8\n        total += score                          # 9\n    return total / len(record)                  # 10\n\ndef report(record, title):                      # 11\n    \"\"\"输出报告：title 平均分: 数值\"\"\"\n    print(title, \"平均分:\", average(record))    # 12\n\nfirst = add_score(\"Tom\", 78)                    # 13\nsecond = add_score(\"Amy\", 95)                   # 14\nfirst = add_score(\"Bob\", 88, first)             # 15\n\nprint(\"first =\", first)                         # 16\nprint(\"second =\", second)                       # 17\nreport(title=\"甲组\", first)                     # 18",
+          "answers": [
+            {
+              "line": 1,
+              "fix": "def add_score(name, score, record=None):"
+            },
+            {
+              "line": 18,
+              "fix": "report(first, title=\"甲组\")"
+            }
+          ],
+          "explain": "错误一（#1）：默认值用了可变对象 []。默认值在定义时只求值一次，第 13、14 行两次未传 record 的调用共享同一个默认列表，first 与 second 成为同一列表，输出 [('Tom', 78), ('Amy', 95), ('Bob', 88)]，与预期不符；函数体第 2、3 行已有 if record is None: record = [] 的处理，故只需把默认值改为 None：def add_score(name, score, record=None):。错误二（#18）：关键字参数后面不能跟位置参数，report(title=\"甲组\", first) 是语法错误（SyntaxError: positional argument follows keyword argument），程序根本无法运行；改为 report(first, title=\"甲组\")（或 report(record=first, title=\"甲组\")）。两处都改正后：first=[('Tom', 78)]→追加 Bob 得 [('Tom', 78), ('Bob', 88)]，second=[('Amy', 95)]，甲组平均分 (78+88)/2=83.0。",
+          "difficulty": 3,
+          "tags": [
+            "可变默认参数",
+            "关键字参数",
+            "SyntaxError",
+            "多函数协作"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "questions": [
+        {
+          "type": "output",
+          "stem": "阅读下面程序代码，写出程序运行后的输出结果。",
+          "code": "def check(score):\n    \"\"\"校验分数：非法时主动抛出 ValueError\"\"\"\n    if score < 0 or score > 100:\n        raise ValueError(\"分数非法\")\n    return score\n\ndef process(score):\n    \"\"\"处理一个分数，打印 try/except/else/finally 的执行路径\"\"\"\n    try:\n        print(\"try: 开始处理\", score)\n        value = check(score)\n        print(\"try: 校验通过\", value)\n    except ValueError as e:\n        print(\"except: 捕获到 ValueError:\", e)\n    except Exception as e:\n        print(\"except: 捕获到\", type(e).__name__)\n    else:\n        print(\"else: 没有发生异常\")\n    finally:\n        print(\"finally: 本次处理结束\")\n\n# 依次处理三个分数（无需键盘输入）\nfor s in (85, 120, \"A\"):\n    print(\"=== 处理\", s, \"===\")\n    process(s)",
+          "answer": "=== 处理 85 ===\ntry: 开始处理 85\ntry: 校验通过 85\nelse: 没有发生异常\nfinally: 本次处理结束\n=== 处理 120 ===\ntry: 开始处理 120\nexcept: 捕获到 ValueError: 分数非法\nfinally: 本次处理结束\n=== 处理 A ===\ntry: 开始处理 A\nexcept: 捕获到 TypeError\nfinally: 本次处理结束",
+          "alts": [],
+          "explain": "score=85：try 块全部成功（开始处理→check 通过→校验通过 85），无异常则执行 else，最后 finally 必执行。score=120：try 中 check(120) 里 raise ValueError(\"分数非法\")，异常沿调用链传播回 process 的 try，第二条 print(\"try: 校验通过\"...) 不再执行；except 自上而下匹配，命中第一个 except ValueError，else 被跳过，finally 仍执行。score=\"A\"：check 中 \"A\" < 0 是字符串与整数比较，抛出 TypeError，第一个 except ValueError 接不住，被后面的 except Exception 捕获，type(e).__name__ 为 'TypeError'，else 跳过，finally 仍执行。每轮开始先由主循环打印 === 处理 x ===。",
+          "difficulty": 3,
+          "tags": [
+            "try/except/else/finally",
+            "raise",
+            "异常传播",
+            "except匹配顺序",
+            "常见异常类型"
+          ]
+        },
+        {
+          "type": "output",
+          "stem": "阅读下面程序代码，写出程序运行后的输出结果。",
+          "code": "def to_int(s):\n    \"\"\"把字符串转换为整数，失败时打印提示并返回 None\"\"\"\n    try:\n        return int(s)\n    except ValueError:\n        print(\"无法把\", repr(s), \"转换为整数\")\n        return None\n\ndef safe_divide(a, b):\n    \"\"\"除法：分别处理除零与类型错误\"\"\"\n    try:\n        result = a / b\n    except ZeroDivisionError:\n        print(\"除数为 0，返回 -1\")\n        return -1\n    except TypeError:\n        print(\"类型错误，返回 -2\")\n        return -2\n    else:\n        print(\"除法成功\")\n        return result\n    finally:\n        print(\"safe_divide 调用结束\")\n\n# 模拟用户输入序列（无需键盘输入）\ninputs = [\"10\", \"abc\", \"0\"]\nnums = []\nfor s in inputs:\n    print(\"处理输入:\", repr(s))\n    n = to_int(s)\n    nums.append(n)\n\nprint(\"转换结果:\", nums)\nprint(\"100 / nums[0] =\", safe_divide(100, nums[0]))\nprint(\"100 / nums[1] =\", safe_divide(100, nums[1]))\nprint(\"100 / nums[2] =\", safe_divide(100, nums[2]))",
+          "answer": "处理输入: '10'\n处理输入: 'abc'\n无法把 'abc' 转换为整数\n处理输入: '0'\n转换结果: [10, None, 0]\n除法成功\nsafe_divide 调用结束\n100 / nums[0] = 10.0\n类型错误，返回 -2\nsafe_divide 调用结束\n100 / nums[1] = -2\n除数为 0，返回 -1\nsafe_divide 调用结束\n100 / nums[2] = -1",
+          "alts": [],
+          "explain": "①转换阶段：\"10\" 成功返回 10（to_int 无输出）；\"abc\" 使 int() 抛 ValueError，被 except 捕获，打印 无法把 'abc' 转换为整数 并返回 None；\"0\" 成功返回整数 0。nums = [10, None, 0]。②safe_divide(100, 10)：try 成功→else 打印 除法成功→finally 打印 safe_divide 调用结束→返回 10.0；注意外层 print 要等函数返回后才能输出，所以 100 / nums[0] = 10.0 排在函数内部两行之后。③safe_divide(100, None)：100/None 抛 TypeError，命中第二个 except，打印后 return -2；在 except 中 return 仍会先执行 finally，再真正返回，else 不执行。④safe_divide(100, 0)：抛 ZeroDivisionError，命中第一个 except，同理输出 除数为 0，返回 -1 → safe_divide 调用结束 → 100 / nums[2] = -1。",
+          "difficulty": 3,
+          "tags": [
+            "异常传播",
+            "else与finally",
+            "return与finally",
+            "常见异常类型",
+            "防御性编程"
+          ]
+        },
+        {
+          "type": "fillcode",
+          "stem": "程序填空：下面程序头部三引号内给出了功能说明与运行结果示例，请在空缺处各填一行代码，使程序功能完整（每行限填一行代码，除填空位置外不得改动其他内容）。",
+          "code": "#  -*- coding: utf-8 -*-\n\"\"\"-----------------------------------------------------\n下述程序实现如下功能（防御性编程）：\nread_positive_int(mock_inputs) 模拟\"不断读取用户输入，直到获得一个\n正整数\"的套路：\n(1) 用 mock_inputs 列表依次取值代替键盘输入，尝试用 int() 转换；\n(2) 转换失败时 int() 会抛出 ValueError；转换成功但值不是正数时，\n    用 raise 主动抛出 ValueError(\"必须为正整数\")；\n    两种情况都由同一个 except ValueError 子句捕获，\n    打印\"无效输入，请重试！\"后继续取下一个值；\n(3) 读到有效正整数时立即返回该整数。\n对 mock_inputs = [\"abc\", \"-5\", \"8\"]，该程序运行结果如下所示：\n无效输入，请重试！\n无效输入，请重试！\n读到的正整数: 8\n-----------------------------------------------------\n注意:\n(1) 每行限填一行代码。\n(2) 除要求填空的位置之外，请勿改动程序中的其他内容。\n------------------------------------------------------\"\"\"\ndef read_positive_int(mock_inputs):\n    \"\"\"模拟读取一个正整数，失败则不断重试\"\"\"\n    i = 0\n    while True:\n        try:\n            n = int(mock_inputs[i])\n            if n <= 0:\n                1               \n            return n\n                2               \n            print(\"无效输入，请重试！\")\n            i += 1\n\n# 模拟用户输入序列（无需键盘输入）\nmock_inputs = [\"abc\", \"-5\", \"8\"]\nn = read_positive_int(mock_inputs)\nprint(\"读到的正整数:\", n)",
+          "blanks": [
+            {
+              "answers": [
+                "raise ValueError(\"必须为正整数\")",
+                "raise ValueError('必须为正整数')"
+              ]
+            },
+            {
+              "answers": [
+                "except ValueError:",
+                "except ValueError as e:"
+              ]
+            }
+          ],
+          "explain": "空 1（位于 if n <= 0: 之下，缩进 16 个空格）：raise ValueError(\"必须为正整数\")，用 raise 主动抛出异常，使\"值不是正数\"与\"int() 转换失败\"走同一条异常处理路径。空 2（与 try 对齐，缩进 8 个空格）：except ValueError:，捕获 ValueError 后执行其下两行（打印提示、i += 1）继续重试。执行轨迹：'abc' 转换失败抛 ValueError→打印 无效输入，请重试！；'-5' 转换成功但 n<=0→raise→同一个 except 捕获→再次打印提示；'8' 合法→return 8（return 后立即结束函数，不再循环），主程序打印 读到的正整数: 8。",
+          "difficulty": 3,
+          "tags": [
+            "防御性编程",
+            "while True+try",
+            "raise",
+            "ValueError"
+          ]
+        },
+        {
+          "type": "debug",
+          "stem": "程序改错：以下程序实现带异常处理的安全除法。safe_divide(a, b) 在 b 为 0 时应主动抛出（raise）ZeroDivisionError(\"除数不能为 0\")，否则返回 a/b；batch_divide(nums, divisor) 把列表中每个元素分别除以 divisor，返回结果列表；main() 测试除数为 2 和 0 两种情形：正常时在 else 中打印结果列表，异常被捕获时打印提示信息，每轮最后 finally 都打印\"处理结束\"。以下程序有两处错误，请在答题位置填写错误行的编号（每行最右边注释里的数字，如果代码行后面没有注释，表示该行不会出错）和改正后的整行代码。改正后的代码只能是一行，不允许跨越多行，并保持原有缩进。改正后程序的输出应为：\nd = 2 结果: [5.0, 10.0, 15.0]\nd = 2 处理结束\nd = 0 发生异常: 除数不能为 0\nd = 0 处理结束",
+          "code": "def safe_divide(a, b):                          # 1\n    \"\"\"除法：b 为 0 时应抛出 ZeroDivisionError\"\"\"\n    if b == 0:                                  # 2\n        return ZeroDivisionError(\"除数不能为 0\")  # 3\n    return a / b                                # 4\n\ndef batch_divide(nums, divisor):                # 5\n    \"\"\"把 nums 中每个元素除以 divisor，返回结果列表\"\"\"\n    results = []                                # 6\n    for n in nums:                              # 7\n        results.append(safe_divide(n, divisor)) # 8\n    return results                              # 9\n\ndef main():\n    \"\"\"测试除数为 2 和 0 两种情形\"\"\"\n    nums = [10, 20, 30]                         # 10\n    for d in (2, 0):                            # 11\n        try:\n            results = batch_divide(nums, d)     # 12\n        except TypeError as e:                  # 13\n            print(\"d =\", d, \"发生异常:\", e)     # 14\n        else:\n            print(\"d =\", d, \"结果:\", results)   # 15\n        finally:\n            print(\"d =\", d, \"处理结束\")         # 16\n\nmain()                                          # 17",
+          "answers": [
+            {
+              "line": 3,
+              "fix": "raise ZeroDivisionError(\"除数不能为 0\")"
+            },
+            {
+              "line": 13,
+              "fix": "except ZeroDivisionError as e:"
+            }
+          ],
+          "explain": "错误一（#3）：raise 用错——return ZeroDivisionError(\"除数不能为 0\") 只是创建并返回一个异常对象，并没有抛出异常，程序不会进入 except，d=0 时 else 分支会把三个异常对象当作\"结果\"打印出来；应改为 raise ZeroDivisionError(\"除数不能为 0\")（保持 8 个空格缩进）。错误二（#13）：except 捕获的异常类型写错，TypeError 接不住 safe_divide 抛出的 ZeroDivisionError，异常向上传播导致程序崩溃并打印 Traceback；应改为 except ZeroDivisionError as e:（保持 8 个空格缩进）。两处都改正后：d=2 时 try 成功→else 打印 [5.0, 10.0, 15.0]→finally；d=0 时异常从 safe_divide 经 batch_divide 传播到 main 的 try，被 except 捕获→打印 发生异常: 除数不能为 0→finally 仍执行。",
+          "difficulty": 3,
+          "tags": [
+            "raise用错",
+            "except类型匹配",
+            "异常传播",
+            "else与finally"
+          ]
+        }
+      ]
+    }
+  ]
+}

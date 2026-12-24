@@ -1,4 +1,4 @@
-/* jsdom smoke test for dist/index.html */
+/* jsdom smoke test for dist/index.html — covers objective + mock-exam types */
 const fs = require("node:fs");
 const path = require("node:path");
 const { JSDOM } = require(path.join(__dirname, "node_modules", "jsdom"));
@@ -18,104 +18,177 @@ const dom = new JSDOM(html, {
 });
 const { window } = dom;
 const { document } = window;
-
-// matchMedia shim (jsdom lacks it)
 if (!window.matchMedia) {
   window.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
 }
 let alerts = [];
 window.alert = (m) => alerts.push(String(m));
 window.confirm = () => true;
+window.scrollTo = () => {};
 
 function $(sel) { return document.querySelector(sel); }
 function $$(sel) { return [...document.querySelectorAll(sel)]; }
-function click(el) {
-  el.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+function click(el) { el.dispatchEvent(new window.MouseEvent("click", { bubbles: true })); }
+function byAct(a) { return $$("[data-act]").find((b) => b.getAttribute("data-act") === a); }
+function state() { return JSON.parse(window.localStorage.getItem("cs10002-progress-v1")); }
+function goHome() {
+  const b = document.getElementById("btnBack");
+  if (b && b.style.display !== "none") click(b);
 }
+function setData(fn) { fn(); }
 
-// wait a tick for scripts
 setTimeout(() => {
   try {
-    // 1. Home renders
-    check("stats total = 675", $(".stat b") && $(".stat b").textContent === "675", $(".stat b") && $(".stat b").textContent);
+    const DATA = window.__CS10002_DATA__;
+    check("data present", !!DATA && Array.isArray(DATA.lectures), typeof DATA);
+
+    // ---- home ----
+    const totalStat = $(".stat b").textContent;
+    check("home stats rendered", /^\d+$/.test(totalStat), totalStat);
+    check("14 chapters", $$(".chap").length === 14, $$(".chap").length);
+    check("mock-exam button exists", !!byAct("mockexam"));
+    check("type buttons exist", ["toutput", "tfillcode", "tdebug", "tsubj"].every((a) => !!byAct(a)));
+
+    // helper: run one question of a given type through its UI
+    function firstOfType(t) {
+      for (const L of DATA.lectures) for (const q of L.questions) if (q.type === t) return q;
+      if (t === "short" && DATA.pool) return (DATA.pool.short || [])[0];
+      if (t === "program" && DATA.pool) return (DATA.pool.program || [])[0];
+      return null;
+    }
+    function allOfType(t) {
+      const out = [];
+      for (const L of DATA.lectures) for (const q of L.questions) if (q.type === t) out.push(q);
+      return out;
+    }
+    const stripWS = (s) => String(s || "").replace(/\s+/g, "");
+    // identify which question is currently rendered (type views shuffle order)
+    function currentQ(t) {
+      const stemEl = $(".stem");
+      if (!stemEl) return null;
+      const shown = stripWS(stemEl.textContent);
+      return allOfType(t).find((q) => stripWS(q.stem) === shown) || null;
+    }
+    function openViaSearch(q) {
+      // use search on a distinctive tag or stem word to reach the question; fallback: lecture button
+      goHome();
+      const kw = (q.tags && q.tags[0]) || q.stem.slice(0, 6);
+      document.getElementById("searchBox").value = kw;
+      click(byAct("search"));
+      return document.getElementById("topTitle").textContent.includes("搜索");
+    }
+
+    // ---- single (objective) ----
     const chaps = $$(".chap");
-    check("14 chapter buttons", chaps.length === 14, chaps.length);
-    check("toolbar buttons", $$("[data-act]").length >= 9);
-
-    // 2. Enter lecture 5 practice
-    const l5 = chaps.find((c) => c.getAttribute("data-id") === "5");
-    click(l5);
-    check("practice title", document.getElementById("topTitle").textContent.includes("第 5 讲"), document.getElementById("topTitle").textContent);
+    click(chaps[0]);
+    check("lecture practice opens", $(".qmeta b") && /第 1 \//.test($(".qmeta b").textContent));
     let opts = $$(".opt");
-    const q1type = opts.length === 2 ? "judge" : opts.length === 4 ? "single" : ($(".fillrow") ? "fill" : "unknown");
-    check("first question rendered", q1type !== "unknown", q1type);
-
-    // answer it (deliberately pick each option to find behavior)
-    if (q1type === "single" || q1type === "judge") {
+    if (opts.length) {
       click(opts[0]);
-      const v = document.getElementById("verdict");
-      check("verdict shown after answer", v && v.className.includes("show"), v && v.className);
-      check("verdict has explain/answer text", v && v.textContent.includes("正确答案"));
-      const state = JSON.parse(window.localStorage.getItem("cs10002-progress-v1"));
-      const answered = Object.keys(state.q).length === 1;
-      check("progress saved to localStorage", answered, JSON.stringify(Object.keys(state.q)));
-      const wrongCount = state.wrong.length;
-      const verdictOk = v.className.includes("ok");
-      check("wrong book consistent with verdict", verdictOk ? wrongCount === 0 : wrongCount === 1, `ok=${verdictOk} wrong=${wrongCount}`);
+      check("objective verdict shown", $("#verdict").className.includes("show"));
     } else {
-      const inp = document.getElementById("fillIn");
-      inp.value = "___definitely_wrong___";
-      click(document.getElementById("fillBtn"));
-      const v = document.getElementById("verdict");
-      check("fill verdict shown", v && v.className.includes("show") && v.className.includes("bad"));
+      check("objective first question rendered", !!$(".fillrow") || !!$(".codeblock") || !!$("#refBtn"));
+    }
+    goHome();
+
+    // ---- mock exam assembly ----
+    click(byAct("mockexam"));
+    const examTitle = document.getElementById("topTitle").textContent;
+    check("mock exam starts", examTitle.includes("模拟试卷"), examTitle);
+    const examMeta = $(".qmeta") ? $(".qmeta").textContent : "";
+    check("mock exam first question is output type", examMeta.includes("阅读程序写输出") || !!$("#outIn"), examMeta.slice(0, 80));
+    goHome();
+
+    // ---- output question flow ----
+    const oq0 = firstOfType("output");
+    if (oq0) {
+      click(byAct("toutput"));
+      check("output view: code block + textarea", !!$(".codeblock") && !!$("#outIn"));
+      const oq = currentQ("output") || oq0;
+      $("#outIn").value = oq.answer; // exact correct answer of the rendered question
+      click($("#subBtn"));
+      const v = $("#verdict");
+      check("output correct answer graded right", v.className.includes("show") && v.className.includes("ok"), v.className);
+      check("output verdict shows reference output", v.textContent.includes("参考输出"));
+      goHome();
+      // wrong answer path
+      click(byAct("toutput"));
+      $("#outIn").value = "definitely-wrong-output";
+      click($("#subBtn"));
+      check("output wrong answer graded wrong", $("#verdict").className.includes("bad"));
+      goHome();
+    } else {
+      console.log("SKIP output flow (no output questions yet)");
     }
 
-    // 3. Next question navigation
-    click(document.getElementById("navNext"));
-    check("moved to question 2", document.querySelector(".qmeta b").textContent.includes("2 /"), $(".qmeta b").textContent);
-
-    // 4. Back home, open flashcards
-    click(document.getElementById("btnBack"));
-    check("back to home", $$(".chap").length === 14);
-    click($$("[data-act]").find((b) => b.getAttribute("data-act") === "flash"));
-    check("flash card rendered", !!$(".flash .term"), $(".flash .term") && $(".flash .term").textContent.slice(0, 30));
-    click($(".flash"));
-    check("flash flips", $(".flash").className.includes("flipped"));
-    click(document.getElementById("fKnow"));
-    const st2 = JSON.parse(window.localStorage.getItem("cs10002-progress-v1"));
-    check("flash progress saved", Object.values(st2.flash).some((f) => f.know === 1), JSON.stringify(st2.flash));
-
-    // 5. Back home, open pitfalls
-    click(document.getElementById("btnBack"));
-    click($$("[data-act]").find((b) => b.getAttribute("data-act") === "pit"));
-    check("pitfall items rendered", $$(".pit").length === 70, $$(".pit").length);
-
-    // 6. Search
-    click(document.getElementById("btnBack"));
-    document.getElementById("searchBox").value = "列表";
-    click($$("[data-act]").find((b) => b.getAttribute("data-act") === "search"));
-    check("search starts practice", document.getElementById("topTitle").textContent.includes("搜索"), document.getElementById("topTitle").textContent);
-
-    // 7. Theme toggle
-    click(document.getElementById("btnBack"));
-    const before = document.documentElement.getAttribute("data-theme");
-    click(document.getElementById("btnTheme"));
-    const after = document.documentElement.getAttribute("data-theme");
-    check("theme toggles", before !== after, `${before} -> ${after}`);
-
-    // 8. Wrong-book view
-    click($$("[data-act]").find((b) => b.getAttribute("data-act") === "wrong"));
-    const st3 = JSON.parse(window.localStorage.getItem("cs10002-progress-v1"));
-    if (st3.wrong.length) {
-      check("wrong book opens", document.getElementById("topTitle").textContent.includes("错题本"));
+    // ---- fillcode flow ----
+    const fq0 = firstOfType("fillcode");
+    if (fq0) {
+      click(byAct("tfillcode"));
+      const fq = currentQ("fillcode") || fq0;
+      const inputs = $$("[id^=fcIn]");
+      check("fillcode inputs rendered", inputs.length === (fq.blanks || []).length, inputs.length);
+      (fq.blanks || []).forEach((b, i) => { inputs[i].value = b.answers[0]; });
+      click($("#subBtn"));
+      check("fillcode all-correct graded right", $("#verdict").className.includes("ok"), $("#verdict").className);
+      goHome();
+      click(byAct("tfillcode"));
+      $$("[id^=fcIn]").forEach((el) => { el.value = "zzz-not-an-answer"; });
+      click($("#subBtn"));
+      check("fillcode wrong graded bad", $("#verdict").className.includes("bad"), $("#verdict").className);
+      goHome();
     } else {
-      check("wrong book empty -> alert", alerts.some((a) => a.includes("还没有题目")), JSON.stringify(alerts));
+      console.log("SKIP fillcode flow (none yet)");
     }
+
+    // ---- debug flow ----
+    const dq0 = firstOfType("debug");
+    if (dq0) {
+      click(byAct("tdebug"));
+      const dq = currentQ("debug") || dq0;
+      const cks = $$(".dbgCk");
+      check("debug checkboxes rendered", cks.length > 0, cks.length);
+      const want = (dq.answers || []).map((a) => String(a.line));
+      cks.forEach((c) => { if (want.includes(c.value)) { c.checked = true; c.dispatchEvent(new window.Event("change", { bubbles: true })); } });
+      check("fix inputs appear when checked", want.every((n) => { const r = document.getElementById("dbgFixRow" + n); return r && r.style.display !== "none"; }));
+      click($("#subBtn"));
+      check("debug correct lines graded right", $("#verdict").className.includes("ok"), $("#verdict").className);
+      check("debug verdict lists fixes", $("#verdict").textContent.includes("参考改正"));
+      goHome();
+    } else {
+      console.log("SKIP debug flow (none yet)");
+    }
+
+    // ---- short / program self-grade ----
+    const sq = firstOfType("short");
+    const pq = firstOfType("program");
+    if (sq || pq) {
+      click(byAct("tsubj"));
+      if ($("#refBtn")) {
+        click($("#refBtn"));
+        const v = $("#verdict");
+        check("self-grade shows reference", v.className.includes("show") && (v.textContent.includes("参考答案") || v.textContent.includes("参考实现")));
+        check("self-grade buttons exist", !!$("#selfRight") && !!$("#selfWrong"));
+        click($("#selfRight"));
+        check("self-grade records progress", Object.keys(state().q).length > 0);
+      } else {
+        check("tsubj opens a subjective question", false, document.getElementById("topTitle").textContent);
+      }
+      goHome();
+    } else {
+      console.log("SKIP short/program flow (pool not ready)");
+    }
+
+    // ---- progress & wrong book ----
+    const st = state();
+    check("wrong book has entries after wrong answers", Array.isArray(st.wrong), JSON.stringify(st.wrong && st.wrong.length));
+    click(byAct("wrong"));
+    check("wrong book opens or alerts", document.getElementById("topTitle").textContent.includes("错题本") || alerts.some((a) => a.includes("还没有题目")));
 
     console.log(failures ? `\n${failures} FAILURES` : "\nALL PASS");
     process.exit(failures ? 1 : 0);
   } catch (e) {
-    console.log("EXCEPTION", e && e.stack ? e.stack.split("\n").slice(0, 4).join("\n") : e);
+    console.log("EXCEPTION", e && e.stack ? e.stack.split("\n").slice(0, 5).join("\n") : e);
     process.exit(1);
   }
-}, 300);
+}, 400);

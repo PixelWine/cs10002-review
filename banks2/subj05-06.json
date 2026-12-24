@@ -1,0 +1,185 @@
+{
+ "lectures": [
+  {
+   "id": 5,
+   "questions": [
+    {
+     "type": "output",
+     "stem": "阅读下面的程序代码，写出程序运行后的输出结果。",
+     "code": "def process_scores(scores):\n    backup = scores\n    top = scores.sort(reverse=True)\n    print(\"操作1的结果:\", scores)\n    print(\"操作2的结果:\", top)\n    backup.append(100)\n    print(\"操作3的结果:\", scores)\n    copy_scores = scores[:]\n    copy_scores.reverse()\n    print(\"操作4的结果:\", copy_scores)\n    print(\"操作5的结果:\", sorted(copy_scores))\n    print(\"操作6的结果:\", scores)\n\nscores = [78, 92, 85, 60, 96]\nprocess_scores(scores)\n",
+     "answer": "操作1的结果: [96, 92, 85, 78, 60]\n操作2的结果: None\n操作3的结果: [96, 92, 85, 78, 60, 100]\n操作4的结果: [100, 60, 78, 85, 92, 96]\n操作5的结果: [60, 78, 85, 92, 96, 100]\n操作6的结果: [96, 92, 85, 78, 60, 100]",
+     "alts": [],
+     "explain": "执行轨迹：scores=[78,92,85,60,96]。backup = scores 只是取别名，两个名字指向同一列表。top = scores.sort(reverse=True)：sort() 原地降序排列并返回 None，故 scores 变为 [96,92,85,78,60]，top 为 None（操作1、操作2）。backup.append(100)：通过别名原地追加，scores 同步变为 [96,92,85,78,60,100]（操作3）。copy_scores = scores[:]：切片浅拷贝出一个新列表；copy_scores.reverse() 原地反转的只是副本，得 [100,60,78,85,92,96]（操作4），scores 不受影响。sorted(copy_scores) 返回新的升序列表 [60,78,85,92,96,100] 且不修改任何原列表（操作5）。最后 scores 仍是 [96,92,85,78,60,100]（操作6）。考点：sort/reverse 原地修改且返回 None、别名联动、切片浅拷贝独立、sorted 不改原序列。",
+     "difficulty": 3,
+     "tags": [
+      "sort返回None",
+      "reverse",
+      "别名",
+      "浅拷贝",
+      "sorted"
+     ]
+    },
+    {
+     "type": "output",
+     "stem": "阅读下面的程序代码，写出程序运行后的输出结果。",
+     "code": "def clean_numbers(nums):\n    removed = []\n    for n in nums:\n        if n % 2 == 0:\n            nums.remove(n)\n            removed.append(n)\n    print(\"操作1的结果:\", nums)\n    print(\"操作2的结果:\", removed)\n    squares = [x * x for x in nums if x > 3]\n    print(\"操作3的结果:\", squares)\n    pairs = [(x, y) for x in [1, 2] for y in nums if x != y]\n    print(\"操作4的结果:\", pairs)\n\ndata = [1, 2, 2, 3, 4, 5]\nclean_numbers(data)\nprint(\"操作5的结果:\", data)\n",
+     "answer": "操作1的结果: [1, 2, 3, 5]\n操作2的结果: [2, 4]\n操作3的结果: [25]\n操作4的结果: [(1, 2), (1, 3), (1, 5), (2, 1), (2, 3), (2, 5)]\n操作5的结果: [1, 2, 3, 5]",
+     "alts": [],
+     "explain": "执行轨迹：nums=[1,2,2,3,4,5]。for 按内部计数器读取：计数器0读到1（奇数跳过）；计数器1读到第一个2，remove(2) 删除首个2，列表变为[1,2,3,4,5]，后面元素整体前移；计数器2读到3（跳过，第二个2被越过去了）；计数器3读到4，remove(4) 后列表变为[1,2,3,5]；计数器4超出长度，循环结束。所以操作1为[1,2,3,5]（残留一个2，这是边遍历边删除的经典陷阱），操作2为[2,4]。squares=[x*x for x in [1,2,3,5] if x>3]，只有5满足条件，得[25]（操作3）。pairs 是双重 for 推导式：外层 x 取 1、2，内层 y 遍历 [1,2,3,5] 且要求 x!=y，得 [(1,2),(1,3),(1,5),(2,1),(2,3),(2,5)]（操作4）。nums 是被原地修改的，data 与之同一对象，操作5同操作1。",
+     "difficulty": 3,
+     "tags": [
+      "遍历中删除",
+      "remove",
+      "列表推导式",
+      "条件筛选",
+      "多重for"
+     ]
+    },
+    {
+     "type": "fillcode",
+     "stem": "下述程序实现头部注释中描述的功能，请在编号 1、2 的空位处各填写一行代码（每行限填一行代码，除填空位置外请勿改动程序中的其他内容），使程序运行结果与注释中给出的示例一致。",
+     "code": "#  -*- coding: utf-8 -*-\n'''-----------------------------------------------------\n下述代码片段实现如下功能：\n(1) 使用列表推导式从成绩列表 scores 中取出所有及格的成绩（>=60），\n    存入新列表 passing（scores 本身不能被修改）。\n(2) 对 passing 按降序排列。\n注意：\n(1) 每行限填一行代码。\n(2) 除要求填空的位置之外，请勿改动程序中的其他内容。\n对于 scores = [55, 78, 92, 60, 43, 85]，该程序运行结果如下所示：\n及格成绩: [78, 92, 60, 85]\n降序排列: [92, 85, 78, 60]\n原列表: [55, 78, 92, 60, 43, 85]\n------------------------------------------------------'''\nscores = [55, 78, 92, 60, 43, 85]\n                1               \nprint(\"及格成绩:\", passing)\n                2               \nprint(\"降序排列:\", passing)\nprint(\"原列表:\", scores)\n",
+     "blanks": [
+      {
+       "answers": [
+        "passing = [s for s in scores if s >= 60]",
+        "passing = [x for x in scores if x >= 60]",
+        "passing = [score for score in scores if score >= 60]"
+       ]
+      },
+      {
+       "answers": [
+        "passing.sort(reverse=True)",
+        "passing.sort(reverse = True)",
+        "passing = sorted(passing, reverse=True)"
+       ]
+      }
+     ],
+     "explain": "空1：用带 if 筛选子句的列表推导式 [s for s in scores if s >= 60] 生成新列表 passing=[78,92,60,85]，scores 本身不被修改（循环变量名可任取）。空2：passing.sort(reverse=True) 原地降序排列（sort 返回 None，不能写成 passing = passing.sort(...)，那样 passing 会变成 None）；等价写法 passing = sorted(passing, reverse=True) 用新列表重新绑定，输出相同。运行结果：及格成绩: [78, 92, 60, 85] / 降序排列: [92, 85, 78, 60] / 原列表: [55, 78, 92, 60, 43, 85]。",
+     "difficulty": 2,
+     "tags": [
+      "列表推导式",
+      "条件筛选",
+      "sort",
+      "reverse参数"
+     ]
+    },
+    {
+     "type": "debug",
+     "stem": "以下程序有两处错误，请在答题位置填写错误行的编号（每行最右边注释里的数字；如果代码行后面没有注释，表示该行不会出错）和改正后的整行代码。改正后的代码只能是一行，不允许跨越多行。程序的功能与预期输出见代码中的注释。",
+     "code": "'''------------------------------------------------------\n以下程序的目的是：从单词列表中筛选出长度大于2的单词，按单词长度\n从大到小排序（长度相同的单词保持原有相对顺序），并将排序后的单词\n转为大写输出。\n------------------------------------------------------\n以下程序有两处错误，请在答题位置填写错误行的编号（每行最右边注释\n里的数字。如果代码行后面没有注释，表示该行不会出错）和改正后的整\n行代码。改正后的代码只能是一行，不允许跨越多行。\n------------------------------------------------------'''\ndef rank_words(words):\n    long_words = [w for w in words if w > 2]          # 1\n    long_words.sort(key=len)                          # 2\n    result = [w.upper() for w in long_words]          # 3\n    return result                                     # 4\n\nwords = [\"fig\", \"kiwi\", \"a\", \"pear\", \"banana\", \"go\"]  # 5\nranked = rank_words(words)                            # 6\nprint(\"排序结果:\", ranked)                             # 7\n'''------------------------------------------------------\n输出结果应该为：\n排序结果: ['BANANA', 'KIWI', 'PEAR', 'FIG']\n------------------------------------------------------'''\n",
+     "answers": [
+      {
+       "line": 1,
+       "fix": "    long_words = [w for w in words if len(w) > 2]"
+      },
+      {
+       "line": 2,
+       "fix": "    long_words.sort(key=len, reverse=True)"
+      }
+     ],
+     "explain": "错误1（行1）：if w > 2 让字符串与整数直接比较，运行抛 TypeError: '>' not supported between instances of 'str' and 'int'；按题意应比较长度，改为 if len(w) > 2。错误2（行2）：sort(key=len) 缺省升序，与题目要求的“从大到小”不符，应改为 long_words.sort(key=len, reverse=True)。改正后：long_words=['fig','kiwi','pear','banana']；key=len 按长度降序且排序稳定，同长度的 kiwi、pear 保持原相对顺序，得 ['banana','kiwi','pear','fig']；再逐个 upper()，输出 排序结果: ['BANANA', 'KIWI', 'PEAR', 'FIG']。注意 sort 是对推导式新建的 long_words 原地排序，不影响实参 words。",
+     "difficulty": 3,
+     "tags": [
+      "列表推导式",
+      "len",
+      "排序key",
+      "reverse参数",
+      "TypeError"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "questions": [
+    {
+     "type": "output",
+     "stem": "阅读下面的程序代码，写出程序运行后的输出结果。",
+     "code": "def slice_puzzle2(data):\n    temp1 = data[2:14:3]\n    temp2 = temp1[::-1]\n    result1 = temp2[1:4]\n\n    indices = [i for i in range(len(data)) if data[i] % 4 == 0]\n    selected = [data[i] for i in indices]\n    result2 = selected[1:-1]\n\n    first_half = data[:len(data)//2]\n    second_half = data[len(data)//2:]\n    mixed = first_half[::-1] + second_half[::2]\n    result3 = mixed[8:2:-2]\n\n    return result1, result2, result3\n\nnumbers = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32]\nr1, r2, r3 = slice_puzzle2(numbers)\nprint(\"操作1的结果:\", r1)\nprint(\"操作2的结果:\", r2)\nprint(\"操作3的结果:\", r3)\n",
+     "answer": "操作1的结果: [18, 12, 6]\n操作2的结果: [8, 12, 16, 20, 24, 28]\n操作3的结果: [18, 4, 8]",
+     "alts": [],
+     "explain": "执行轨迹：numbers 为 16 个元素（下标0~15）。操作1：temp1=data[2:14:3] 取下标2,5,8,11 得[6,12,18,24]；temp2=temp1[::-1] 逆序得[24,18,12,6]；result1=temp2[1:4] 得[18,12,6]。操作2：indices 收集 data[i]%4==0 的下标 [1,3,5,7,9,11,13,15]，selected=[4,8,12,16,20,24,28,32]；result2=selected[1:-1] 去头去尾得[8,12,16,20,24,28]。操作3：first_half=data[:8]=[2,4,...,16]，second_half=data[8:]=[18,20,...,32]；mixed=first_half[::-1]+second_half[::2]=[16,14,12,10,8,6,4,2]+[18,22,26,30]=[16,14,12,10,8,6,4,2,18,22,26,30]；result3=mixed[8:2:-2] 负步长从下标8向左取到3（stop=2不含）即下标8,6,4，得[18,4,8]。return 返回三元组，r1, r2, r3 = ... 完成序列解包。",
+     "difficulty": 3,
+     "tags": [
+      "切片",
+      "步长",
+      "负步长",
+      "列表推导式",
+      "序列解包"
+     ]
+    },
+    {
+     "type": "output",
+     "stem": "阅读下面的程序代码，写出程序运行后的输出结果。",
+     "code": "def team_report(names, scores):\n    team = (names, scores)\n    team[0].append(\"赵六\")\n    print(\"操作1的结果:\", team)\n    try:\n        team[1] = scores[:2]\n    except TypeError:\n        print(\"操作2的结果: 元组元素不可替换\")\n    first, second, *others = scores\n    print(\"操作3的结果:\", first, second, others)\n    for i, (name, score) in enumerate(zip(names, scores), 1):\n        print(\"操作4的结果:\", i, name, score)\n    a, b = 10, 20\n    a, b = b, a\n    print(\"操作5的结果:\", a, b)\n\nnames = [\"张三\", \"李四\", \"王五\", \"孙七\"]\nscores = [85, 92, 78, 60]\nteam_report(names, scores)\nprint(\"操作6的结果:\", names)\n",
+     "answer": "操作1的结果: (['张三', '李四', '王五', '孙七', '赵六'], [85, 92, 78, 60])\n操作2的结果: 元组元素不可替换\n操作3的结果: 85 92 [78, 60]\n操作4的结果: 1 张三 85\n操作4的结果: 2 李四 92\n操作4的结果: 3 王五 78\n操作4的结果: 4 孙七 60\n操作5的结果: 20 10\n操作6的结果: ['张三', '李四', '王五', '孙七', '赵六']",
+     "alts": [],
+     "explain": "执行轨迹：team=(names, scores) 中存的是两个列表的引用。team[0].append(\"赵六\") 修改的是元组元素所引用的列表本身——元组不可变但其可变元素可以原地改，names 同步变为5个元素（操作1打印整个元组）。team[1] = scores[:2] 是对元组做元素赋值，抛 TypeError 被 except 捕获（操作2）。first, second, *others = scores 序列解包：first=85、second=92，*others 收集剩余得[78,60]（操作3）。zip(names, scores) 按最短序列截断：names 有5个而 scores 只有4个，\"赵六\"配不上对被丢弃；enumerate(..., 1) 从1开始编号，循环内 (name, score) 再解包，输出4行操作4。a, b = b, a 利用元组打包与解包交换变量（操作5）。操作6显示 names 已在函数内通过 team[0] 被改为5个元素。",
+     "difficulty": 3,
+     "tags": [
+      "元组不可变",
+      "可变元素",
+      "序列解包",
+      "*rest",
+      "zip截断",
+      "enumerate"
+     ]
+    },
+    {
+     "type": "fillcode",
+     "stem": "下述程序实现头部注释中描述的功能，请在编号 1、2 的空位处各填写一行代码（每行限填一行代码，除填空位置外请勿改动程序中的其他内容），使程序运行结果与注释中给出的示例一致。",
+     "code": "#  -*- coding: utf-8 -*-\n'''-----------------------------------------------------\n下述代码片段实现如下功能：\n(1) 已知由 1 开始的 16 个连续正整数组成的列表 data，使用切片取出\n    所有偶数下标（0、2、4……）上的元素，并按从大到小的下标顺序\n    （即逆序）排列，存入列表 evens。\n(2) 调用 get_stats(evens)，它返回(最小值, 最大值, 平均值)三元组，\n    用序列解包依次存入 lo、hi、avg 三个变量，再按规定格式输出：\n    lo、hi 原样输出，avg 保留小数点后 2 位。\n注意：\n(1) 每行限填一行代码。\n(2) 除要求填空的位置之外，请勿改动程序中的其他内容。\n对于 data = list(range(1, 17))，该程序运行结果如下所示：\nevens: [15, 13, 11, 9, 7, 5, 3, 1]\nlo=1 hi=15 avg=8.00\n------------------------------------------------------'''\ndef get_stats(nums):\n    return min(nums), max(nums), sum(nums) / len(nums)\n\ndata = list(range(1, 17))\n                1               \n                2               \nprint(\"evens:\", evens)\nprint(f\"lo={lo} hi={hi} avg={avg:.2f}\")\n",
+     "blanks": [
+      {
+       "answers": [
+        "evens = data[-2::-2]",
+        "evens = data[::2][::-1]",
+        "evens = data[14::-2]"
+       ]
+      },
+      {
+       "answers": [
+        "lo, hi, avg = get_stats(evens)",
+        "(lo, hi, avg) = get_stats(evens)",
+        "[lo, hi, avg] = get_stats(evens)"
+       ]
+      }
+     ],
+     "explain": "空1：data=[1,2,...,16]，偶数下标元素为 data[::2]=[1,3,5,...,15]；要按逆序可一步用负步长切片 evens = data[-2::-2]（从倒数第二个即下标14的值15开始，步长-2向左取下标14,12,...,0），等价写法 evens = data[::2][::-1]。空2：get_stats 返回 (min, max, 平均值) 三元组，用 lo, hi, avg = get_stats(evens) 序列解包接收三个值。运行结果：evens: [15, 13, 11, 9, 7, 5, 3, 1]；平均值为 (1+3+...+15)/8=64/8=8.0，f-string 的 {avg:.2f} 格式化为 8.00，输出 lo=1 hi=15 avg=8.00。",
+     "difficulty": 3,
+     "tags": [
+      "切片",
+      "负步长",
+      "序列解包",
+      "函数返回多值"
+     ]
+    },
+    {
+     "type": "debug",
+     "stem": "以下程序有两处错误，请在答题位置填写错误行的编号（每行最右边注释里的数字；如果代码行后面没有注释，表示该行不会出错）和改正后的整行代码。改正后的代码只能是一行，不允许跨越多行。程序的功能与预期输出见代码中的注释。",
+     "code": "'''------------------------------------------------------\n以下程序的目的是：对 10 个元素的列表 data，先用切片取出末 5 个元\n素的逆序（tail），再用 enumerate 将下标与值配对，找出所有值大于\n20 的元素组成 (下标, 值) 元组列表（big），最后交换 data 的首尾两个\n元素并输出。\n------------------------------------------------------\n以下程序有两处错误，请在答题位置填写错误行的编号（每行最右边注释\n里的数字。如果代码行后面没有注释，表示该行不会出错）和改正后的整\n行代码。改正后的代码只能是一行，不允许跨越多行。\n------------------------------------------------------'''\ndata = [5, 18, 23, 9, 41, 12, 30, 7, 26, 14]       # 1\ntail = data[-1:5:-1]                               # 2\nprint(\"逆序切片:\", tail)                            # 3\nbig = [(i, v) for i in enumerate(data) if v > 20]  # 4\nprint(\"大于20的元素:\", big)                          # 5\ndata[0], data[-1] = data[-1], data[0]              # 6\nprint(\"交换后:\", data)                               # 7\n'''------------------------------------------------------\n输出结果应该为：\n逆序切片: [14, 26, 7, 30, 12]\n大于20的元素: [(2, 23), (4, 41), (6, 30), (8, 26)]\n交换后: [14, 18, 23, 9, 41, 12, 30, 7, 26, 5]\n------------------------------------------------------'''\n",
+     "answers": [
+      {
+       "line": 2,
+       "fix": "tail = data[-1:4:-1]"
+      },
+      {
+       "line": 4,
+       "fix": "big = [(i, v) for i, v in enumerate(data) if v > 20]"
+      }
+     ],
+     "explain": "错误1（行2）：data[-1:5:-1] 负步长时 stop=5 表示取到下标5之前（不含下标5），只得到下标9,8,7,6 的 [14,26,7,30]，漏掉下标5的12；“末5个元素逆序”应取到下标5，stop 须写4，改为 tail = data[-1:4:-1]。错误2（行4）：for i in enumerate(data) 没有解包 (下标, 值) 元组，i 是整个元组而 v 从未定义，if v > 20 处抛 NameError: name 'v' is not defined；应改为 for i, v in enumerate(data)。改正后依次输出：逆序切片: [14, 26, 7, 30, 12]；大于20的元素: [(2, 23), (4, 41), (6, 30), (8, 26)]（下标从0开始）；data[0], data[-1] = data[-1], data[0] 利用解包交换首尾，得 交换后: [14, 18, 23, 9, 41, 12, 30, 7, 26, 5]。tail、big 都在交换之前算好且是切片/推导式新建的对象，不受交换影响。",
+     "difficulty": 3,
+     "tags": [
+      "负步长",
+      "切片边界",
+      "enumerate",
+      "序列解包",
+      "NameError"
+     ]
+    }
+   ]
+  }
+ ]
+}

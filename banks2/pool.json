@@ -1,0 +1,127 @@
+{
+  "pool": {
+    "short": [
+      {
+        "type": "short",
+        "stem": "【AI 辅助编程】你编写了一个统计文章单词词频的脚本 word_stats.py，功能正确，但代码有 200 多行：变量名全是 d、t、x 等无意义名称；同一段\"读取文件并清洗标点\"的代码被复制了 3 次；没有任何异常处理（文件不存在、编码错误都会直接崩溃）。你想使用 AI 辅助编程工具（如通义灵码）对其进行重构。要求：\n(1) 按 RTCF 框架（Role 角色、Task 任务、Context 背景/约束、Format 输出格式）写出一段重构提示词，四要素齐全且具体（5 分）；\n(2) 列出至少两种验证 AI 生成的重构代码的手段（3 分）；\n(3) 说明重构过程中必须遵守的两条基本原则（2 分）。",
+        "reference": "(1) 提示词示例（RTCF 四要素齐全、具体即可）：\nRole：你是一名经验丰富的 Python 工程师，熟悉代码重构与测试。\nTask：请重构 word_stats.py：①把重复 3 次的\"读取文件并清洗标点\"代码提取为独立函数；②将 d、t、x 等变量改为有意义的命名；③为文件读取和用户输入补充异常处理。\nContext：原始代码全文如下（粘贴完整代码）。程序的外部功能是：读入文本文件，统计并输出各单词词频。约束：不改变现有函数签名与输入输出格式，功能保持完全不变，只使用 Python 3 标准库。\nFormat：输出重构后的完整代码；为关键函数添加简要中文注释；附正常、边界、异常三类测试用例及期望输出；并逐条解释每处修改的原因。\n(2) 验证手段（任答两种，须具体可操作）：\n①设计测试用例实测：用正常输入、边界输入（空文件、只有一个单词）、异常输入（文件不存在、编码错误）分别运行，对比重构前后/预期输出是否一致；\n②人工通读代码：检查 AI 是否编造了不存在的函数或参数（幻觉），检查重构后的逻辑是否与原程序等价；\n③用 assert 断言关键结果，或先小样本试跑、再大样本验证。\n(3) 重构基本原则（任答两条）：\n①前提是外部功能不变（接口与输出不变）；\n②小步修改，每改一处立即运行验证，不要一次性大改；\n③测试先行：动手重构前先准备好可用的测试用例；\n④可读性优先：有意义命名、消除重复、缩小变量作用域、为易错输入补异常处理。",
+        "scoring": "(1) 5 分：Role 1 分、Task 1 分、Context 1 分、Format 1 分、整体具体可验收（给出代码/约束/期望输出）1 分；只写\"帮我优化一下\"之类笼统提示词至多 1 分。(2) 3 分：每种手段 1.5 分，必须具体可操作（设计正常/边界/异常用例并对比输出、通读检查幻觉、assert 断言等），笼统说\"跑一下看看\"不给分。(3) 2 分：每条原则 1 分（功能不变、小步修改、测试先行、可读性优先，任答两条）。",
+        "difficulty": 3,
+        "tags": [
+          "第3讲",
+          "AI辅助",
+          "提示词RTCF",
+          "重构"
+        ]
+      },
+      {
+        "type": "short",
+        "stem": "【模块化设计】某同学用单文件程序 library.py 实现图书借阅管理，功能包括：\n①显示菜单并读取用户选择；②按书名查询图书并检查库存；③处理借书/还书（修改库存与借阅记录）；④把图书数据读写到 books.json 文件；⑤程序入口主循环。\n目前所有功能都写在一个文件里：计算函数中混杂着 input/print，数据靠大量全局变量传递，难以维护和测试。要求：\n(1) 按自顶向下设计与职责单一原则，把该程序划分为若干模块（.py 文件），并说明每个模块的职责（4 分）；\n(2) 写出模块之间的导入依赖方向（谁 import 谁），并说明为什么要保持这种方向（3 分）；\n(3) 说明怎样让某个模块\"既能被其他模块导入复用，又能单独运行进行自测\"（1 分）；并解释为什么纯业务/计算函数中不应混杂 input/print（2 分）。",
+        "reference": "(1) 模块划分（划分为四个模块，文件名可不同但职责须对应）：\nmain.py：程序入口，只负责组装各模块并启动主循环，不写具体业务；\nui.py：负责所有输入输出交互（显示菜单、读取用户输入、打印结果）；\nmanager.py：负责业务逻辑（图书查询、库存检查、借书/还书处理）；\nstorage.py：负责数据持久化（books.json 的读写，含文件异常处理）。\n(2) 依赖方向：main → ui、main → manager、manager → storage，保持单向依赖；下层模块不 import 上层模块（如 manager 不 import ui，storage 不 import manager/main）。\n原因：单向依赖可避免循环导入；上层只依赖下层的接口，各模块可以独立测试、修改与替换，互不影响（降低耦合，便于维护）。\n(3) 把自测/演示代码放在 if __name__ == '__main__': 判断之下：直接运行该文件时 __name__ 的值为 '__main__'，自测代码执行；被其他模块 import 时 __name__ 为模块名，自测代码不执行。这样模块既可被导入复用，又能单独运行调试。\n纯计算函数不混 input/print 的原因：混入 I/O 后函数依赖运行环境（键盘、屏幕），数据不能通过参数传入、结果不能通过返回值给出，无法被自动化测试调用，也无法在其他程序中复用。应当把 I/O 与计算分离：计算函数只依赖入参、只用 return 给出结果，便于单独测试与复用；同时应避免全局变量，用参数传入、返回值传出数据。",
+        "scoring": "(1) 4 分：合理划分出至少 3~4 个模块且职责对应正确，每个模块 1 分；只列文件名不说职责每处减半。(2) 3 分：依赖方向正确且单向（如 main→manager→storage）2 分；说明避免循环导入/便于独立测试替换 1 分。(3) 3 分：if __name__ == '__main__': 及其两种取值机制 1 分；I/O 与计算分离的理由（无法参数化、无法自动测试与复用）2 分。",
+        "difficulty": 3,
+        "tags": [
+          "第11讲",
+          "模块化",
+          "职责划分",
+          "依赖方向"
+        ]
+      },
+      {
+        "type": "short",
+        "stem": "【异常处理设计】以下函数从 JSON 文件中读取配置项：\nimport json\ndef load_config(path):\n    with open(path, 'r', encoding='utf-8') as f:\n        text = f.read()\n    data = json.loads(text)\n    timeout = int(data['timeout'])\n    return timeout\n要求：\n(1) 列出调用该函数时可能发生的至少 4 类异常（写出异常类名），并说明各自在什么情况下发生（4 分）；\n(2) 说明每类异常应如何处理：给用户什么提示、函数返回什么、是否允许程序崩溃（4 分）；\n(3) 改用 try/except 重写时：为什么 try 块不宜把全部代码都包住？except: pass 有什么问题？写多个 except 分支时顺序上要注意什么（2 分）？",
+        "reference": "(1) 可能发生的异常（任答 4 个）：\nFileNotFoundError：path 指向的文件不存在（OSError 的子类）；\nPermissionError：对文件没有读取权限（OSError 的子类）；\nUnicodeDecodeError：文件实际编码不是 utf-8，f.read() 解码失败（ValueError 的子类）；\njson.JSONDecodeError：文件内容不是合法的 JSON（ValueError 的子类）；\nKeyError：解析出的 data 中没有 'timeout' 这个键；\nValueError/TypeError：data['timeout'] 的值无法转成整数，如字符串 \"abc\"（ValueError）或 None（TypeError）。\n(2) 处理方式：\n文件不存在/无权限（可用 except OSError 统一捕获）：提示\"配置文件不存在或不可读\"，返回默认配置或 None，不能让程序崩溃；\nJSON 解析失败（except json.JSONDecodeError）：提示\"配置文件格式损坏\"，请用户重新生成配置文件，返回默认值或 None；\nKeyError：改用 data.get('timeout', 默认值) 兜底，或捕获后使用默认值并提示缺失的配置项；\nint 转换失败（except (ValueError, TypeError)）：提示\"timeout 配置非法\"，改用默认值；\n总体原则（防御性编程）：对外部输入（文件内容）一律不信任，先校验再使用；出错时给出明确提示并返回状态/默认值，而不是让程序直接崩溃。\n(3) try 块只应包住真正可能出错的那几行：包得太大，会把自己写错的代码（如拼写错误的 NameError）也当作\"预期异常\"一起吞掉，掩盖真正的问题；except: pass 会静默吞掉所有异常（连 Ctrl+C 都拦），把错误藏起来，至少应打印提示信息或返回失败状态；多个 except 从上到下匹配第一个符合类型的分支，因此具体异常（FileNotFoundError、json.JSONDecodeError 等）写在前面，宽泛异常（Exception）写在最后，否则具体分支永远不会被执行。",
+        "scoring": "(1) 4 分：每个异常类名 1 分（须同时说明触发情形）；其中应涵盖 FileNotFoundError、json.JSONDecodeError、KeyError、ValueError 四类（PermissionError、UnicodeDecodeError、TypeError、OSError 可顶替对应项）。(2) 4 分：每类处理 1 分，须体现\"明确提示 + 返回状态/默认值 + 不崩溃\"的要素；只写类名不写处理不给分。(3) 2 分：try 范围只包住易错行、防止吞掉自身错误 1 分；except pass 的危害 + 具体异常在前宽泛在后 1 分。",
+        "difficulty": 3,
+        "tags": [
+          "第10讲",
+          "第12讲",
+          "异常处理",
+          "JSON文件"
+        ]
+      },
+      {
+        "type": "short",
+        "stem": "【API 调用与安全】你要编写程序调用天气 API 查询城市实时天气。接口文档说明：\n请求方法 GET；URL 为 https://api.weather-example.com/v1/current；查询参数 city（城市名）、key（API 密钥）；响应为 JSON，示例：{\"status\": \"ok\", \"data\": {\"city\": \"上海\", \"temp\": \"23.5\"}}。\n要求：\n(1) 列出构成这次 HTTP 请求的主要要素，并写出用 requests 库发送该请求的代码（含参数传递方式）（3 分）；\n(2) 说明 API Key 为什么不能硬编码在源代码里，并给出更安全的保存做法（3 分）；\n(3) 调用时应设置什么以避免网络故障时程序一直卡住？如何判断请求是否成功？为实现失败重试应捕获哪一类异常，并简述重试思路（4 分）。",
+        "reference": "(1) 请求要素：请求方法（GET）、URL（接口地址）、查询参数（city、key）、请求头（headers，可选）、服务器返回的响应（状态码 + JSON 响应体）。\n代码：\nimport requests\nresp = requests.get('https://api.weather-example.com/v1/current', params={'city': city, 'key': key}, timeout=5)\n(2) 不能硬编码的原因：源代码一旦提交到代码仓库、随程序分发，或把代码贴给 AI 工具/他人求助，密钥就会随之泄露；他人可冒用你的身份调用接口，导致配额被用尽、产生费用甚至被滥用，且难以追查。\n安全做法：把密钥保存到环境变量中，代码里用 os.getenv('WEATHER_API_KEY') 读取；或存放在不入库的本地配置文件（如 .env，并加入 .gitignore）；密钥一旦泄露应立即作废并重新申请。\n(3) 必须给请求设置 timeout（如 timeout=5），否则网络阻塞时程序会一直等待；\n判断成功：检查 resp.status_code 是否为 2xx，或调用 resp.raise_for_status()（4xx/5xx 时自动抛出 HTTPError）；确认成功后再用 resp.json() 解析，嵌套字段用 .get(键, 默认值) 逐层兜底，避免 KeyError；\n重试：用 try/except 捕获 requests.exceptions.RequestException（连接失败、超时、HTTPError 等网络异常都属于它）；捕获后提示失败原因并进行有限次重试（如最多 3 次，重试之间用 time.sleep 设置间隔，间隔可逐次增大）；仍然失败则返回 None/失败状态交由调用方处理，而不是让程序崩溃。",
+        "scoring": "(1) 3 分：答出请求方法、URL、查询参数、响应（状态码/响应体）中至少 3 项 2 分；requests.get + params 字典传参写法正确 1 分。(2) 3 分：泄露途径与危害 2 分（提交仓库/分发/贴给 AI 任一途径 + 被冒用后果）；环境变量或不入库配置文件等安全做法 1 分（答\"泄露后作废重发\"可计入）。(3) 4 分：timeout 1 分；status_code 或 raise_for_status 1 分；RequestException 1 分；有限次重试 + 间隔 + 失败返回状态不崩溃 1 分。",
+        "difficulty": 3,
+        "tags": [
+          "第14讲",
+          "API",
+          "requests",
+          "密钥安全"
+        ]
+      }
+    ],
+    "program": [
+      {
+        "type": "program",
+        "stem": "第1题（10%）\n统计文本中每个单词出现的次数，并按次数从高到低排序。\n请编写函数 count_words(text)：将文本 text 按空白切分成单词，统计每个单词出现的次数，返回按出现次数降序排列的 (单词, 次数) 元组列表；次数相同的单词按字典序升序排列。\n仅需编写在 Program、End 注释标志之间的若干语句。",
+        "skeleton": "def count_words(text):\n#********** Program **********\n\n#**********      End     **********",
+        "tests": "# 测试\ntext1 = \"to be or not to be to sleep\"\nprint(count_words(text1))\ntext2 = \"apple banana apple cherry banana apple\"\nprint(count_words(text2))\nprint(count_words(\"\"))\n# 期望输出：\n# [('to', 3), ('be', 2), ('not', 1), ('or', 1), ('sleep', 1)]\n# [('apple', 3), ('banana', 2), ('cherry', 1)]\n# []",
+        "reference": "    words = text.split()\n    counts = {}\n    for w in words:\n        counts[w] = counts.get(w, 0) + 1\n    result = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))\n    return result",
+        "scoring": "共 10 分：text.split() 正确切分单词 2 分；用字典统计频次（counts[w] = counts.get(w, 0) + 1 或 setdefault 等同类写法）4 分；sorted + key 实现\"次数降序、同次数按字典序升序\"3 分（只实现降序得 2 分）；返回 (单词, 次数) 元组列表 1 分。使用 collections.Counter 正确实现同样给满分。",
+        "explain": "先 text.split() 得到单词列表；遍历列表，用 d[w] = d.get(w, 0) + 1 的标准写法建立词频字典；最后 sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))：对次数取负实现降序，单词本身作为第二关键字实现同次数时的字典序升序；items() 的元素本身就是 (键, 值) 元组，sorted 后直接返回。",
+        "difficulty": 2,
+        "tags": [
+          "第7讲",
+          "第9讲",
+          "字典",
+          "排序",
+          "lambda"
+        ]
+      },
+      {
+        "type": "program",
+        "stem": "第2题（10%）\n调用某接口后得到响应字符串列表 responses，每条响应的格式示例如下：\nname=tony/1/2/3/31.456\nname=tom/1/45\nname=alice/1/2/0\nname=charlie/75.6\nname=unknown\n请编写函数 format_report(responses)，对每条响应依次处理：\n(1) 响应中不含 '/' 的（如 name=unknown）直接跳过；\n(2) 从响应中提取 name：'=' 之后、第一个 '/' 之前的部分；提取 stat：最后一个 '/' 之后的数值，转成 float；\n(3) 按指定格式输出：name 居中对齐、占 10 个字符宽度；stat 保留 2 位小数、右对齐、占 10 个字符宽度；请用 f-string 实现格式化；\n(4) 函数返回成功解析并输出的响应条数。\n仅需编写在 Program、End 注释标志之间的若干语句。",
+        "skeleton": "def format_report(responses):\n#********** Program **********\n\n#**********      End     **********",
+        "tests": "# 测试\nresponses = [\n    \"name=tony/1/2/3/31.456\",\n    \"name=tom/1/45\",\n    \"name=alice/1/2/0\",\n    \"name=charlie/75.6\",\n    \"name=unknown\",\n]\nn = format_report(responses)\nprint(\"total:\", n)\n# 期望输出：\n#    tony        31.46\n#    tom         45.00\n#   alice         0.00\n#  charlie       75.60\n# total: 4",
+        "reference": "    count = 0\n    for response in responses:\n        if '/' not in response:\n            continue\n        parts = response.split('/')\n        name = parts[0].split('=')[1]\n        stat = float(parts[-1])\n        print(f'{name:^10}{stat:>10.2f}')\n        count += 1\n    return count",
+        "scoring": "共 10 分：判断并跳过不含 '/' 的响应 1 分；正确提取 name（split('=')、find/slice 等均可）3 分；正确提取最后一个 '/' 之后的数值并转 float（split('/')[-1] 或 rfind('/')）3 分；f-string 格式化正确（{name:^10} 居中、{stat:>10.2f} 右对齐保留 2 位）2 分；计数并返回条数 1 分。",
+        "explain": "与真题程序填空同一思路的整函数升级版：先用 '/' in response 过滤非法行；parts = response.split('/') 后，parts[0] 是 name=tony，再 split('=')[1] 得 name；parts[-1] 是最后一个 / 之后的数值，float() 转换；也可用 rfind('/') 定位最后一个斜杠再切片。f-string 的格式说明符：^10 居中占 10 位，>10.2f 右对齐占 10 位保留 2 位小数。",
+        "difficulty": 3,
+        "tags": [
+          "第8讲",
+          "第2讲",
+          "字符串处理",
+          "f-string"
+        ]
+      },
+      {
+        "type": "program",
+        "stem": "第3题（15%）\n成绩文件 scores.csv 每行格式为：姓名,语文,数学,英语（逗号分隔），第一行是表头。文件中可能混有坏行（字段不足 4 个，或成绩不是整数）。文件内容示例如下：\nname,chinese,math,english\nAlice,85,92,78\nBob,70,65,88\nbad,line\nCathy,91,87,95\nDave,xx,60,70\nEve,77,83,69\n请编写函数 process_scores(input_path, output_path)：\n(1) 读取 input_path；若文件不存在，捕获相应异常，打印 错误：文件 xxx 不存在（xxx 为文件名），并返回 None；\n(2) 跳过表头，逐行处理：空行直接跳过不计数；字段数不等于 4 的行、成绩无法转换为整数的行都视为坏行，跳过并计入坏行数；\n(3) 对每个有效学生计算总分与平均分（总分/3）；\n(4) 将结果写入 output_path，每个学生一行，格式为 姓名,总分,平均分（平均分保留 2 位小数）；写入也要做异常处理：捕获后打印 错误：无法写入输出文件 并返回 None；\n(5) 返回元组 (valid, invalid)：有效行数与坏行数。\n仅需编写在 Program、End 注释标志之间的若干语句。",
+        "skeleton": "def process_scores(input_path, output_path):\n#********** Program **********\n\n#**********      End     **********",
+        "tests": "# 测试准备：在当前目录创建 scores.csv（内容与题干一致）\ncsv_content = \"\"\"name,chinese,math,english\nAlice,85,92,78\nBob,70,65,88\nbad,line\nCathy,91,87,95\nDave,xx,60,70\nEve,77,83,69\n\"\"\"\nwith open('scores.csv', 'w', encoding='utf-8') as f:\n    f.write(csv_content)\n\n# 测试\nresult = process_scores('scores.csv', 'result.txt')\nprint(result)\nwith open('result.txt', 'r', encoding='utf-8') as f:\n    print(f.read(), end='')\nprint(process_scores('missing.csv', 'r2.txt'))\n# 期望输出：\n# (4, 2)\n# Alice,255,85.00\n# Bob,223,74.33\n# Cathy,273,91.00\n# Eve,229,76.33\n# 错误：文件 missing.csv 不存在\n# None",
+        "reference": "    try:\n        with open(input_path, 'r', encoding='utf-8') as f:\n            lines = f.readlines()\n    except FileNotFoundError:\n        print(f\"错误：文件 {input_path} 不存在\")\n        return None\n    valid, invalid = 0, 0\n    results = []\n    for line in lines[1:]:\n        line = line.strip()\n        if not line:\n            continue\n        parts = line.split(',')\n        if len(parts) != 4:\n            invalid += 1\n            continue\n        try:\n            scores = [int(parts[1]), int(parts[2]), int(parts[3])]\n        except ValueError:\n            invalid += 1\n            continue\n        total = sum(scores)\n        avg = total / len(scores)\n        results.append((parts[0], total, avg))\n        valid += 1\n    try:\n        with open(output_path, 'w', encoding='utf-8') as f:\n            for name, total, avg in results:\n                f.write(f\"{name},{total},{avg:.2f}\\n\")\n    except OSError:\n        print(\"错误：无法写入输出文件\")\n        return None\n    return (valid, invalid)",
+        "scoring": "共 15 分：读取文件用 try/except FileNotFoundError，打印提示并返回 None 3 分；跳过表头、逐行读取并 strip 处理 2 分；字段数校验（不等于 4 计入坏行）2 分；int 转换用 try/except ValueError，失败计入坏行 3 分；总分与平均分计算正确 2 分；结果写入输出文件且平均分用 :.2f 格式化、写入有异常处理 2 分；返回 (valid, invalid) 1 分。使用 csv 模块读取同样给分。",
+        "explain": "文件操作两头的异常都要处理：读端 except FileNotFoundError（它是 OSError 的子类），写端 except OSError。逐行处理时先 strip 去掉行尾换行并跳过空行；split(',') 后先校验字段数，再对三个成绩 int() 转换，转换失败的 ValueError 单独捕获计为坏行——两级校验的顺序不能反。有效结果先收集到列表，最后统一写入输出文件；f-string 的 {avg:.2f} 完成保留 2 位小数。",
+        "difficulty": 3,
+        "tags": [
+          "第12讲",
+          "第10讲",
+          "文件读写",
+          "异常处理",
+          "csv"
+        ]
+      },
+      {
+        "type": "program",
+        "stem": "第4题（20%）\n在数据分析中，经常需要处理数据表，完成加载、清理、统计、计算以及可视化操作。以下提供一些 API 示例（参考第 13 讲），包括常见的数据处理方法：\n1. 数据加载与构造\nimport pandas as pd\ndf = pd.read_csv('data.csv')            # 加载 CSV 文件\ndf = pd.DataFrame(字典)                  # 由字典/列表直接构造\n2. 数据清理\ndf = df.drop_duplicates()               # 删除重复行\ndf['A'] = df['A'].fillna(0)             # 填充缺失值，如填充 0\ndf['A'] = df['A'].ffill()               # 向前填充：用上一个合法值填充当前空值\ndf = df.dropna(subset=['B', 'C'])       # 删除指定列中含空值的行\ndf['A'] = df['A'].astype(int)           # 转换列数据类型，如转换成整型\ndf['D'] = pd.to_datetime(df['日期'])     # 转换成日期类型\ndf['Total'] = df['A'] * df['C']         # 增加一新列\n3. 数据计算与统计\ntotal_A = df['A'].sum()                 # 求总和；平均 mean()、最大 max()、最小 min()\nbType_A = df.groupby('B')['A'].sum()    # 按 B 列分组，对每组 A 列求和\ndaily_A = df.groupby('D')['A'].sum()    # 按日期统计每日 A 数据总数\n4. 数据可视化（选做参考）\nimport matplotlib.pyplot as plt\nplt.plot(daily_A.index, daily_A.values, label='A数据', linestyle='--')\nplt.title('每日A数据趋势')\nplt.xlabel('日期')\nplt.ylabel('A数据')\nplt.xticks(rotation=45)\nplt.legend()\nplt.grid()\nplt.show()\n5. 数据导出\ndf.to_csv('cleaned_data.csv', index=False)\n\n本题处理的数据由骨架中的 make_raw_data() 直接在内存构造（不依赖外部文件）：某连锁书店一周的销售记录，列为：日期、店铺、商品类型、单价、数量。数据中存在三类问题：重复记录、'单价'或'数量'缺失、'日期'缺失。原始数据如下（None 表示缺失）：\n日期          店铺      商品类型   单价    数量\n2025-12-01   旗舰店A    小说      45.0    10\n2025-12-01   旗舰店A    教材      60.0    5\n2025-12-01   旗舰店B    小说      45.0    8\nNone         旗舰店B    教材      60.0    4\n2025-12-02   旗舰店A    小说      45.0    12\n2025-12-02   旗舰店A    文具      None    3\nNone         旗舰店B    文具      12.5    6\n2025-12-02   旗舰店B    小说      45.0    None\n2025-12-01   旗舰店A    小说      45.0    10    ← 与第 1 行完全重复\n请以上述 API 示例为参考，按题目要求适当选用与调整，在 Program、End 注释标志之间完成数据清洗函数 clean_data（8 分）与统计分析函数 analyze_data（6 分）；数据可视化函数 visualize_data（6 分）为选做，只需用注释写出绘图思路，不要求实际绘图。\nclean_data(df) 功能要求：\n1. 删除重复行；\n2. 删除 '单价' 或 '数量' 缺失的行；\n3. 将 '日期' 列转换为 datetime 类型，并对 '日期' 缺失的行使用向前填充（用前一行的值填充当前空值）；\n4. 将 '数量' 列转换为 int 类型；\n5. 增加 '总价' 列，值为相应记录的 '单价' * '数量'；\n6. 返回清理后的 DataFrame。\nanalyze_data(df) 功能要求：\n1. 打印总销售额（'总价' 全部求和），保留 2 位小数，格式如：总销售额: 9999.99元；\n2. 按 '商品类型' 分组统计各类别总销售额，先打印一行 各类别销售额:，再逐行打印，格式如：小说: 9999.99元；\n3. 按 '日期' 分组统计每日总销售额，将该 Series 返回（供选做的可视化使用）。\nvisualize_data(daily_sales)（选做，6 分）功能要求：按日期绘制每日销售额折线图，标题为\"每日销售趋势\"，显示图例，妥善处理中文显示。",
+        "skeleton": "import pandas as pd\n\n# 原始数据（题干给定，请勿修改）\ndef make_raw_data():\n    data = {\n        '日期': ['2025-12-01', '2025-12-01', '2025-12-01', None,\n               '2025-12-02', '2025-12-02', None, '2025-12-02', '2025-12-01'],\n        '店铺': ['旗舰店A', '旗舰店A', '旗舰店B', '旗舰店B',\n               '旗舰店A', '旗舰店A', '旗舰店B', '旗舰店B', '旗舰店A'],\n        '商品类型': ['小说', '教材', '小说', '教材',\n                 '小说', '文具', '文具', '小说', '小说'],\n        '单价': [45.0, 60.0, 45.0, 60.0, 45.0, None, 12.5, 45.0, 45.0],\n        '数量': [10, 5, 8, 4, 12, 3, 6, None, 10],\n    }\n    return pd.DataFrame(data)\n\n# 1. 数据清洗（8分）\ndef clean_data(df):\n#********** Program **********\n\n#**********      End     **********\n\n# 2. 统计分析（6分）\ndef analyze_data(df):\n#********** Program **********\n\n#**********      End     **********\n\n# 3. 数据可视化（6分，选做）\n# 只需用注释写出思路：设置中文字体（如 matplotlib.rcParams['font.sans-serif'] = ['SimHei']），\n# 用 plt.plot(daily_sales.index, daily_sales.values, label='每日销售额') 绘制折线，\n# 设置 plt.title('每日销售趋势')、xlabel('日期')、ylabel('销售额')，\n# plt.xticks(rotation=45)、plt.legend()、plt.grid()、plt.show()。",
+        "tests": "# 测试\nif __name__ == '__main__':\n    raw = make_raw_data()\n    cleaned = clean_data(raw)\n    daily = analyze_data(cleaned)\n    for day, sales in daily.items():\n        print(day.strftime('%Y-%m-%d'), f\"{sales:.2f}\")\n# 期望输出：\n# 总销售额: 1965.00元\n# 各类别销售额:\n# 小说: 1350.00元\n# 教材: 540.00元\n# 文具: 75.00元\n# 2025-12-01 1350.00\n# 2025-12-02 615.00",
+        "reference": "(1) clean_data 中 Program/End 之间填写：\n    df = df.copy()\n    df = df.drop_duplicates()\n    df = df.dropna(subset=['单价', '数量'])\n    df['日期'] = pd.to_datetime(df['日期'])\n    df['日期'] = df['日期'].ffill()\n    df['数量'] = df['数量'].astype(int)\n    df['总价'] = df['单价'] * df['数量']\n    return df\n(2) analyze_data 中 Program/End 之间填写：\n    total = df['总价'].sum()\n    print(f\"总销售额: {total:.2f}元\")\n    cat = df.groupby('商品类型')['总价'].sum()\n    print(\"各类别销售额:\")\n    for name, sales in cat.items():\n        print(f\"{name}: {sales:.2f}元\")\n    daily = df.groupby('日期')['总价'].sum()\n    return daily",
+        "scoring": "共 20 分。clean_data 8 分：drop_duplicates 去重 1 分；dropna(subset=['单价','数量']) 删除关键缺失行 2 分；pd.to_datetime 转换日期 1 分；ffill 向前填充日期 1 分；数量 astype(int) 1 分；增加 '总价' 列 1 分；返回 DataFrame 1 分。analyze_data 6 分：sum 计算总销售额并按 :.2f 格式打印 2 分；groupby('商品类型') 分组求和并逐行打印 3 分；groupby('日期') 计算每日销售额并返回 Series 1 分。visualize_data 选做 6 分：按日期分组 1 分；plt.plot 折线图 2 分；标题/轴标签 1 分；图例 1 分；中文字体处理（SimHei/use_chinese）1 分。注意：若先去重/删行再做 ffill 顺序合理即可；先计算后清洗导致结果错误的相应扣分。",
+        "explain": "清洗顺序是关键：先 drop_duplicates 去重、dropna(subset=[...]) 删除单价/数量缺失的坏行，再把日期 to_datetime 后 ffill（必须在删行之后填充，否则坏行会污染填充结果），然后 astype(int)、增加 '总价' 列——先清洗再计算，避免无效记录参与统计。分析部分：sum() 得总销售额；groupby('商品类型')['总价'].sum() 得各类别销售额（分组列成为索引，用 .items() 遍历打印）；groupby('日期')['总价'].sum() 得每日销售额 Series 并返回。可视化选做：先设置中文字体再 plt.plot(daily.index, daily.values)，配标题、图例、rotation=45。",
+        "difficulty": 4,
+        "tags": [
+          "第13讲",
+          "pandas",
+          "数据清洗",
+          "分组聚合",
+          "可视化"
+        ]
+      }
+    ]
+  }
+}

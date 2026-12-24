@@ -1,0 +1,141 @@
+{
+  "lectures": [
+    {
+      "id": 7,
+      "questions": [
+        {
+          "type": "output",
+          "stem": "阅读下面程序代码，写出程序运行后的输出结果。",
+          "code": "scores = {\"A\": 85, \"BB\": 92.5, \"C\": 58, \"DD\": \"absent\", \"EE\": 77}\nstep, results = 5, []\n# 假定遍历字典的顺序为：A, BB, C, DD, EE\nfor key, value in scores.items():\n    if len(key) == 1:\n        if value >= 60:\n            results.append(value + step)\n        else:\n            results.append(value - step)\n    else:\n        if isinstance(value, str):\n            results.append(len(value))\n            continue\n        else:\n            results.append(value - step)\n\nprint(\"结果列表:\", results)\nprint(\"数值总和:\", sum([v for v in results if isinstance(v, (int, float))]))",
+          "answer": "结果列表: [90, 87.5, 53, 6, 72]\n数值总和: 308.5",
+          "alts": [],
+          "explain": "按假定顺序逐项处理：'A'键长为1且85>=60，追加85+5=90；'BB'键长为2、值92.5不是字符串，走else分支追加92.5-5=87.5；'C'键长为1且58<60，追加58-5=53；'DD'键长为2、值'absent'是字符串，追加len('absent')=6后continue（跳过后面的减法分支）；'EE'键长为2、值77不是字符串，追加77-5=72。results=[90, 87.5, 53, 6, 72]。最后一行用列表推导式筛出int/float类型的元素再求和：90+87.5+53+6+72=308.5（len返回的6是int，同样计入）。考点：字典items()遍历解包、len/isinstance分支、continue、列表累积与列表推导式求和。",
+          "difficulty": 3,
+          "tags": ["字典遍历", "isinstance", "条件分支", "列表累积"]
+        },
+        {
+          "type": "output",
+          "stem": "阅读下面程序代码，写出程序运行后的输出结果。",
+          "code": "words = [\"apple\", \"pear\", \"apple\", \"banana\", \"pear\", \"apple\"]\ncounter = {}\nfor w in words:\n    counter[w] = counter.get(w, 0) + 1\n\nbought = set(counter.keys())\nfresh = {\"banana\", \"melon\"}\nprint(\"计数结果:\", counter)\nprint(\"并集:\", sorted(bought | fresh))\nprint(\"交集:\", sorted(bought & fresh))\nprint(\"差集:\", sorted(bought - fresh))\nprint(\"直接取值:\", counter[\"apple\"])\nprint(\"安全取值:\", counter.get(\"melon\"), counter.get(\"melon\", 0))",
+          "answer": "计数结果: {'apple': 3, 'pear': 2, 'banana': 1}\n并集: ['apple', 'banana', 'melon', 'pear']\n交集: ['banana']\n差集: ['apple', 'pear']\n直接取值: 3\n安全取值: None 0",
+          "alts": [],
+          "explain": "第一个循环是标准计数模式：counter[w] = counter.get(w, 0) + 1，键不存在时get返回默认值0再累加，最终counter={'apple': 3, 'pear': 2, 'banana': 1}（字典保持插入顺序）。bought=set(counter.keys())={'apple','pear','banana'}。并集bought|fresh加入'melon'，集合本身无序，经sorted输出['apple','banana','melon','pear']；交集bought&fresh只有'banana'；差集bought-fresh是bought有而fresh没有的'apple'、'pear'。counter['apple']键存在直接返回3；'melon'不是counter的键：counter.get('melon')返回缺省默认值None，counter.get('melon', 0)返回指定默认值0，get都不报错（若写counter['melon']会抛KeyError）。考点：计数模式、集合运算、get与[]的区别、sorted。",
+          "difficulty": 3,
+          "tags": ["计数模式", "get与下标取值", "集合运算", "sorted"]
+        },
+        {
+          "type": "fillcode",
+          "stem": "程序填空：下述程序的功能与运行结果示例见代码头部注释。请基于注释中的描述补全编号 1、2 两处缺失的代码，每处限填一行；除要求填空的位置之外，请勿改动程序中的其他内容。",
+          "code": "#  -*- coding: utf-8 -*-\n'''-----------------------------------------------------\n下述代码实现如下功能：\n(1) 统计列表 nums 中每个数字出现的次数，结果存入字典 counts。\n(2) 输出计数字典 counts。\n(3) 遍历 counts，找出出现次数最多的数字，输出该数字及其次数。\n\n对于 nums = [3, 7, 3, 5, 7, 3]，该程序运行结果如下所示：\n计数字典: {3: 3, 7: 2, 5: 1}\n出现次数最多的数: 3 次数: 3\n-----------------------------------------------------\n注意:\n(1) 每行限填一行代码。\n(2) 除要求填空的位置之外，请勿改动程序中的其他内容。\n------------------------------------------------------'''\nnums = [3, 7, 3, 5, 7, 3]\ncounts = {}\nfor n in nums:\n                1               \nprint(\"计数字典:\", counts)\nbest, best_count = nums[0], 0\n# 假定遍历字典的顺序为：3, 7, 5\nfor k, v in counts.items():\n    if v > best_count:\n                2               \nprint(\"出现次数最多的数:\", best, \"次数:\", best_count)",
+          "blanks": [
+            {
+              "answers": [
+                "    counts[n] = counts.get(n, 0) + 1",
+                "counts[n] = counts.get(n, 0) + 1",
+                "    counts[n] = counts.setdefault(n, 0) + 1",
+                "counts[n] = counts.setdefault(n, 0) + 1"
+              ]
+            },
+            {
+              "answers": [
+                "        best, best_count = k, v",
+                "best, best_count = k, v",
+                "        best_count, best = v, k",
+                "best_count, best = v, k"
+              ]
+            }
+          ],
+          "explain": "空1：计数模式的标准写法 counts[n] = counts.get(n, 0) + 1——键不存在时get返回默认值0，加1后写入字典；也可用 counts[n] = counts.setdefault(n, 0) + 1 实现同样效果。填完后 counts={3: 3, 7: 2, 5: 1}。空2：位于 if v > best_count: 之下（需与if内语句同缩进），发现更大的次数时用序列解包一行同时更新两个变量：best, best_count = k, v。遍历结束后 best=3、best_count=3，程序输出与注释中的运行结果示例一致。",
+          "difficulty": 3,
+          "tags": ["计数模式", "get", "字典遍历", "序列解包"]
+        },
+        {
+          "type": "debug",
+          "stem": "以下程序的功能是：遍历成绩字典 scores，把分数低于60的学生姓名收集到列表 removed 中，同时将这些学生从字典中删除，最后输出被删除的学生名单和剩余的成绩字典。\n以下程序有两处错误，请在答题位置填写错误行的编号（每行最右边注释里的数字。如果代码行后面没有注释，表示该行不会出错）和改正后的整行代码。改正后的代码只能是一行，不允许跨越多行。\n输出结果应该为：\n被删除的学生: ['王', '赵']\n剩余成绩: {'李': 85, '陈': 90}",
+          "code": "scores = {\"李\": 85, \"王\": 42, \"赵\": 58, \"陈\": 90}   # 1\nremoved = {}                        # 2\n# 假定遍历字典的顺序为：李, 王, 赵, 陈\nfor name in scores.keys():          # 3\n    if scores[name] < 60:           # 4\n        removed.append(name)        # 5\n        del scores[name]            # 6\nprint(\"被删除的学生:\", removed)     # 7\nprint(\"剩余成绩:\", scores)          # 8",
+          "answers": [
+            {
+              "line": 2,
+              "fix": "removed = []"
+            },
+            {
+              "line": 3,
+              "fix": "for name in list(scores.keys()):"
+            }
+          ],
+          "explain": "错误1（第2行）：removed 被初始化成空字典 {}，字典没有 append 方法，第一次执行到 removed.append(name) 就抛 AttributeError: 'dict' object has no attribute 'append'；收集姓名应初始化为空列表：removed = []。错误2（第3行）：直接遍历 scores.keys() 返回的视图，同时在循环体内 del scores[name] 删除键，字典长度一旦改变，下一次迭代就抛 RuntimeError: dictionary changed size during iteration；应先把键固定成列表再遍历：for name in list(scores.keys()):（等价写法：for name in list(scores): 或 for name in scores.copy():）。两处都改正后：王(42)、赵(58)低于60被收集并删除，输出 被删除的学生: ['王', '赵'] 和 剩余成绩: {'李': 85, '陈': 90}。",
+          "difficulty": 3,
+          "tags": ["遍历中修改字典", "RuntimeError", "字典与列表初始化"]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "questions": [
+        {
+          "type": "output",
+          "stem": "阅读下面程序代码，写出程序运行后的输出结果。",
+          "code": "import re\n\ntext = \"联系方式: 010-12345678 或 0535-1234567, 备用 025-87654321.\"\npattern = re.compile(r\"(\\d{3,4})-(\\d{7,8})\")\nprint(pattern.findall(text))\nm = re.match(r\"\\d+\", \"abc123\")\nprint(m)\nm2 = re.search(r\"\\d+\", \"abc123\")\nprint(m2.group(), m2.span())\nhtml = \"<book><title>Python</title></book>\"\nprint(re.findall(\"<.+>\", html))\nprint(re.findall(\"<.+?>\", html))\ns = \"apple,peach,banana,pear\"\nprint(re.split(\"[,]\", s, maxsplit=2))\nprint(re.sub(\"pear|peach\", \"*\", s))",
+          "answer": "[('010', '12345678'), ('0535', '1234567'), ('025', '87654321')]\nNone\n123 (3, 6)\n['<book><title>Python</title></book>']\n['<book>', '<title>', '</title>', '</book>']\n['apple', 'peach', 'banana,pear']\napple,*,banana,*",
+          "alts": [],
+          "explain": "① findall 的模式含有两个分组 (\\d{3,4}) 和 (\\d{7,8})，返回的是各分组内容组成的元组列表：[('010','12345678'), ('0535','1234567'), ('025','87654321')]。② re.match 只从字符串开头匹配，'abc123' 开头是字母，匹配失败返回 None。③ re.search 扫描整个字符串，找到第一个数字串 '123'，其起始、结束位置为 (3, 6)。④ '<.+>' 采用贪婪匹配，.+ 尽可能多地吃字符，得到从第一个 < 一直到最后一个 > 的整体，只有1个匹配。⑤ '<.+?>' 是懒惰匹配，每次匹配到最近的 > 就停，得到4个标签。⑥ re.split 限定 maxsplit=2 只切两刀，最后一段保留剩余的 'banana,pear'。⑦ re.sub 把 pear 或 peach（选择符 | 的两个分支）都替换成 *，得到 'apple,*,banana,*'。",
+          "difficulty": 3,
+          "tags": ["findall分组", "match与search", "贪婪与懒惰", "re.split", "re.sub"]
+        },
+        {
+          "type": "output",
+          "stem": "阅读下面程序代码，写出程序运行后的输出结果。",
+          "code": "import math\n\ns = \"  Python is FUN, python is fun  \"\ncleaned = s.strip()\nprint(cleaned.lower())\nprint(cleaned.upper().split())\nparts = cleaned.split(\",\")\nprint(len(parts), parts[0].find(\"is\"))\njoined = \"-\".join([\"a\", \"b\", \"c\"])\nprint(joined, joined.count(\"a\"))\nprint(math.ceil(2.2), math.floor(-5.5))\nprint(math.fabs(-5), math.factorial(5))\nprint(round(math.sqrt(5), 3), math.log(8, 2))\nprint(math.degrees(math.pi), math.pow(2, 3))",
+          "answer": "python is fun, python is fun\n['PYTHON', 'IS', 'FUN,', 'PYTHON', 'IS', 'FUN']\n2 7\na-b-c 1\n3 -6\n5.0 120\n2.236 3.0\n180.0 8.0",
+          "alts": [],
+          "explain": "strip() 去掉两端空格得 cleaned='Python is FUN, python is fun'（字符串方法都返回新串，不修改原串）。lower() 全部转小写；upper().split() 先整体转大写，再不指定分隔符按任意空白切分，注意 'FUN,' 带着逗号一起成为一个元素。split(',') 把 cleaned 切成 2 段，parts[0]='Python is FUN'，find('is') 返回子串首次出现的下标 7（找不到才返回-1）。'-'.join(...) 用连字符拼接列表得 'a-b-c'，count('a')=1。math 部分：ceil(2.2)=3（大于等于x的最小整数）、floor(-5.5)=-6（小于等于x的最大整数）、fabs(-5)=5.0（绝对值，返回float）、factorial(5)=120、sqrt(5)≈2.2360679…四舍五入保留3位为2.236、log(8,2)=3.0、degrees(pi)=180.0（弧度转角度）、pow(2,3)=8.0（返回float）。",
+          "difficulty": 3,
+          "tags": ["strip", "split", "join", "find与count", "math模块"]
+        },
+        {
+          "type": "fillcode",
+          "stem": "程序填空：下述程序的功能与运行结果示例见代码头部注释。请基于注释中的描述补全编号 1、2 两处缺失的代码，每处限填一行；除要求填空的位置之外，请勿改动程序中的其他内容；请用 f-string 实现字符串格式化。",
+          "code": "#  -*- coding: utf-8 -*-\n'''-----------------------------------------------------\n下述代码实现如下功能：\n(1) text 中保存了一段联系方式文本，其中的电话号码格式为：\n    3~4位区号-7~8位号码，例如 010-12345678、0535-1234567。\n(2) 用 re.findall 提取 text 中所有电话号码的 (区号, 号码) 对，\n    存入列表 pairs（提示：模式需要使用分组）。\n(3) 逐条按“区号-号码”的格式输出电话号码，最后输出找到的个数。\n\n对于给定的 text，该程序运行结果如下所示：\n010-12345678\n0535-1234567\n共找到2个电话号码\n-----------------------------------------------------\n注意:\n(1) 每行限填一行代码。\n(2) 除要求填空的位置之外，请勿改动程序中的其他内容。\n(3) 请用f-string实现字符串格式化。\n------------------------------------------------------'''\nimport re\n\ntext = \"我的电话是010-12345678，他的电话是0535-1234567。\"\n                1               \nfor area, number in pairs:\n    print(f\"{area}-{number}\")\n                2               ",
+          "blanks": [
+            {
+              "answers": [
+                "pairs = re.findall(r\"(\\d{3,4})-(\\d{7,8})\", text)",
+                "pairs = re.findall(r'(\\d{3,4})-(\\d{7,8})', text)",
+                "pairs = re.findall(\"(\\\\d{3,4})-(\\\\d{7,8})\", text)"
+              ]
+            },
+            {
+              "answers": [
+                "print(f\"共找到{len(pairs)}个电话号码\")",
+                "print(\"共找到{}个电话号码\".format(len(pairs)))",
+                "print(\"共找到\" + str(len(pairs)) + \"个电话号码\")",
+                "print(\"共找到%d个电话号码\" % len(pairs))"
+              ]
+            }
+          ],
+          "explain": "空1：要让后面的 for area, number in pairs 能解包出区号和号码，findall 的模式必须使用两个分组，返回分组元组列表：pairs = re.findall(r\"(\\d{3,4})-(\\d{7,8})\", text)，得到 [('010','12345678'), ('0535','1234567')]；若不加括号，findall 返回的是整段匹配字符串，解包会出错。空2：顶格书写（缩进回到循环外，循环结束后才统计个数），输出与示例一致的 '共找到2个电话号码'，如 print(f\"共找到{len(pairs)}个电话号码\")；format、%、字符串拼接等等价写法只要输出完全相同也算对。",
+          "difficulty": 3,
+          "tags": ["findall分组", "正则提取", "f-string"]
+        },
+        {
+          "type": "debug",
+          "stem": "以下程序的功能是：用正则表达式从文本 text 中提取所有（名字, 分数）记录（名字由字母、数字或下划线组成，分数为整数或小数），逐条把分数累加到 total 中，最后输出记录条数与总分。\n以下程序有两处错误，请在答题位置填写错误行的编号（每行最右边注释里的数字。如果代码行后面没有注释，表示该行不会出错）和改正后的整行代码。改正后的代码只能是一行，不允许跨越多行。\n输出结果应该为：\n记录数: 3\n总分: 255.5",
+          "code": "import re\n\ntext = \"tom:85; alice:92.5; bob:78\"          # 1\npairs = re.findall(r\"\\w+:\\d+\\.?\\d*\", text)   # 2\ntotal = 0                                    # 3\nfor name, score in pairs:                    # 4\n    total += score                           # 5\nprint(\"记录数:\", len(pairs))                  # 6\nprint(\"总分:\", total)                         # 7",
+          "answers": [
+            {
+              "line": 2,
+              "fix": "pairs = re.findall(r\"(\\w+):(\\d+\\.?\\d*)\", text)"
+            },
+            {
+              "line": 5,
+              "fix": "    total += float(score)"
+            }
+          ],
+          "explain": "错误1（第2行）：findall 的模式没有使用分组()，返回的是整段匹配的字符串列表 ['tom:85', 'alice:92.5', 'bob:78']，第4行 for name, score in pairs 试图把每个字符串解包成两个变量，抛 ValueError: too many values to unpack (expected 2)；应给名字和分数各加一个分组：pairs = re.findall(r\"(\\w+):(\\d+\\.?\\d*)\", text)，返回元组列表 [('tom','85'), ('alice','92.5'), ('bob','78')]。错误2（第5行）：分组返回的分数是字符串，total 是数字，直接 total += score 抛 TypeError: unsupported operand type(s) for +=: 'int' and 'str'；应先用 float 转换：total += float(score)（注意保持循环体内的缩进）。两处都改正后：记录数 len(pairs)=3，总分 85.0+92.5+78.0=255.5。",
+          "difficulty": 3,
+          "tags": ["findall分组", "类型转换", "ValueError", "TypeError"]
+        }
+      ]
+    }
+  ]
+}
