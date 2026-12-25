@@ -1,4 +1,4 @@
-/* jsdom smoke test for dist/index.html — covers objective + mock-exam types */
+﻿/* jsdom smoke test for dist/index.html 鈥?covers objective + mock-exam types */
 const fs = require("node:fs");
 const path = require("node:path");
 const { JSDOM } = require(path.join(__dirname, "node_modules", "jsdom"));
@@ -64,10 +64,20 @@ setTimeout(() => {
     const stripWS = (s) => String(s || "").replace(/\s+/g, "");
     // identify which question is currently rendered (type views shuffle order)
     function currentQ(t) {
+      // 同题干多道题时，按代码与答案联合定位，避免随机取到另一道
+      const shownCode = $('.codeblock') ? stripWS($('.codeblock').textContent) : '';
+      const shownAns0 = $('#outIn') ? $('#outIn').value : '';
+      const shownFill = ('[id^=fcIn]').map((el) => stripWS(el.value)).join('|');
+      const shownCk = ('.dbgCk:checked').map((el) => el.value).sort().join(',');
       const stemEl = $(".stem");
       if (!stemEl) return null;
       const shown = stripWS(stemEl.textContent);
-      return allOfType(t).find((q) => stripWS(q.stem) === shown) || null;
+      return allOfType(t).find((q) => stripWS(q.stem) === shown &&
+        (!shownCode || stripWS(q.code || '') === shownCode) &&
+        (!shownAns0 || stripWS(q.answer || '') === shownAns0) &&
+        (!shownFill || (q.blanks || []).map((b) => stripWS((b.answers || [])[0] || '')).join('|') === shownFill) &&
+        (!shownCk || (q.answers || []).map((a) => a.line).sort(function(a,b){return a-b;}).join(',') === shownCk)) ||
+        allOfType(t).find((q) => stripWS(q.stem) === shown) || null;
     }
     function openViaSearch(q) {
       // use search on a distinctive tag or stem word to reach the question; fallback: lecture button
@@ -75,13 +85,13 @@ setTimeout(() => {
       const kw = (q.tags && q.tags[0]) || q.stem.slice(0, 6);
       document.getElementById("searchBox").value = kw;
       click(byAct("search"));
-      return document.getElementById("topTitle").textContent.includes("搜索");
+      return document.getElementById("topTitle").textContent.includes("鎼滅储");
     }
 
     // ---- single (objective) ----
     const chaps = $$(".chap");
     click(chaps[0]);
-    check("lecture practice opens", $(".qmeta b") && /第 1 \//.test($(".qmeta b").textContent));
+    check("lecture practice opens", $(".qmeta b") && /绗?1 \//.test($(".qmeta b").textContent));
     let opts = $$(".opt");
     if (opts.length) {
       click(opts[0]);
@@ -94,9 +104,9 @@ setTimeout(() => {
     // ---- mock exam assembly ----
     click(byAct("mockexam"));
     const examTitle = document.getElementById("topTitle").textContent;
-    check("mock exam starts", examTitle.includes("模拟试卷"), examTitle);
+    check("mock exam starts", examTitle.includes("妯℃嫙璇曞嵎"), examTitle);
     const examMeta = $(".qmeta") ? $(".qmeta").textContent : "";
-    check("mock exam first question is output type", examMeta.includes("阅读程序写输出") || !!$("#outIn"), examMeta.slice(0, 80));
+    check("mock exam first question is output type", examMeta.includes("闃呰绋嬪簭鍐欒緭鍑?) || !!$("#outIn"), examMeta.slice(0, 80));
     goHome();
 
     // ---- output question flow ----
@@ -109,7 +119,7 @@ setTimeout(() => {
       click($("#subBtn"));
       const v = $("#verdict");
       check("output correct answer graded right", v.className.includes("show") && v.className.includes("ok"), v.className);
-      check("output verdict shows reference output", v.textContent.includes("参考输出"));
+      check("output verdict shows reference output", v.textContent.includes("鍙傝€冭緭鍑?));
       goHome();
       // wrong answer path
       click(byAct("toutput"));
@@ -153,7 +163,7 @@ setTimeout(() => {
       check("fix inputs appear when checked", want.every((n) => { const r = document.getElementById("dbgFixRow" + n); return r && r.style.display !== "none"; }));
       click($("#subBtn"));
       check("debug correct lines graded right", $("#verdict").className.includes("ok"), $("#verdict").className);
-      check("debug verdict lists fixes", $("#verdict").textContent.includes("参考改正"));
+      check("debug verdict lists fixes", $("#verdict").textContent.includes("鍙傝€冩敼姝?));
       goHome();
     } else {
       console.log("SKIP debug flow (none yet)");
@@ -167,7 +177,7 @@ setTimeout(() => {
       if ($("#refBtn")) {
         click($("#refBtn"));
         const v = $("#verdict");
-        check("self-grade shows reference", v.className.includes("show") && (v.textContent.includes("参考答案") || v.textContent.includes("参考实现")));
+        check("self-grade shows reference", v.className.includes("show") && (v.textContent.includes("鍙傝€冪瓟妗?) || v.textContent.includes("鍙傝€冨疄鐜?)));
         check("self-grade buttons exist", !!$("#selfRight") && !!$("#selfWrong"));
         click($("#selfRight"));
         check("self-grade records progress", Object.keys(state().q).length > 0);
@@ -183,7 +193,7 @@ setTimeout(() => {
     const st = state();
     check("wrong book has entries after wrong answers", Array.isArray(st.wrong), JSON.stringify(st.wrong && st.wrong.length));
     click(byAct("wrong"));
-    check("wrong book opens or alerts", document.getElementById("topTitle").textContent.includes("错题本") || alerts.some((a) => a.includes("还没有题目")));
+    check("wrong book opens or alerts", document.getElementById("topTitle").textContent.includes("閿欓鏈?) || alerts.some((a) => a.includes("杩樻病鏈夐鐩?)));
 
     console.log(failures ? `\n${failures} FAILURES` : "\nALL PASS");
     process.exit(failures ? 1 : 0);
@@ -192,3 +202,4 @@ setTimeout(() => {
     process.exit(1);
   }
 }, 400);
+
